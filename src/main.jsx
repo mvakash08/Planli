@@ -4,11 +4,20 @@ import striver180Data from './data/striver180.json';
 import striverA2ZData from './data/striverA2Z.json';
 import { generateSchedule, makeUniformAvailability, weeklyMinutes } from './lib/scheduler';
 import { getAllPlans, savePlan, deletePlan } from './lib/firestore-db';
+import { serializeBackup, parseAndNormalizeBackup } from './lib/backup';
+import { pickRandomQuote, computeStudyStreak } from './lib/streak';
+import { ContactPage, PrivacyPolicyPage } from './components/InfoPages';
+import {
+  GridIcon, StarIcon, MailIcon, ShieldIcon, DownloadIcon, UploadIcon,
+  LogOutIcon, SearchIcon, LayersIcon, SlidersIcon, NoteIcon, RefreshIcon, StreakFlameIcon
+} from './components/Icons';
+import { LiquidProgressCircle, TiltCard } from './components/LiquidProgress';
 import { auth, googleProvider } from './lib/firebase';
 import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
   signInWithPopup,
+  getAdditionalUserInfo,
   signInWithPhoneNumber,
   RecaptchaVerifier,
   sendSignInLinkToEmail,
@@ -63,7 +72,7 @@ const uid = () => crypto.randomUUID();
 function createPlan(name = 'Striver 180', startDate = today(), hours = 2.2, sheetType = 'striver180') {
   return {
     id: uid(), name, sheetType, startDate, availability: makeUniformAvailability(hours), pausedDates: [],
-    completedTaskIds: [], notes: {}, revisionTaskIds: [], actualMinutes: {},
+    completedTaskIds: [], completedAt: {}, notes: {}, revisionTaskIds: [], actualMinutes: {},
     createdAt: new Date().toISOString(), scheduleVersion: 1
   };
 }
@@ -225,7 +234,41 @@ function getRecaptchaVerifier() {
   return window.recaptchaVerifier;
 }
 
-function AuthScreen({ onAuth }) {
+function sendFirstTimeWelcomeEmail(user, providerLabel, isNewUser) {
+  if (!isNewUser) return;
+  if (!user?.email || user.email.endsWith('@planli.app')) return;
+  const key = `planli_welcomed_${user.uid}`;
+  try {
+    if (localStorage.getItem(key)) return;
+    localStorage.setItem(key, '1');
+  } catch {}
+  fetch('/api/send-login-email', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      email: user.email,
+      name: user.displayName || user.email.split('@')[0],
+      provider: providerLabel,
+      firstSignIn: true,
+    }),
+  }).catch(() => {});
+}
+
+function SidebarToggleIcon({ collapsed = false }) {
+  return (
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="3" y="3" width="18" height="18" rx="3" />
+      <line x1="9" y1="3" x2="9" y2="21" />
+      {collapsed ? (
+        <polyline points="13 9 16 12 13 15" />
+      ) : (
+        <polyline points="16 9 13 12 16 15" />
+      )}
+    </svg>
+  );
+}
+
+function AuthScreen({ onAuth, onOpenPublicPage }) {
   const [view, setView] = useState('login'); // 'login' | 'register' | 'phone'
   const [name, setName] = useState('');
   const [usernameOrEmail, setUsernameOrEmail] = useState('');
@@ -303,6 +346,7 @@ function AuthScreen({ onAuth }) {
         if (password.length < 6) { setError('Password must be at least 6 characters.'); setLoading(false); return; }
         const cred = await createUserWithEmailAndPassword(auth, emailToUse, password);
         await updateProfile(cred.user, { displayName: name.trim() || usernameOrEmail.trim() });
+        sendFirstTimeWelcomeEmail({ ...cred.user, displayName: name.trim() || usernameOrEmail.trim() }, 'Email Signup', true);
         onAuth(cred.user);
       } else {
         const cred = await signInWithEmailAndPassword(auth, emailToUse, password);
@@ -320,6 +364,9 @@ function AuthScreen({ onAuth }) {
     setLoading(true);
     try {
       const res = await signInWithPopup(auth, googleProvider);
+      const info = getAdditionalUserInfo(res);
+      const isFirstTime = Boolean(info?.isNewUser);
+      sendFirstTimeWelcomeEmail(res.user, 'Google', isFirstTime);
       onAuth(res.user);
     } catch (err) {
       handleError(err);
@@ -672,6 +719,17 @@ function AuthScreen({ onAuth }) {
         )}
 
         <p className="auth-note" style={{ marginTop: 22 }}>Your data syncs securely across all your devices.</p>
+        {onOpenPublicPage && (
+          <div className="auth-legal-links">
+            <button type="button" className="auth-link" onClick={() => onOpenPublicPage('contact')}>
+              Contact
+            </button>
+            <span>·</span>
+            <button type="button" className="auth-link" onClick={() => onOpenPublicPage('privacy')}>
+              Privacy Policy
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );
@@ -680,11 +738,24 @@ function AuthScreen({ onAuth }) {
 // ─────────────────────────────────────────────────────────────────────────────
 // MAIN APP
 // ─────────────────────────────────────────────────────────────────────────────
+function getInitialRouteTab() {
+  const path = window.location.pathname.toLowerCase().replace(/\/+$/, '');
+  if (path === '/contact') return 'contact';
+  if (path === '/privacy' || path === '/privacy-policy') return 'privacy';
+  return null;
+}
+
 function App() {
+  const initialRoute = getInitialRouteTab();
   const [user, setUser] = useState(undefined); // undefined = checking, null = not signed in
   const [plans, setPlans] = useState([]);
   const [activeId, setActiveId] = useState(null);
-  const [workspaceTab, setWorkspaceTab] = useState('plans'); // 'plans' | 'revision'
+  const [workspaceTab, setWorkspaceTab] = useState(initialRoute || 'plans'); // 'plans' | 'revision' | 'contact' | 'privacy'
+  const [publicPage, setPublicPage] = useState(initialRoute); // null | 'contact' | 'privacy'
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(() => {
+    try { return localStorage.getItem('planli_sidebar_collapsed') === '1'; } catch { return false; }
+  });
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [revisionSearch, setRevisionSearch] = useState('');
   const [revisionFilter, setRevisionFilter] = useState('all'); // 'all' | 'pending' | 'completed'
   const [loading, setLoading] = useState(true);
@@ -711,6 +782,47 @@ function App() {
 
   const [noteTaskId, setNoteTaskId] = useState(null);
   const [toast, setToast] = useState('');
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [quote, setQuote] = useState(() => pickRandomQuote());
+
+  const refreshQuote = useCallback(() => {
+    setQuote(prev => pickRandomQuote(prev?.index ?? -1));
+  }, []);
+
+  const toggleSidebar = useCallback(() => {
+    setSidebarCollapsed(prev => {
+      const next = !prev;
+      try { localStorage.setItem('planli_sidebar_collapsed', next ? '1' : '0'); } catch {}
+      return next;
+    });
+  }, []);
+
+  const navigateTab = useCallback((tab) => {
+    setWorkspaceTab(tab);
+    setMobileNavOpen(false);
+  }, []);
+
+  // Keyboard shortcuts: Ctrl/Cmd+B toggles sidebar, Escape closes open modals/drawers
+  useEffect(() => {
+    function onKeyDown(e) {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'b') {
+        const tag = document.activeElement?.tagName;
+        if (tag !== 'INPUT' && tag !== 'TEXTAREA') {
+          e.preventDefault();
+          toggleSidebar();
+        }
+      } else if (e.key === 'Escape') {
+        if (showPreview) setShowPreview(false);
+        else if (showAdjust) setShowAdjust(false);
+        else if (showSprintDrawer) setShowSprintDrawer(false);
+        else if (planToDelete) setPlanToDelete(null);
+        else if (showNewPlan && plans.length > 0) setShowNewPlan(false);
+        else if (mobileNavOpen) setMobileNavOpen(false);
+      }
+    }
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [toggleSidebar, showPreview, showAdjust, showSprintDrawer, planToDelete, showNewPlan, plans.length, mobileNavOpen]);
 
   // ── Auth state listener ───────────────────────────────────────────────────
   useEffect(() => {
@@ -832,6 +944,29 @@ function App() {
   const revisionCount = revisionQuestions.length;
   const revisionDoneCount = revisionQuestions.filter(q => active?.completedTaskIds?.includes(q.taskId)).length;
 
+  // Compute daily solving streak across all user plans
+  const schedulesByPlanId = useMemo(() => {
+    const map = {};
+    for (const p of plans) {
+      if (p.id === activeId && staticSchedule) {
+        map[p.id] = staticSchedule;
+      } else if ((p.completedTaskIds?.length || 0) > 0) {
+        map[p.id] = buildStaticSchedule({
+          questions: getSheetForPlan(p).questions,
+          startDate: p.startDate,
+          availability: p.availability,
+          pausedDates: p.pausedDates || [],
+        });
+      }
+    }
+    return map;
+  }, [plans, activeId, staticSchedule]);
+
+  const streakInfo = useMemo(
+    () => computeStudyStreak({ plans, schedulesByPlanId, todayStr: today() }),
+    [plans, schedulesByPlanId]
+  );
+
   async function persist(next) {
     setPlans(prev => prev.map(p => p.id === next.id ? next : p));
     try {
@@ -852,14 +987,22 @@ function App() {
     setShowAdjust(true);
   }
   function toggleComplete(taskId) {
+    const todayDate = today();
     setPlans(prev => {
       const current = prev.find(p => p.id === activeId);
       if (!current) return prev;
       const done = current.completedTaskIds || [];
-      const list = done.includes(taskId)
+      const isRemoving = done.includes(taskId);
+      const list = isRemoving
         ? done.filter(id => id !== taskId)
         : [...done, taskId];
-      const next = { ...current, completedTaskIds: list };
+      const nextCompletedAt = { ...(current.completedAt || {}) };
+      if (isRemoving) {
+        delete nextCompletedAt[String(taskId)];
+      } else {
+        nextCompletedAt[String(taskId)] = todayDate;
+      }
+      const next = { ...current, completedTaskIds: list, completedAt: nextCompletedAt };
       savePlan(user.uid, next).catch(err => notify(`Sync error: ${err.message}`));
       return prev.map(p => p.id === next.id ? next : p);
     });
@@ -949,33 +1092,52 @@ function App() {
     setUser(null);
     setPlans([]);
     setActiveId(null);
+    setPublicPage(null);
   }
 
   function exportBackup() {
-    const blob = new Blob([JSON.stringify({ app: 'Planli', version: 1, exportedAt: new Date().toISOString(), plans }, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'planli-backup.json';
-    a.click();
-    URL.revokeObjectURL(url);
+    if (!plans.length) {
+      notify('No plans to export yet');
+      return;
+    }
+    try {
+      const payload = serializeBackup(plans);
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `planli-backup-${today()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      notify(`Exported ${plans.length} plan(s)`);
+    } catch (err) {
+      notify(`Export failed: ${err.message}`);
+    }
   }
+
   async function importBackup(event) {
-    const file = event.target.files?.[0];
+    const input = event.target;
+    const file = input.files?.[0];
     if (!file) return;
     try {
-      const data = JSON.parse(await file.text());
-      if (!Array.isArray(data.plans)) throw new Error('This file does not contain a Planli plans array.');
-      for (const p of data.plans) {
-        if (!p.id || !p.name || !p.availability || !Array.isArray(p.completedTaskIds)) throw new Error('Backup contains an invalid plan.');
+      const text = await file.text();
+      const normalizedPlans = parseAndNormalizeBackup(text);
+      for (const p of normalizedPlans) {
         await savePlan(user.uid, p);
       }
       const reloaded = await getAllPlans(user.uid);
-      setPlans(reloaded);
-      if (reloaded.length) setActiveId(reloaded[0].id);
-      notify(`Imported ${data.plans.length} plan(s)`);
+      setPlans(reloaded.length ? reloaded : normalizedPlans);
+      setActiveId(normalizedPlans[0].id);
+      setWorkspaceTab('plans');
+      setShowNewPlan(false);
+      setMobileNavOpen(false);
+      notify(`Imported ${normalizedPlans.length} plan(s) successfully`);
     } catch (err) {
       notify(`Import failed: ${err.message}`);
+    } finally {
+      input.value = '';
     }
   }
 
@@ -984,7 +1146,31 @@ function App() {
     return <div className="loading-screen"><div className="brand-mark">P</div><p>Checking your session…</p></div>;
   }
   if (user === null) {
-    return <AuthScreen onAuth={u => setUser(u)} />;
+    if (publicPage === 'contact') {
+      return (
+        <div className="public-page-shell">
+          <ContactPage
+            user={null}
+            onBack={() => setPublicPage(null)}
+            backLabel="← Back to Sign In"
+            onNotify={notify}
+          />
+          {toast && <div className="toast">{toast}</div>}
+        </div>
+      );
+    }
+    if (publicPage === 'privacy') {
+      return (
+        <div className="public-page-shell">
+          <PrivacyPolicyPage
+            onBack={() => setPublicPage(null)}
+            backLabel="← Back to Sign In"
+          />
+          {toast && <div className="toast">{toast}</div>}
+        </div>
+      );
+    }
+    return <AuthScreen onAuth={u => setUser(u)} onOpenPublicPage={setPublicPage} />;
   }
 
   if (loading) {
@@ -1172,15 +1358,38 @@ function App() {
           <div className="brand-mark">P</div>
           <h2>Welcome, {user.displayName || user.email}!</h2>
           <p>Let's personalize your study schedule before we begin.</p>
-          <button className="button primary" onClick={() => setShowNewPlan(true)}>
-            ＋ Set up your study plan
+          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', justifyContent: 'center' }}>
+            <button className="button primary" onClick={() => setShowNewPlan(true)}>
+              ＋ Set up your study plan
+            </button>
+            <label className="button secondary" style={{ cursor: 'pointer' }}>
+              ↑ Import backup
+              <input type="file" accept=".json" onChange={importBackup} style={{ display: 'none' }} />
+            </label>
+          </div>
+          <button className="auth-link" style={{ marginTop: 10 }} onClick={handleSignOut}>
+            Sign out ({user.displayName || user.email})
           </button>
           {showNewPlan && renderNewPlanModal()}
           {toast && <div className="toast">{toast}</div>}
         </div>
       );
     }
-    return <div className="loading-screen">Unable to load your plan. Refresh or import a backup.</div>;
+    return (
+      <div className="loading-screen welcome-screen">
+        <div className="brand-mark">P</div>
+        <h2>Unable to load your plan</h2>
+        <p>Refresh the page or restore your progress from a backup JSON file.</p>
+        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', justifyContent: 'center' }}>
+          <button className="button primary" onClick={() => window.location.reload()}>Refresh</button>
+          <label className="button secondary" style={{ cursor: 'pointer' }}>
+            ↑ Import backup
+            <input type="file" accept=".json" onChange={importBackup} style={{ display: 'none' }} />
+          </label>
+        </div>
+        {toast && <div className="toast">{toast}</div>}
+      </div>
+    );
   }
 
   const activeCompletedIds = active.completedTaskIds || [];
@@ -1226,22 +1435,55 @@ function App() {
     setExpandedDay(prev => prev === date ? null : date);
   }
 
-  return <div className="app-shell">
-    <aside className="sidebar">
-      <div className="brand"><div className="brand-mark">P</div><div><b>Planli</b><small>YOUR STUDY SPACE</small></div></div>
+  const defaultSprintIdx = findCurrentSprintIndex(staticSchedule.sprints);
+
+  return <div className={`app-shell ${sidebarCollapsed ? 'sidebar-collapsed' : ''} ${mobileNavOpen ? 'mobile-nav-open' : ''}`}>
+    {mobileNavOpen && <div className="mobile-drawer-backdrop" onClick={() => setMobileNavOpen(false)} />}
+    <aside className={`sidebar ${sidebarCollapsed ? 'collapsed' : ''}`} aria-hidden={sidebarCollapsed ? true : undefined}>
+      <div className="brand">
+        <button
+          type="button"
+          className="brand-identity"
+          onClick={() => navigateTab('plans')}
+          title="Go to Dashboard"
+        >
+          <div className="brand-mark">P</div>
+          <div><b>Planli</b><small>YOUR STUDY SPACE</small></div>
+        </button>
+        <button
+          type="button"
+          className="sidebar-toggle-btn"
+          onClick={toggleSidebar}
+          title="Collapse sidebar (Ctrl+B)"
+          aria-label="Collapse sidebar"
+        >
+          <SidebarToggleIcon collapsed={false} />
+        </button>
+        <button
+          type="button"
+          className="mobile-menu-btn"
+          onClick={() => setMobileNavOpen(o => !o)}
+          aria-label={mobileNavOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={mobileNavOpen}
+        >
+          {mobileNavOpen ? '✕' : '☰'}
+        </button>
+      </div>
       <div className="side-heading">WORKSPACE</div>
       <button
         className={`nav-item ${workspaceTab === 'plans' ? 'active' : ''}`}
-        onClick={() => setWorkspaceTab('plans')}
+        onClick={() => navigateTab('plans')}
       >
-        <span>▦</span>
+        <span className="nav-icon"><GridIcon /></span>
         <span>My plans</span>
       </button>
       <button
         className={`nav-item ${workspaceTab === 'revision' ? 'active' : ''}`}
-        onClick={() => setWorkspaceTab('revision')}
+        onClick={() => navigateTab('revision')}
       >
-        <span style={{ color: workspaceTab === 'revision' || revisionCount > 0 ? '#ffca70' : undefined }}>★</span>
+        <span className="nav-icon" style={{ color: workspaceTab === 'revision' || revisionCount > 0 ? '#ffca70' : undefined }}>
+          <StarIcon filled={workspaceTab === 'revision' || revisionCount > 0} />
+        </span>
         <span>Revision list</span>
         {revisionCount > 0 && <span className="nav-badge">{revisionCount}</span>}
       </button>
@@ -1251,11 +1493,15 @@ function App() {
       <div className="plan-list">
         {plans.map(p => {
           const pSheet = getSheetForPlan(p);
+          const pPct = pSheet.questions.length
+            ? Math.round((p.completedTaskIds?.length || 0) / pSheet.questions.length * 100)
+            : 0;
           return (
             <div key={p.id} className={`plan-item-row ${p.id === activeId ? 'selected-row' : ''}`}>
               <button
                 className={`plan-switch ${p.id === activeId ? 'selected' : ''}`}
-                onClick={() => setActiveId(p.id)}
+                onClick={() => { setActiveId(p.id); navigateTab('plans'); }}
+                title={`${p.name} · ${pPct}% done`}
               >
                 <span className="plan-dot" />
                 <span className="plan-name-text">{p.name}</span>
@@ -1283,37 +1529,114 @@ function App() {
         })}
       </div>
 
-      <button className="new-plan-button" onClick={() => setShowNewPlan(true)}>＋ New plan</button>
+      <button className="new-plan-button" onClick={() => { setShowNewPlan(true); setMobileNavOpen(false); }}>＋ New plan</button>
 
       <div className="sidebar-bottom">
-        <button onClick={exportBackup}>↓ Export backup</button>
-        <label className="import-button">
-          ↑ Import backup
-          <input type="file" accept=".json" onChange={importBackup} />
-        </label>
-        <button onClick={handleSignOut} className="sign-out-btn">⎋ Sign out ({user.displayName || user.email})</button>
+        <button
+          type="button"
+          className={`settings-trigger side-util-btn ${settingsOpen || workspaceTab === 'contact' || workspaceTab === 'privacy' ? 'open' : ''}`}
+          onClick={() => setSettingsOpen(o => !o)}
+          aria-expanded={settingsOpen}
+        >
+          <SlidersIcon size={15} />
+          <span>Settings</span>
+          <span className="settings-chevron">{settingsOpen ? '▾' : '▸'}</span>
+        </button>
+
+        {settingsOpen && (
+          <div className="settings-organizer">
+            <div className="settings-group">
+              <div className="settings-group-label">DATA &amp; BACKUP</div>
+              <button type="button" onClick={exportBackup} className="side-util-btn settings-sub-item">
+                <DownloadIcon size={14} />
+                <span>Export backup</span>
+              </button>
+              <label className="import-button side-util-btn settings-sub-item">
+                <UploadIcon size={14} />
+                <span>Import backup</span>
+                <input type="file" accept=".json" onChange={importBackup} />
+              </label>
+            </div>
+
+            <div className="settings-group">
+              <div className="settings-group-label">SUPPORT &amp; LEGAL</div>
+              <button
+                type="button"
+                className={`side-util-btn settings-sub-item ${workspaceTab === 'contact' ? 'active-sub' : ''}`}
+                onClick={() => navigateTab('contact')}
+              >
+                <MailIcon size={14} />
+                <span>Contact</span>
+              </button>
+              <button
+                type="button"
+                className={`side-util-btn settings-sub-item ${workspaceTab === 'privacy' ? 'active-sub' : ''}`}
+                onClick={() => navigateTab('privacy')}
+              >
+                <ShieldIcon size={14} />
+                <span>Privacy Policy</span>
+              </button>
+            </div>
+          </div>
+        )}
+
+        <button onClick={handleSignOut} className="sign-out-btn side-util-btn">
+          <LogOutIcon />
+          <span>Sign out ({user.displayName || user.email})</span>
+        </button>
         <p>Planli v0.2 · synced to cloud</p>
       </div>
     </aside>
 
     <main className="main-content">
-      {/* Mobile-only tab bar so Revision List is always reachable on phones */}
+      {sidebarCollapsed && (
+        <div className="dashboard-restore-bar">
+          <button
+            type="button"
+            className="sidebar-restore-btn"
+            onClick={toggleSidebar}
+            title="Show sidebar (Ctrl+B)"
+            aria-label="Show sidebar"
+          >
+            <SidebarToggleIcon collapsed={true} />
+            <span>Dashboard Menu</span>
+          </button>
+        </div>
+      )}
+
+      {/* Mobile-only tab bar so Revision List & Support are always reachable on phones */}
       <div className="mobile-tab-bar">
         <button
           className={`button small ${workspaceTab === 'plans' ? 'primary' : 'secondary'}`}
-          onClick={() => setWorkspaceTab('plans')}
+          onClick={() => navigateTab('plans')}
         >
-          ▦ My plans
+          <GridIcon size={13} /> Plans
         </button>
         <button
           className={`button small ${workspaceTab === 'revision' ? 'primary' : 'secondary'}`}
-          onClick={() => setWorkspaceTab('revision')}
+          onClick={() => navigateTab('revision')}
         >
-          ★ Revision list ({revisionCount})
+          <StarIcon size={13} filled={revisionCount > 0} /> Revision ({revisionCount})
+        </button>
+        <button
+          className={`button small ${workspaceTab === 'contact' ? 'primary' : 'secondary'}`}
+          onClick={() => navigateTab('contact')}
+        >
+          <MailIcon size={13} /> Contact
+        </button>
+        <button
+          className={`button small ${workspaceTab === 'privacy' ? 'primary' : 'secondary'}`}
+          onClick={() => navigateTab('privacy')}
+        >
+          <ShieldIcon size={13} /> Policy
         </button>
       </div>
 
-      {workspaceTab === 'revision' ? (
+      {workspaceTab === 'contact' ? (
+        <ContactPage user={user} onBack={() => navigateTab('plans')} onNotify={notify} />
+      ) : workspaceTab === 'privacy' ? (
+        <PrivacyPolicyPage onBack={() => navigateTab('plans')} />
+      ) : workspaceTab === 'revision' ? (
         <div className="revision-view">
           <div className="topbar">
             <div>
@@ -1341,12 +1664,17 @@ function App() {
           <div className="revision-panel">
             <div className="revision-toolbar">
               <div className="search-box" style={{ width: 'min(280px, 100%)' }}>
-                <span>🔍</span>
+                <span className="search-icon-wrap"><SearchIcon /></span>
                 <input
                   value={revisionSearch}
                   onChange={e => setRevisionSearch(e.target.value)}
                   placeholder="Search starred questions…"
                 />
+                {revisionSearch && (
+                  <button type="button" className="search-clear-btn" onClick={() => setRevisionSearch('')} aria-label="Clear search">
+                    ×
+                  </button>
+                )}
               </div>
               <div className="revision-filters">
                 <button
@@ -1409,105 +1737,171 @@ function App() {
       ) : (
         <>
           <div className="topbar">
-        <div>
-          <div className="eyebrow">
-            <span className={`sheet-pill ${activeSheet.badgeColor === 'green' ? 'pill-green' : 'pill-blue'}`}>
-              {activeSheet.shortBadge}
-            </span>
-            <span>·</span>
-            SPRINT {currentSprintIdx + 1}
-            <span>·</span>
-            {active.name}
-          </div>
-          <h1>{currentSprint
-            ? `${new Date(`${currentSprint.startDate}T12:00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })} – ${new Date(`${currentSprint.endDate}T12:00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}`
-            : 'Your Study Plan'}</h1>
-          <p>
-            {currentSprint?.questionCount} items this sprint ·{' '}
-            {fmtHours(currentSprint?.estimatedMinutes || 0)} total ·{' '}
-            Finish by <b>{fmtDate(staticSchedule.completionDate)}</b>
-          </p>
-        </div>
-        <div className="top-actions">
-          <button className="button secondary" onClick={() => setShowSprintDrawer(true)}>📋 All Sprints</button>
-          <button className="button secondary" onClick={openAdjust}>⚙ Adjust plan</button>
-        </div>
-      </div>
-
-      {/* Stats grid */}
-      <div className="stats-grid">
-        <div className="stat-card">
-          <span>OVERALL PROGRESS</span>
-          <strong>{progress}<small>%</small></strong>
-          <div className="stat-foot">{completedCount} / {totalQuestionsCount} items done</div>
-        </div>
-        <div className="stat-card">
-          <span>REMAINING</span>
-          <strong>{remainingQuestions}<small> left</small></strong>
-          <div className="stat-foot">{fmtHours(pendingSchedule?.totalEstimatedMinutes || 0)} of study time</div>
-        </div>
-        <div className="stat-card">
-          <span>WEEKLY PACE</span>
-          <strong>{currentWeeklyHours.toFixed(1)}<small>h/wk</small></strong>
-          <div className="stat-foot">{Math.round(weeklyMinutes(originalAvailability) / 7)} min/day</div>
-        </div>
-        <div className="stat-card">
-          <span>FINISH DATE</span>
-          <strong className="date-stat">{fmtDate(staticSchedule.completionDate)}</strong>
-          <div className="stat-foot">{staticSchedule.sprints.length} sprints total</div>
-        </div>
-      </div>
-
-      {/* Progress: overall + daily */}
-      <div className="progress-section">
-        <div className="progress-card">
-          <div className="progress-top">
             <div>
-              <b>Overall Progress ({activeSheet.name})</b>
-              <p>{completedCount} of {totalQuestionsCount} items completed</p>
-            </div>
-            <strong className={progress === 100 ? 'done-color' : ''}>{progress}%</strong>
-          </div>
-          <div className="progress-track">
-            <i style={{ width: `${progress}%`, background: progress === 100 ? 'var(--green)' : activeSheet.badgeColor === 'green' ? 'linear-gradient(90deg,#10b981,#34d399)' : 'linear-gradient(90deg,#4b8fff,#7db1ff)' }} />
-          </div>
-        </div>
-        <div className="progress-card daily-progress-card">
-          <div className="progress-top">
-            <div>
-              <b>Today's Progress</b>
-              <p>{todayDoneTasks} of {todayTotalTasks} tasks · {fmtHours(todaySpentMins)} / {fmtHours(todayCommittedMins)}</p>
-            </div>
-            <strong className={dailyProgress === 100 ? 'done-color' : ''}>{dailyProgress}%</strong>
-          </div>
-          <div className="progress-track">
-            <i style={{ width: `${dailyProgress}%`, background: dailyProgress === 100 ? 'var(--green)' : 'linear-gradient(90deg,#27c47d,#5be3a3)' }} />
-          </div>
-        </div>
-      </div>
-
-      {/* Sprint area */}
-      <div className="sprint-panel">
-        <div className="section-toolbar">
-          <div className="sprint-title-bar">
-            <div>
-              <div className="eyebrow">CURRENT SPRINT</div>
-              <div className="sprint-meta">
-                <span>{currentSprint?.questionCount} items</span>
+              <div className="eyebrow">
+                <span className={`sheet-pill ${activeSheet.badgeColor === 'green' ? 'pill-green' : 'pill-blue'}`}>
+                  {activeSheet.shortBadge}
+                </span>
                 <span>·</span>
-                <span>{fmtHours(currentSprint?.estimatedMinutes || 0)}</span>
+                SPRINT {currentSprintIdx + 1}
+                <span>·</span>
+                {active.name}
+              </div>
+              <h1>{currentSprint
+                ? `${new Date(`${currentSprint.startDate}T12:00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })} – ${new Date(`${currentSprint.endDate}T12:00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}`
+                : 'Your Study Plan'}</h1>
+              <p>
+                {currentSprint?.questionCount} items this sprint ·{' '}
+                {fmtHours(currentSprint?.estimatedMinutes || 0)} total ·{' '}
+                Finish by <b>{fmtDate(staticSchedule.completionDate)}</b>
+              </p>
+            </div>
+            <div className="top-actions">
+              <div
+                className={`streak-pill ${streakInfo.solvedToday ? 'streak-lit' : 'streak-unlit'}`}
+                title={
+                  streakInfo.solvedToday
+                    ? `Active ${streakInfo.streak}-day streak! Today's flame is lit.`
+                    : streakInfo.streak > 0
+                      ? `${streakInfo.streak}-day streak active — solve 1 quest today to light the flame!`
+                      : 'Solve 1 quest today to start your streak!'
+                }
+              >
+                <StreakFlameIcon active={streakInfo.solvedToday} size={20} />
+                <span className="streak-pill-count">{streakInfo.streak}d</span>
+                <span className="streak-pill-label">
+                  {streakInfo.solvedToday ? 'Lit' : 'Streak'}
+                </span>
+              </div>
+              <button className="button secondary btn-with-icon" onClick={() => setShowSprintDrawer(true)}>
+                <LayersIcon />
+                <span>All Sprints</span>
+              </button>
+              <button className="button secondary btn-with-icon" onClick={openAdjust}>
+                <SlidersIcon />
+                <span>Adjust plan</span>
+              </button>
+            </div>
+          </div>
+
+          {/* Dynamic Motivational Quote Banner */}
+          <div className="quote-banner">
+            <div className="quote-accent" />
+            <div className="quote-body">
+              <p className="quote-text">“{quote.text}”</p>
+              <span className="quote-author">— {quote.author}</span>
+            </div>
+            <button
+              type="button"
+              className="quote-refresh-btn"
+              onClick={refreshQuote}
+              title="New motivational quote"
+              aria-label="New motivational quote"
+            >
+              <RefreshIcon />
+            </button>
+          </div>
+
+          {/* Unified Calm Overview Panel: Liquid Progress Circles + Clean Inline Metrics */}
+          <TiltCard className="overview-panel">
+            <div className="overview-orb-slot">
+              <LiquidProgressCircle
+                value={progress}
+                tone={activeSheet.badgeColor === 'green' ? 'green' : 'blue'}
+                size={104}
+                resetKey={`${active.id}-overall`}
+              />
+              <div className="bento-orb-info">
+                <span className="bento-kicker">OVERALL MASTERY</span>
+                <h3>{activeSheet.name}</h3>
+                <p>{completedCount} of {totalQuestionsCount} items done</p>
+                <span className="overview-meta-inline">
+                  {remainingQuestions === 0
+                    ? 'Completed!'
+                    : `${remainingQuestions} left · ${fmtHours(pendingSchedule?.totalEstimatedMinutes || 0)}`}
+                </span>
               </div>
             </div>
-            <div className="sprint-nav-actions">
-              <div className="search-box">
-                <span>🔍</span>
-                <input
-                  value={search}
-                  onChange={e => setSearch(e.target.value)}
-                  placeholder="Search questions & topics…"
-                />
+
+            <div className="overview-divider" />
+
+            <div className="overview-orb-slot">
+              <LiquidProgressCircle
+                value={dailyProgress}
+                tone="green"
+                size={104}
+                resetKey={`${active.id}-daily`}
+              />
+              <div className="bento-orb-info">
+                <span className="bento-kicker">TODAY&apos;S FOCUS</span>
+                <h3>{todayTotalTasks > 0 ? `${todayDoneTasks} of ${todayTotalTasks} quests` : 'Rest / Catch-up'}</h3>
+                <p>{fmtHours(todaySpentMins)} / {fmtHours(todayCommittedMins)} planned</p>
+                <span className={`overview-meta-inline ${dailyProgress === 100 && todayTotalTasks > 0 ? 'meta-emerald' : ''}`}>
+                  {todayTotalTasks === 0
+                    ? 'Flexible day'
+                    : dailyProgress === 100
+                      ? 'Daily target crushed'
+                      : `${todayTotalTasks - todayDoneTasks} remaining today`}
+                </span>
               </div>
-              <div style={{ display: 'flex', gap: 7 }}>
+            </div>
+
+            <div className="overview-divider" />
+
+            <div className="overview-summary-col">
+              <div className="overview-kv">
+                <span>Daily streak</span>
+                <strong className={streakInfo.solvedToday ? 'kv-lit' : ''}>
+                  <StreakFlameIcon active={streakInfo.solvedToday} size={17} />
+                  {streakInfo.streak} day{streakInfo.streak === 1 ? '' : 's'}
+                </strong>
+              </div>
+              <div className="overview-kv">
+                <span>Weekly pace</span>
+                <strong>{currentWeeklyHours.toFixed(1)}h/wk <small>({Math.round(weeklyMinutes(originalAvailability) / 7)}m/d)</small></strong>
+              </div>
+              <div className="overview-kv">
+                <span>Target finish</span>
+                <strong>{fmtDate(staticSchedule.completionDate)} <small>({staticSchedule.sprints.length} sprints)</small></strong>
+              </div>
+            </div>
+          </TiltCard>
+
+          {/* Sprint area */}
+          <div className="sprint-panel">
+            <div className="section-toolbar">
+              <div className="sprint-title-bar">
+                <div>
+                  <div className="eyebrow">CURRENT SPRINT</div>
+                  <div className="sprint-meta">
+                    <span>{currentSprint?.questionCount} items</span>
+                    <span>·</span>
+                    <span>{fmtHours(currentSprint?.estimatedMinutes || 0)}</span>
+                  </div>
+                </div>
+                <div className="sprint-nav-actions">
+                  <div className="search-box">
+                    <span className="search-icon-wrap"><SearchIcon /></span>
+                    <input
+                      value={search}
+                      onChange={e => setSearch(e.target.value)}
+                      placeholder="Search questions & topics…"
+                    />
+                {search && (
+                  <button type="button" className="search-clear-btn" onClick={() => setSearch('')} aria-label="Clear search">
+                    ×
+                  </button>
+                )}
+              </div>
+              <div style={{ display: 'flex', gap: 7, flexWrap: 'wrap' }}>
+                {currentSprintIdx !== defaultSprintIdx && (
+                  <button
+                    className="button secondary small"
+                    onClick={() => { setCurrentSprintIdx(defaultSprintIdx); setExpandedDay(todayStr); }}
+                  >
+                    ● Today
+                  </button>
+                )}
                 <button
                   className="button secondary small"
                   disabled={currentSprintIdx === 0}
@@ -1901,7 +2295,7 @@ function TaskRow({ question, completed, revision, noteOpen, onComplete, onRevisi
             aria-label={revision ? 'Remove from revision list' : 'Add to revision list'}
             aria-pressed={Boolean(revision)}
           >
-            {revision ? '★' : '☆'}
+            <StarIcon size={15} filled={Boolean(revision)} />
           </button>
           <button
             type="button"
@@ -1910,7 +2304,7 @@ function TaskRow({ question, completed, revision, noteOpen, onComplete, onRevisi
             title="Personal notes"
             aria-label="Personal notes"
           >
-            ▤
+            <NoteIcon size={14} />
           </button>
           {ytUrl ? (
             <a
@@ -1968,7 +2362,17 @@ function TaskRow({ question, completed, revision, noteOpen, onComplete, onRevisi
       </div>
       {noteOpen && (
         <div className="note-editor">
-          <textarea value={draft} onChange={e => setDraft(e.target.value)} placeholder="Write your approach, mistakes, complexity, or revision notes…" />
+          <textarea
+            value={draft}
+            onChange={e => setDraft(e.target.value)}
+            onKeyDown={e => {
+              if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                e.preventDefault();
+                onSaveNote(draft);
+              }
+            }}
+            placeholder="Write your approach, mistakes, complexity, or revision notes… (Ctrl+Enter to save)"
+          />
           <button className="button secondary small" onClick={() => onSaveNote(draft)}>Save note</button>
         </div>
       )}

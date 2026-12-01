@@ -1,5 +1,7 @@
-// Standalone Node.js OTP Server using Fast2SMS (Zero external dependencies)
+// Standalone Node.js API Server (Fast2SMS OTP + Automated Emails + Contact)
 import http from 'http';
+import sendLoginEmailHandler from '../api/send-login-email.js';
+import contactHandler from '../api/contact.js';
 
 const PORT = process.env.PORT || 3001;
 const FAST2SMS_API_KEY = process.env.FAST2SMS_API_KEY || "99Sf6HoQlZhY9a6l2gEAd4EF1hER3pTS3AqepBRVOq6MLL9jMIwOLDU3yG9VpkJ0hPcaGil0Sot6M1Eh";
@@ -119,6 +121,34 @@ const server = http.createServer(async (req, res) => {
     } catch (err) {
       return sendJson(res, 500, { success: false, error: 'Internal server error while verifying OTP.' });
     }
+  }
+
+  // 3. Automated login email & Contact endpoints
+  async function runVercelHandler(handler) {
+    const body = req.method === 'POST' ? await parseBody() : {};
+    const compatReq = { method: req.method, body, headers: req.headers };
+    const compatRes = {
+      statusCode: 200,
+      setHeader: (k, v) => res.setHeader(k, v),
+      status(code) { this.statusCode = code; return this; },
+      json(payload) {
+        res.writeHead(this.statusCode, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify(payload));
+      },
+      end(data) {
+        res.writeHead(this.statusCode);
+        res.end(data);
+      }
+    };
+    return handler(compatReq, compatRes);
+  }
+
+  if ((req.method === 'POST' || req.method === 'OPTIONS') && url.pathname === '/api/send-login-email') {
+    return runVercelHandler(sendLoginEmailHandler);
+  }
+
+  if ((req.method === 'POST' || req.method === 'OPTIONS') && url.pathname === '/api/contact') {
+    return runVercelHandler(contactHandler);
   }
 
   return sendJson(res, 404, { error: 'Not found' });
