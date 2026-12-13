@@ -68,6 +68,15 @@ const today = () => {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 };
 const fmtDate = value => value ? new Date(`${value}T12:00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : '—';
+const fmtRange = (start, end) => {
+  if (!start || !end) return fmtDate(start || end);
+  const s = new Date(`${start}T12:00:00`);
+  const e = new Date(`${end}T12:00:00`);
+  if (s.getFullYear() === e.getFullYear()) {
+    return `${s.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })} – ${e.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}`;
+  }
+  return `${fmtDate(start)} – ${fmtDate(end)}`;
+};
 const fmtHours = mins => `${Math.floor(mins / 60)}h ${mins % 60}m`;
 const uid = () => crypto.randomUUID();
 
@@ -1848,13 +1857,15 @@ function App() {
                 <span>·</span>
                 {active.name}
               </div>
-              <h1>{currentSprint
-                ? `${new Date(`${currentSprint.startDate}T12:00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })} – ${new Date(`${currentSprint.endDate}T12:00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}`
-                : 'Your Study Plan'}</h1>
+              <h1>{fmtRange(active.startDate, finalCompletionDate)}</h1>
               <p>
-                {currentSprint?.questionCount} items this sprint ·{' '}
-                {fmtHours(currentSprint?.estimatedMinutes || 0)} total ·{' '}
-                Finish by <b>{fmtDate(finalCompletionDate)}</b>
+                {currentSprint && (
+                  <>
+                    Sprint {currentSprintIdx + 1} (<b>{fmtRange(currentSprint.startDate, currentSprint.endDate)}</b>) ·{' '}
+                  </>
+                )}
+                {currentSprint?.questionCount} items ·{' '}
+                {fmtHours(currentSprint?.estimatedMinutes || 0)} total
               </p>
             </div>
             <div className="top-actions">
