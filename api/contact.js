@@ -68,7 +68,7 @@ export default async function handler(req, res) {
         const d = await r.json().catch(() => ({}));
         throw new Error(d.message || "Failed to send message via Resend.");
       }
-      return res.status(200).json({ success: true, configured: true, message: "Message sent to Akash MV!" });
+      return res.status(200).json({ success: true, configured: true, message: "Message sent to the developer!" });
     }
 
     if (process.env.BREVO_API_KEY) {
@@ -80,7 +80,7 @@ export default async function handler(req, res) {
         },
         body: JSON.stringify({
           sender: { name: "Planli Contact", email: process.env.MAIL_FROM_EMAIL || OWNER_EMAIL },
-          to: [{ email: OWNER_EMAIL, name: "Akash MV" }],
+          to: [{ email: OWNER_EMAIL, name: "Planli Developer" }],
           replyTo: { email: cleanEmail, name: cleanName },
           subject,
           textContent: text,
@@ -91,13 +91,13 @@ export default async function handler(req, res) {
         const d = await r.json().catch(() => ({}));
         throw new Error(d.message || "Failed to send message via Brevo.");
       }
-      return res.status(200).json({ success: true, configured: true, message: "Message sent to Akash MV!" });
+      return res.status(200).json({ success: true, configured: true, message: "Message sent to the developer!" });
     }
 
     return res.status(200).json({
       success: false,
       configured: false,
-      message: "Direct email relay is not configured on the server; opening your email client instead."
+      error: "Direct email relay is not configured on this host yet."
     });
   } catch (err) {
     console.error("Contact API error:", err);

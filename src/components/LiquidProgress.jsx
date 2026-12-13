@@ -81,12 +81,12 @@ export function LiquidProgressCircle({
             <stop offset="100%" stopColor={liquidBottom} />
           </linearGradient>
           <radialGradient id={`orb-bg-${uid}`} cx="35%" cy="28%" r="75%">
-            <stop offset="0%" stopColor="#1b2030" />
-            <stop offset="100%" stopColor="#0b0d14" />
+            <stop offset="0%" style={{ stopColor: 'var(--orb-bg-1, #1b2030)' }} />
+            <stop offset="100%" style={{ stopColor: 'var(--orb-bg-2, #0b0d14)' }} />
           </radialGradient>
         </defs>
 
-        {/* Inner dark 3D reservoir */}
+        {/* Inner 3D reservoir */}
         <circle cx="50" cy="50" r="44" fill={`url(#orb-bg-${uid})`} />
 
         {/* Rising dual liquid waves clipped inside the orb */}

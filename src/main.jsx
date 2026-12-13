@@ -6,10 +6,12 @@ import { generateSchedule, makeUniformAvailability, weeklyMinutes } from './lib/
 import { getAllPlans, savePlan, deletePlan } from './lib/firestore-db';
 import { serializeBackup, parseAndNormalizeBackup } from './lib/backup';
 import { pickRandomQuote, computeStudyStreak } from './lib/streak';
+import { computeRealCompletion } from './lib/realCompletion';
 import { ContactPage, PrivacyPolicyPage } from './components/InfoPages';
 import {
   GridIcon, StarIcon, MailIcon, ShieldIcon, DownloadIcon, UploadIcon,
-  LogOutIcon, SearchIcon, LayersIcon, SlidersIcon, NoteIcon, RefreshIcon, StreakFlameIcon
+  LogOutIcon, SearchIcon, LayersIcon, SlidersIcon, NoteIcon, RefreshIcon, StreakFlameIcon,
+  SunIcon, MoonIcon
 } from './components/Icons';
 import { LiquidProgressCircle, TiltCard } from './components/LiquidProgress';
 import { auth, googleProvider } from './lib/firebase';
@@ -268,7 +270,7 @@ function SidebarToggleIcon({ collapsed = false }) {
   );
 }
 
-function AuthScreen({ onAuth, onOpenPublicPage }) {
+function AuthScreen({ onAuth, onOpenPublicPage, theme, onToggleTheme }) {
   const [view, setView] = useState('login'); // 'login' | 'register' | 'phone'
   const [name, setName] = useState('');
   const [usernameOrEmail, setUsernameOrEmail] = useState('');
@@ -483,12 +485,25 @@ function AuthScreen({ onAuth, onOpenPublicPage }) {
   return (
     <div className="auth-bg">
       <div className="auth-card">
-        <div className="auth-brand">
-          <div className="brand-mark">P</div>
-          <div>
-            <b>Planli</b>
-            <small>YOUR STUDY SPACE</small>
+        <div className="auth-brand-row">
+          <div className="auth-brand">
+            <div className="brand-mark">P</div>
+            <div>
+              <b>Planli</b>
+              <small>YOUR STUDY SPACE</small>
+            </div>
           </div>
+          {onToggleTheme && (
+            <button
+              type="button"
+              className="theme-toggle-btn"
+              onClick={onToggleTheme}
+              title={theme === 'dark' ? 'Switch to Light mode' : 'Switch to Dark mode'}
+              aria-label={theme === 'dark' ? 'Switch to Light mode' : 'Switch to Dark mode'}
+            >
+              {theme === 'dark' ? <SunIcon size={15} /> : <MoonIcon size={15} />}
+            </button>
+          )}
         </div>
 
         {/* ── VIEW 1 & 2: SIGN IN OR CREATE ACCOUNT ──────────────────────── */}
@@ -784,6 +799,20 @@ function App() {
   const [toast, setToast] = useState('');
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [quote, setQuote] = useState(() => pickRandomQuote());
+  const [theme, setTheme] = useState(() => {
+    try { return localStorage.getItem('planli_theme') === 'light' ? 'light' : 'dark'; } catch { return 'dark'; }
+  });
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', theme === 'light' ? '#f4f6fb' : '#0d0e12');
+    try { localStorage.setItem('planli_theme', theme); } catch {}
+  }, [theme]);
+
+  const toggleTheme = useCallback(() => {
+    setTheme(prev => (prev === 'dark' ? 'light' : 'dark'));
+  }, []);
 
   const refreshQuote = useCallback(() => {
     setQuote(prev => pickRandomQuote(prev?.index ?? -1));
@@ -912,6 +941,20 @@ function App() {
 
   const originalAvailability = active?.availability || makeUniformAvailability(2.2);
 
+  const realCompletion = useMemo(() => {
+    if (!active) return null;
+    return computeRealCompletion({
+      questions: activeQuestions,
+      completedTaskIds: active.completedTaskIds,
+      completedAt: active.completedAt,
+      staticSchedule,
+      startDate: active.startDate,
+      availability: active.availability,
+      pausedDates: active.pausedDates || [],
+      todayStr: today(),
+    });
+  }, [active, activeQuestions, staticSchedule]);
+
   const draftSchedule = useMemo(() => {
     if (!active || !showPreview) return null;
     return buildStaticSchedule({
@@ -921,6 +964,20 @@ function App() {
       pausedDates: draftPauseDates,
     });
   }, [active, showPreview, draftAvailability, draftPauseDates, draftStartDate, activeQuestions]);
+
+  const draftRealCompletion = useMemo(() => {
+    if (!active || !showPreview) return null;
+    return computeRealCompletion({
+      questions: activeQuestions,
+      completedTaskIds: active.completedTaskIds,
+      completedAt: active.completedAt,
+      staticSchedule,
+      startDate: draftStartDate,
+      availability: draftAvailability,
+      pausedDates: draftPauseDates,
+      todayStr: today(),
+    });
+  }, [active, showPreview, activeQuestions, staticSchedule, draftStartDate, draftAvailability, draftPauseDates]);
 
   // Revision list items computed unconditionally before any early returns (Rules of Hooks)
   const revisionIdSet = useMemo(() => new Set(active?.revisionTaskIds || []), [active?.revisionTaskIds]);
@@ -982,7 +1039,7 @@ function App() {
   function openAdjust() {
     setDraftAvailability({ ...active.availability });
     setDraftPauseDates([...(active.pausedDates || [])]);
-    setDraftStartDate(active.startDate > today() ? active.startDate : today());
+    setDraftStartDate(active.startDate || today());
     setShowPreview(false);
     setShowAdjust(true);
   }
@@ -1149,8 +1206,18 @@ function App() {
     if (publicPage === 'contact') {
       return (
         <div className="public-page-shell">
+          <div className="public-top-utility">
+            <button
+              type="button"
+              className="theme-toggle-btn"
+              onClick={toggleTheme}
+              title={theme === 'dark' ? 'Switch to Light mode' : 'Switch to Dark mode'}
+              aria-label={theme === 'dark' ? 'Switch to Light mode' : 'Switch to Dark mode'}
+            >
+              {theme === 'dark' ? <SunIcon size={15} /> : <MoonIcon size={15} />}
+            </button>
+          </div>
           <ContactPage
-            user={null}
             onBack={() => setPublicPage(null)}
             backLabel="← Back to Sign In"
             onNotify={notify}
@@ -1162,15 +1229,27 @@ function App() {
     if (publicPage === 'privacy') {
       return (
         <div className="public-page-shell">
+          <div className="public-top-utility">
+            <button
+              type="button"
+              className="theme-toggle-btn"
+              onClick={toggleTheme}
+              title={theme === 'dark' ? 'Switch to Light mode' : 'Switch to Dark mode'}
+              aria-label={theme === 'dark' ? 'Switch to Light mode' : 'Switch to Dark mode'}
+            >
+              {theme === 'dark' ? <SunIcon size={15} /> : <MoonIcon size={15} />}
+            </button>
+          </div>
           <PrivacyPolicyPage
             onBack={() => setPublicPage(null)}
+            onOpenContact={() => setPublicPage('contact')}
             backLabel="← Back to Sign In"
           />
           {toast && <div className="toast">{toast}</div>}
         </div>
       );
     }
-    return <AuthScreen onAuth={u => setUser(u)} onOpenPublicPage={setPublicPage} />;
+    return <AuthScreen onAuth={u => setUser(u)} onOpenPublicPage={setPublicPage} theme={theme} onToggleTheme={toggleTheme} />;
   }
 
   if (loading) {
@@ -1425,9 +1504,11 @@ function App() {
     )
     : [];
 
-  // For the preview modal delta
+  // For the preview modal delta & unified completion date
+  const finalCompletionDate = realCompletion?.completionDate || staticSchedule.completionDate;
+  const previewCompletionDate = draftRealCompletion?.completionDate || draftSchedule?.completionDate || finalCompletionDate;
   const daysDelta = draftSchedule
-    ? Math.round((new Date(`${draftSchedule.completionDate}T12:00:00`) - new Date(`${staticSchedule.completionDate}T12:00:00`)) / 86400000)
+    ? Math.round((new Date(`${previewCompletionDate}T12:00:00`) - new Date(`${finalCompletionDate}T12:00:00`)) / 86400000)
     : 0;
 
   // Accordion toggle: open clicked day, close if already open
@@ -1450,24 +1531,35 @@ function App() {
           <div className="brand-mark">P</div>
           <div><b>Planli</b><small>YOUR STUDY SPACE</small></div>
         </button>
-        <button
-          type="button"
-          className="sidebar-toggle-btn"
-          onClick={toggleSidebar}
-          title="Collapse sidebar (Ctrl+B)"
-          aria-label="Collapse sidebar"
-        >
-          <SidebarToggleIcon collapsed={false} />
-        </button>
-        <button
-          type="button"
-          className="mobile-menu-btn"
-          onClick={() => setMobileNavOpen(o => !o)}
-          aria-label={mobileNavOpen ? 'Close menu' : 'Open menu'}
-          aria-expanded={mobileNavOpen}
-        >
-          {mobileNavOpen ? '✕' : '☰'}
-        </button>
+        <div className="brand-actions">
+          <button
+            type="button"
+            className="theme-toggle-btn"
+            onClick={toggleTheme}
+            title={theme === 'dark' ? 'Switch to Light mode' : 'Switch to Dark mode'}
+            aria-label={theme === 'dark' ? 'Switch to Light mode' : 'Switch to Dark mode'}
+          >
+            {theme === 'dark' ? <SunIcon size={14} /> : <MoonIcon size={14} />}
+          </button>
+          <button
+            type="button"
+            className="sidebar-toggle-btn"
+            onClick={toggleSidebar}
+            title="Collapse sidebar (Ctrl+B)"
+            aria-label="Collapse sidebar"
+          >
+            <SidebarToggleIcon collapsed={false} />
+          </button>
+          <button
+            type="button"
+            className="mobile-menu-btn"
+            onClick={() => setMobileNavOpen(o => !o)}
+            aria-label={mobileNavOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={mobileNavOpen}
+          >
+            {mobileNavOpen ? '✕' : '☰'}
+          </button>
+        </div>
       </div>
       <div className="side-heading">WORKSPACE</div>
       <button
@@ -1601,6 +1693,15 @@ function App() {
             <SidebarToggleIcon collapsed={true} />
             <span>Dashboard Menu</span>
           </button>
+          <button
+            type="button"
+            className="theme-toggle-btn"
+            onClick={toggleTheme}
+            title={theme === 'dark' ? 'Switch to Light mode' : 'Switch to Dark mode'}
+            aria-label={theme === 'dark' ? 'Switch to Light mode' : 'Switch to Dark mode'}
+          >
+            {theme === 'dark' ? <SunIcon size={15} /> : <MoonIcon size={15} />}
+          </button>
         </div>
       )}
 
@@ -1633,9 +1734,9 @@ function App() {
       </div>
 
       {workspaceTab === 'contact' ? (
-        <ContactPage user={user} onBack={() => navigateTab('plans')} onNotify={notify} />
+        <ContactPage onBack={() => navigateTab('plans')} onNotify={notify} />
       ) : workspaceTab === 'privacy' ? (
-        <PrivacyPolicyPage onBack={() => navigateTab('plans')} />
+        <PrivacyPolicyPage onBack={() => navigateTab('plans')} onOpenContact={() => navigateTab('contact')} />
       ) : workspaceTab === 'revision' ? (
         <div className="revision-view">
           <div className="topbar">
@@ -1753,7 +1854,7 @@ function App() {
               <p>
                 {currentSprint?.questionCount} items this sprint ·{' '}
                 {fmtHours(currentSprint?.estimatedMinutes || 0)} total ·{' '}
-                Finish by <b>{fmtDate(staticSchedule.completionDate)}</b>
+                Finish by <b>{fmtDate(finalCompletionDate)}</b>
               </p>
             </div>
             <div className="top-actions">
@@ -1862,7 +1963,7 @@ function App() {
               </div>
               <div className="overview-kv">
                 <span>Target finish</span>
-                <strong>{fmtDate(staticSchedule.completionDate)} <small>({staticSchedule.sprints.length} sprints)</small></strong>
+                <strong>{fmtDate(finalCompletionDate)} <small>({staticSchedule.sprints.length} sprints)</small></strong>
               </div>
             </div>
           </TiltCard>
@@ -2066,9 +2167,9 @@ function App() {
             <div className="eyebrow" style={{ marginBottom: 8 }}>START DATE</div>
             <input
               type="date"
+              className="modal-date-input"
               value={draftStartDate}
               onChange={e => setDraftStartDate(e.target.value)}
-              style={{ background: '#191a21', color: '#eee', border: '1px solid #363843', borderRadius: 8, padding: '10px 12px', fontSize: 12, width: '100%' }}
             />
 
             <div className="eyebrow" style={{ margin: '18px 0 8px' }}>DAILY AVAILABILITY (MINUTES)</div>
@@ -2081,12 +2182,12 @@ function App() {
                   <span>{label}</span>
                   <div className="stepper">
                     <button type="button" onClick={() => {
-                      const n = Math.max(0, val - 30);
+                      const n = Math.max(0, val - 15);
                       setDraftAvailability(prev => ({ ...prev, [key]: n }));
                     }}>−</button>
                     <b>{hrs > 0 ? `${hrs}h ` : ''}{mins > 0 ? `${mins}m` : hrs === 0 ? '0m' : ''}</b>
                     <button type="button" onClick={() => {
-                      const n = Math.min(960, val + 30);
+                      const n = Math.min(960, val + 15);
                       setDraftAvailability(prev => ({ ...prev, [key]: n }));
                     }}>＋</button>
                   </div>
@@ -2099,9 +2200,9 @@ function App() {
               <div>
                 <input
                   type="date"
+                  className="modal-date-input modal-date-inline"
                   value={pauseDate}
                   onChange={e => setPauseDate(e.target.value)}
-                  style={{ background: '#191a21', color: '#eee', border: '1px solid #363843', borderRadius: 7, padding: '8px 11px', fontSize: 11 }}
                 />
                 <button className="button secondary small" style={{ marginLeft: 8 }} onClick={() => {
                   if (!pauseDate) return;
@@ -2145,7 +2246,7 @@ function App() {
               </div>
               <div>
                 <span>NEW FINISH</span>
-                <b>{fmtDate(draftSchedule.completionDate)}</b>
+                <b>{fmtDate(previewCompletionDate)}</b>
               </div>
               <div>
                 <span>TOTAL SPRINTS</span>
@@ -2222,7 +2323,7 @@ function LeetCodeIcon() {
     <svg width="17" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path
         d="M13.5 3.6L6.6 10.5C5.2 11.9 5.2 14.1 6.6 15.5L10.2 19.1"
-        stroke="#C5C8D4"
+        style={{ stroke: 'var(--lc-bracket, #C5C8D4)' }}
         strokeWidth="2.4"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -2249,7 +2350,7 @@ function TufIcon() {
     <svg width="21" height="16" viewBox="0 0 26 20" fill="none" aria-hidden="true">
       <path
         d="M15.8 3H11.5C9.4 3 8.1 4.2 7.6 6.4L5.2 17H8.8L9.8 12.1H14.1L14.7 9.2H10.4L10.9 7C11.1 6.1 11.6 5.8 12.5 5.8H15.2L15.8 3Z"
-        fill="#FFFFFF"
+        style={{ fill: 'var(--tuf-t-color, #FFFFFF)' }}
       />
       <path
         d="M17.2 3H20.8L24.5 10L19.5 17H15.8L20.7 10L17.2 3Z"

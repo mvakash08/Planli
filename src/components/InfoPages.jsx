@@ -1,33 +1,13 @@
 import React, { useState } from 'react';
 
-export const CONTACT_DETAILS = {
-  ownerName: 'Akash MV',
-  fullName: 'Muntha Venkata Akash',
-  email: 'mv.akash08@gmail.com',
-  githubProfile: 'https://github.com/mvakash08',
-  githubRepo: 'https://github.com/mvakash08/Planli',
-  siteUrl: 'https://planli-study.web.app',
-};
-
-export function ContactPage({ user, onBack, onNotify, backLabel = '← Back to My plans' }) {
-  const defaultName = user?.displayName || '';
-  const defaultEmail = user?.email && !user.email.endsWith('@planli.app') ? user.email : '';
-
-  const [name, setName] = useState(defaultName);
-  const [email, setEmail] = useState(defaultEmail);
+export function ContactPage({ onBack, onNotify, backLabel = '← Back to My plans' }) {
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
   const [category, setCategory] = useState('Feature Request');
   const [message, setMessage] = useState('');
   const [sending, setSending] = useState(false);
   const [sentInfo, setSentInfo] = useState('');
-
-  async function copyEmail() {
-    try {
-      await navigator.clipboard.writeText(CONTACT_DETAILS.email);
-      onNotify?.('Email copied to clipboard');
-    } catch {
-      onNotify?.(`Email: ${CONTACT_DETAILS.email}`);
-    }
-  }
+  const [sentError, setSentError] = useState('');
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -38,6 +18,7 @@ export function ContactPage({ user, onBack, onNotify, backLabel = '← Back to M
 
     setSending(true);
     setSentInfo('');
+    setSentError('');
     try {
       const res = await fetch('/api/contact', {
         method: 'POST',
@@ -47,23 +28,17 @@ export function ContactPage({ user, onBack, onNotify, backLabel = '← Back to M
       const data = await res.json().catch(() => ({}));
 
       if (res.ok && data.success) {
-        setSentInfo('Message sent! Akash will get back to you soon.');
+        setSentInfo('Message sent! The developer will get back to you soon.');
         setMessage('');
         onNotify?.('Message sent successfully');
-        setSending(false);
-        return;
+      } else {
+        setSentError(
+          data.error ||
+          'Direct message relay is not active on this host right now. Please try again later.'
+        );
       }
-
-      // Fallback to prefilled mailto if email relay isn't configured on this host
-      const subject = encodeURIComponent(`[Planli ${category}] Feedback from ${name.trim()}`);
-      const body = encodeURIComponent(`Name: ${name.trim()}\nEmail: ${email.trim()}\nCategory: ${category}\n\n${message.trim()}`);
-      window.location.href = `mailto:${CONTACT_DETAILS.email}?subject=${subject}&body=${body}`;
-      setSentInfo(`Opening your email app to send directly to ${CONTACT_DETAILS.email}.`);
     } catch {
-      const subject = encodeURIComponent(`[Planli ${category}] Feedback from ${name.trim()}`);
-      const body = encodeURIComponent(`Name: ${name.trim()}\nEmail: ${email.trim()}\nCategory: ${category}\n\n${message.trim()}`);
-      window.location.href = `mailto:${CONTACT_DETAILS.email}?subject=${subject}&body=${body}`;
-      setSentInfo(`Opening your email app to send directly to ${CONTACT_DETAILS.email}.`);
+      setSentError('Unable to reach the contact service right now. Please try again in a moment.');
     }
     setSending(false);
   }
@@ -73,8 +48,8 @@ export function ContactPage({ user, onBack, onNotify, backLabel = '← Back to M
       <div className="topbar">
         <div>
           <div className="eyebrow">SUPPORT · GET IN TOUCH</div>
-          <h1>Contact & Feedback</h1>
-          <p>Questions, bug reports, feature suggestions, or DSA sheet requests — reach out anytime.</p>
+          <h1>Contact &amp; Feedback</h1>
+          <p>Questions, bug reports, feature suggestions, or study sheet requests — reach the developer directly.</p>
         </div>
         {onBack && (
           <div className="top-actions">
@@ -88,40 +63,31 @@ export function ContactPage({ user, onBack, onNotify, backLabel = '← Back to M
       <div className="info-grid">
         <section className="info-card">
           <div className="info-card-head">
-            <div className="contact-avatar">AM</div>
+            <div className="contact-avatar" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                <polyline points="16 18 22 12 16 6" />
+                <polyline points="8 6 2 12 8 18" />
+              </svg>
+            </div>
             <div>
-              <h2>{CONTACT_DETAILS.ownerName}</h2>
-              <p>{CONTACT_DETAILS.fullName} · Creator of Planli</p>
+              <h2>Developer</h2>
+              <p>Creator &amp; Maintainer of Planli</p>
             </div>
           </div>
 
           <div className="contact-detail-list">
             <div className="contact-detail-item">
-              <span>DIRECT EMAIL</span>
-              <div className="contact-value-row">
-                <a href={`mailto:${CONTACT_DETAILS.email}`}>{CONTACT_DETAILS.email}</a>
-                <button type="button" className="button secondary small" onClick={copyEmail}>
-                  Copy
-                </button>
-              </div>
+              <span>HOW TO REACH THE DEVELOPER</span>
+              <p className="contact-muted">
+                Enter your email and feedback in the form on this page. Your message is routed securely to the developer without exposing personal contact details.
+              </p>
             </div>
 
             <div className="contact-detail-item">
-              <span>GITHUB REPOSITORY</span>
-              <div className="contact-value-row">
-                <a href={CONTACT_DETAILS.githubRepo} target="_blank" rel="noreferrer">
-                  github.com/mvakash08/Planli ↗
-                </a>
-              </div>
-            </div>
-
-            <div className="contact-detail-item">
-              <span>DEVELOPER PROFILE</span>
-              <div className="contact-value-row">
-                <a href={CONTACT_DETAILS.githubProfile} target="_blank" rel="noreferrer">
-                  github.com/mvakash08 ↗
-                </a>
-              </div>
+              <span>ACCOUNT &amp; DATA REQUESTS</span>
+              <p className="contact-muted">
+                Need help with data export, plan recovery, or account deletion? Select &ldquo;Account &amp; Data Inquiry&rdquo; in the topic menu.
+              </p>
             </div>
 
             <div className="contact-detail-item">
@@ -144,7 +110,7 @@ export function ContactPage({ user, onBack, onNotify, backLabel = '← Back to M
                 type="text"
                 value={name}
                 onChange={e => setName(e.target.value)}
-                placeholder="Akash MV"
+                placeholder="Your name"
                 required
               />
             </label>
@@ -155,7 +121,7 @@ export function ContactPage({ user, onBack, onNotify, backLabel = '← Back to M
                 type="email"
                 value={email}
                 onChange={e => setEmail(e.target.value)}
-                placeholder="you@example.com"
+                placeholder="Add your email here"
                 required
               />
             </label>
@@ -170,7 +136,7 @@ export function ContactPage({ user, onBack, onNotify, backLabel = '← Back to M
                 <option value="Feature Request">Feature Request / Improvement</option>
                 <option value="Bug Report">Bug Report</option>
                 <option value="Study Sheet Request">Study Sheet / Curriculum Request</option>
-                <option value="Account & Data">Account & Data Inquiry</option>
+                <option value="Account & Data">Account &amp; Data Inquiry</option>
                 <option value="General">General Question</option>
               </select>
             </label>
@@ -181,13 +147,14 @@ export function ContactPage({ user, onBack, onNotify, backLabel = '← Back to M
                 className="info-textarea"
                 value={message}
                 onChange={e => setMessage(e.target.value)}
-                placeholder="Tell me what we can improve in Planli…"
+                placeholder="Tell the developer what we can improve in Planli…"
                 rows={4}
                 required
               />
             </label>
 
             {sentInfo && <div className="info-success-banner">{sentInfo}</div>}
+            {sentError && <div className="auth-error">{sentError}</div>}
 
             <button type="submit" className="button primary full" disabled={sending}>
               {sending ? 'Sending…' : 'Send Message →'}
@@ -199,14 +166,14 @@ export function ContactPage({ user, onBack, onNotify, backLabel = '← Back to M
   );
 }
 
-export function PrivacyPolicyPage({ onBack, backLabel = '← Back to My plans' }) {
+export function PrivacyPolicyPage({ onBack, onOpenContact, backLabel = '← Back to My plans' }) {
   return (
     <div className="info-page">
       <div className="topbar">
         <div>
           <div className="eyebrow">LEGAL · PRIVACY POLICY</div>
           <h1>Privacy Policy</h1>
-          <p>Last updated: November 2026 · How Planli handles and protects your study data.</p>
+          <p>Last updated: December 2026 · How Planli handles and protects your study data.</p>
         </div>
         {onBack && (
           <div className="top-actions">
@@ -221,11 +188,9 @@ export function PrivacyPolicyPage({ onBack, backLabel = '← Back to My plans' }
         <section className="policy-section">
           <h3>1. Overview</h3>
           <p>
-            Planli ("we", "our", or "the app") is a personal Data Structures &amp; Algorithms (DSA) study planner
-            created and maintained by <strong>{CONTACT_DETAILS.fullName} ({CONTACT_DETAILS.ownerName})</strong>.
-            This Privacy Policy explains what information is collected when you use Planli at{' '}
-            <a href={CONTACT_DETAILS.siteUrl} target="_blank" rel="noreferrer">{CONTACT_DETAILS.siteUrl}</a>,
-            how it is used, and the controls you have over your data.
+            Planli (&ldquo;we&rdquo;, &ldquo;our&rdquo;, or &ldquo;the app&rdquo;) is a personal Data Structures &amp; Algorithms (DSA) study planner
+            built and maintained by <strong>the Planli Developer</strong>. This Privacy Policy explains what information
+            is collected when you use Planli, how it is used, and the controls you have over your data.
           </p>
         </section>
 
@@ -243,7 +208,7 @@ export function PrivacyPolicyPage({ onBack, backLabel = '← Back to My plans' }
               under your private user account path.
             </li>
             <li>
-              <strong>Local UI Preferences:</strong> Non-sensitive interface preferences (such as collapsed sidebar
+              <strong>Local UI Preferences:</strong> Non-sensitive interface preferences (such as theme mode and collapsed sidebar
               state) may be stored in your browser&apos;s <code>localStorage</code> or <code>sessionStorage</code>.
             </li>
           </ul>
@@ -254,7 +219,7 @@ export function PrivacyPolicyPage({ onBack, backLabel = '← Back to My plans' }
           <ul>
             <li>To authenticate your account and sync your study plans across your devices.</li>
             <li>
-              To send an automated login notification and consistency reminder email when you sign in with a valid
+              To send an automated welcome email when you sign in for the first time with a valid
               email address.
             </li>
             <li>To respond to feedback, bug reports, or support requests submitted through the Contact page.</li>
@@ -268,7 +233,7 @@ export function PrivacyPolicyPage({ onBack, backLabel = '← Back to My plans' }
           <ul>
             <li><strong>Google Firebase (Authentication &amp; Cloud Firestore):</strong> Manages secure sign-in and cloud plan storage.</li>
             <li><strong>Fast2SMS (when Mobile OTP is used):</strong> Dispatches and verifies one-time SMS login codes.</li>
-            <li><strong>Hosting &amp; Email Delivery Providers:</strong> Serves the web application and delivers automated login or contact emails when enabled.</li>
+            <li><strong>Hosting &amp; Email Delivery Providers:</strong> Serves the web application and delivers automated welcome or contact emails when enabled.</li>
           </ul>
         </section>
 
@@ -277,14 +242,21 @@ export function PrivacyPolicyPage({ onBack, backLabel = '← Back to My plans' }
           <ul>
             <li>
               <strong>Export &amp; Import:</strong> You can export all your study plans at any time as a portable JSON
-              backup file from the sidebar and re-import them whenever needed.
+              backup file from Settings and re-import them whenever needed.
             </li>
             <li>
               <strong>Plan Deletion:</strong> You can delete any individual study plan directly from the sidebar.
             </li>
             <li>
-              <strong>Account Removal:</strong> To request complete deletion of your account and cloud records, email{' '}
-              <a href={`mailto:${CONTACT_DETAILS.email}`}>{CONTACT_DETAILS.email}</a>.
+              <strong>Account Removal:</strong> To request complete deletion of your account and cloud records, submit a
+              request to the developer via the{' '}
+              {onOpenContact ? (
+                <button type="button" className="auth-link" onClick={onOpenContact}>
+                  Contact page
+                </button>
+              ) : (
+                'Contact page'
+              )}.
             </li>
           </ul>
         </section>
@@ -301,10 +273,15 @@ export function PrivacyPolicyPage({ onBack, backLabel = '← Back to My plans' }
         <section className="policy-section">
           <h3>7. Contact</h3>
           <p>
-            If you have questions about this Privacy Policy or your data, contact{' '}
-            <strong>{CONTACT_DETAILS.ownerName}</strong> at{' '}
-            <a href={`mailto:${CONTACT_DETAILS.email}`}>{CONTACT_DETAILS.email}</a> or via{' '}
-            <a href={CONTACT_DETAILS.githubRepo} target="_blank" rel="noreferrer">GitHub</a>.
+            If you have questions about this Privacy Policy or your data, please reach out to the{' '}
+            <strong>Developer</strong> through the{' '}
+            {onOpenContact ? (
+              <button type="button" className="auth-link" onClick={onOpenContact}>
+                Contact page
+              </button>
+            ) : (
+              'Contact page'
+            )}.
           </p>
         </section>
       </article>
