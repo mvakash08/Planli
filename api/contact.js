@@ -1,6 +1,6 @@
 // Vercel Serverless Function: Contact / Feedback Submission
 
-const OWNER_EMAIL = "mv.akash08@gmail.com";
+const OWNER_EMAIL = process.env.CONTACT_TO_EMAIL || process.env.MAIL_FROM_EMAIL || "mv.akash08@gmail.com";
 
 function escapeHtml(str) {
   return String(str || "")
@@ -11,7 +11,6 @@ function escapeHtml(str) {
 }
 
 export default async function handler(req, res) {
-  res.setHeader("Access-Control-Allow-Credentials", true);
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Methods", "GET,OPTIONS,POST");
   res.setHeader(

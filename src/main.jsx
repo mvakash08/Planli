@@ -7,6 +7,7 @@ import { getAllPlans, savePlan, deletePlan } from './lib/firestore-db';
 import { serializeBackup, parseAndNormalizeBackup } from './lib/backup';
 import { pickRandomQuote, computeStudyStreak } from './lib/streak';
 import { computeRealCompletion } from './lib/realCompletion';
+import { apiUrl } from './lib/apiBase';
 import { ContactPage, PrivacyPolicyPage } from './components/InfoPages';
 import {
   GridIcon, StarIcon, MailIcon, ShieldIcon, DownloadIcon, UploadIcon,
@@ -251,9 +252,8 @@ function sendFirstTimeWelcomeEmail(user, providerLabel, isNewUser) {
   const key = `planli_welcomed_${user.uid}`;
   try {
     if (localStorage.getItem(key)) return;
-    localStorage.setItem(key, '1');
   } catch {}
-  fetch('/api/send-login-email', {
+  fetch(apiUrl('/api/send-login-email'), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
@@ -262,7 +262,14 @@ function sendFirstTimeWelcomeEmail(user, providerLabel, isNewUser) {
       provider: providerLabel,
       firstSignIn: true,
     }),
-  }).catch(() => {});
+  })
+    .then(r => r.json().catch(() => ({})))
+    .then(data => {
+      if (data?.success) {
+        try { localStorage.setItem(key, '1'); } catch {}
+      }
+    })
+    .catch(() => {});
 }
 
 function SidebarToggleIcon({ collapsed = false }) {
@@ -397,7 +404,7 @@ function AuthScreen({ onAuth, onOpenPublicPage, theme, onToggleTheme }) {
     setLoading(true);
     try {
       // 1. Try Fast2SMS Backend endpoint
-      const res = await fetch('/api/send-otp', {
+      const res = await fetch(apiUrl('/api/send-otp'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ phone: cleanPhone })
@@ -458,7 +465,7 @@ function AuthScreen({ onAuth, onOpenPublicPage, theme, onToggleTheme }) {
       }
 
       // 2. Verify through Fast2SMS backend
-      const res = await fetch('/api/verify-otp', {
+      const res = await fetch(apiUrl('/api/verify-otp'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ phone: cleanPhone, otp: code })

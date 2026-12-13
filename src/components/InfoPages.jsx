@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { apiUrl } from '../lib/apiBase';
 
 export function ContactPage({ onBack, onNotify, backLabel = '← Back to My plans' }) {
   const [name, setName] = useState('');
@@ -20,7 +21,7 @@ export function ContactPage({ onBack, onNotify, backLabel = '← Back to My plan
     setSentInfo('');
     setSentError('');
     try {
-      const res = await fetch('/api/contact', {
+      const res = await fetch(apiUrl('/api/contact'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name, email, category, message }),
