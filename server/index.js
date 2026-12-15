@@ -2,6 +2,7 @@
 import http from 'http';
 import sendLoginEmailHandler from '../api/send-login-email.js';
 import contactHandler from '../api/contact.js';
+import emailOtpHandler from '../api/email-otp.js';
 
 const PORT = process.env.PORT || 3001;
 const FAST2SMS_API_KEY = process.env.FAST2SMS_API_KEY || "99Sf6HoQlZhY9a6l2gEAd4EF1hER3pTS3AqepBRVOq6MLL9jMIwOLDU3yG9VpkJ0hPcaGil0Sot6M1Eh";
@@ -149,6 +150,10 @@ const server = http.createServer(async (req, res) => {
 
   if ((req.method === 'POST' || req.method === 'OPTIONS') && url.pathname === '/api/contact') {
     return runVercelHandler(contactHandler);
+  }
+
+  if ((req.method === 'POST' || req.method === 'OPTIONS') && url.pathname === '/api/email-otp') {
+    return runVercelHandler(emailOtpHandler);
   }
 
   return sendJson(res, 404, { error: 'Not found' });

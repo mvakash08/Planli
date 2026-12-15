@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState, useCallback } from 'react';
+import React, { useEffect, useMemo, useState, useCallback, useRef } from 'react';
 import { createRoot } from 'react-dom/client';
 import striver180Data from './data/striver180.json';
 import striverA2ZData from './data/striverA2Z.json';
@@ -10,11 +10,12 @@ import { computeRealCompletion } from './lib/realCompletion';
 import { apiUrl } from './lib/apiBase';
 import { ContactPage, PrivacyPolicyPage } from './components/InfoPages';
 import {
-  GridIcon, StarIcon, MailIcon, ShieldIcon, DownloadIcon, UploadIcon,
-  LogOutIcon, SearchIcon, LayersIcon, SlidersIcon, NoteIcon, RefreshIcon, StreakFlameIcon,
-  SunIcon, MoonIcon
+  GridIcon, StarIcon, SearchIcon, LayersIcon, SlidersIcon,
+  NoteIcon, RefreshIcon, StreakFlameIcon, SunIcon, MoonIcon
 } from './components/Icons';
 import { LiquidProgressCircle, TiltCard } from './components/LiquidProgress';
+import { ProfileMenu } from './components/ProfileMenu';
+import { LandingPage } from './components/LandingPage';
 import { auth, googleProvider } from './lib/firebase';
 import {
   createUserWithEmailAndPassword,
@@ -286,13 +287,35 @@ function SidebarToggleIcon({ collapsed = false }) {
   );
 }
 
-function AuthScreen({ onAuth, onOpenPublicPage, theme, onToggleTheme }) {
-  const [view, setView] = useState('login'); // 'login' | 'register' | 'phone'
+function AuthScreen({
+  onAuth,
+  onOpenPublicPage,
+  theme,
+  onToggleTheme,
+  initialMode = 'login',
+  onBackToLanding,
+  presetSubtitle,
+}) {
+  const [view, setView] = useState(initialMode || 'login'); // 'login' | 'register' | 'phone'
   const [name, setName] = useState('');
   const [usernameOrEmail, setUsernameOrEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [otpStep, setOtpStep] = useState(false);
+  const [emailOtpCode, setEmailOtpCode] = useState('');
+  const [otpToken, setOtpToken] = useState('');
+  const [otpInfo, setOtpInfo] = useState('');
+  const [resendingOtp, setResendingOtp] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    setView(initialMode || 'login');
+    setOtpStep(false);
+    setEmailOtpCode('');
+    setOtpToken('');
+    setOtpInfo('');
+    setError('');
+  }, [initialMode]);
 
   // Mobile phone OTP state
   const [countryCode, setCountryCode] = useState('+91');
@@ -344,12 +367,60 @@ function AuthScreen({ onAuth, onOpenPublicPage, theme, onToggleTheme }) {
     }
   }
 
-  // 1. Username / Email + Password Login or Register
+  // 1. Username / Email + Password Login or OTP-Verified Register
+  async function sendRegistrationOtp() {
+    const cleanEmail = usernameOrEmail.trim().toLowerCase();
+    if (!name.trim()) {
+      setError('Please enter your name.');
+      return false;
+    }
+    if (!cleanEmail.includes('@') || cleanEmail.endsWith('@planli.app')) {
+      setError('Please enter a valid personal email address so we can send your 6-digit verification code.');
+      return false;
+    }
+    if (password.length < 6) {
+      setError('Password must be at least 6 characters.');
+      return false;
+    }
+
+    const res = await fetch(apiUrl('/api/email-otp'), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'send', email: cleanEmail, name: name.trim() }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.token) {
+      setError(data.error || 'Could not send verification code. Please try again.');
+      return false;
+    }
+
+    setOtpToken(data.token);
+    setOtpStep(true);
+    setEmailOtpCode('');
+    setOtpInfo(
+      data.message ||
+        `We sent a 6-digit code to ${cleanEmail}. Enter it below to verify your email.`,
+    );
+    return true;
+  }
+
+  async function handleResendOtp() {
+    setError('');
+    setResendingOtp(true);
+    try {
+      await sendRegistrationOtp();
+    } catch {
+      setError('Network error while resending code. Please try again.');
+    } finally {
+      setResendingOtp(false);
+    }
+  }
+
   async function handleCredentialsSubmit(e) {
     e.preventDefault();
     setError('');
     if (!usernameOrEmail.trim()) {
-      setError('Please enter your username or email.');
+      setError(view === 'register' ? 'Please enter your email address.' : 'Please enter your username or email.');
       return;
     }
     if (!password) {
@@ -360,11 +431,40 @@ function AuthScreen({ onAuth, onOpenPublicPage, theme, onToggleTheme }) {
     try {
       const emailToUse = resolveEmail(usernameOrEmail);
       if (view === 'register') {
-        if (!name.trim()) { setError('Please enter your name.'); setLoading(false); return; }
-        if (password.length < 6) { setError('Password must be at least 6 characters.'); setLoading(false); return; }
-        const cred = await createUserWithEmailAndPassword(auth, emailToUse, password);
-        await updateProfile(cred.user, { displayName: name.trim() || usernameOrEmail.trim() });
-        sendFirstTimeWelcomeEmail({ ...cred.user, displayName: name.trim() || usernameOrEmail.trim() }, 'Email Signup', true);
+        if (!otpStep) {
+          await sendRegistrationOtp();
+          setLoading(false);
+          return;
+        }
+
+        const cleanCode = emailOtpCode.trim();
+        if (!/^\d{6}$/.test(cleanCode)) {
+          setError('Please enter the 6-digit verification code sent to your email.');
+          setLoading(false);
+          return;
+        }
+
+        const cleanEmail = usernameOrEmail.trim().toLowerCase();
+        const verifyRes = await fetch(apiUrl('/api/email-otp'), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'verify',
+            email: cleanEmail,
+            otp: cleanCode,
+            token: otpToken,
+          }),
+        });
+        const verifyData = await verifyRes.json().catch(() => ({}));
+        if (!verifyRes.ok || !verifyData.verified) {
+          setError(verifyData.error || 'Invalid or expired code. Please check your inbox or resend.');
+          setLoading(false);
+          return;
+        }
+
+        const cred = await createUserWithEmailAndPassword(auth, cleanEmail, password);
+        await updateProfile(cred.user, { displayName: name.trim() || cleanEmail.split('@')[0] });
+        sendFirstTimeWelcomeEmail({ ...cred.user, displayName: name.trim() || cleanEmail.split('@')[0] }, 'Email Signup', true);
         onAuth(cred.user);
       } else {
         const cred = await signInWithEmailAndPassword(auth, emailToUse, password);
@@ -527,17 +627,23 @@ function AuthScreen({ onAuth, onOpenPublicPage, theme, onToggleTheme }) {
           <div>
             <div className="auth-header-block">
               <h2 className="auth-title">
-                {view === 'login' ? 'Sign in to Planli' : 'Create your account'}
+                {view === 'login'
+                  ? 'Sign in to Planli'
+                  : otpStep
+                    ? 'Verify your email'
+                    : 'Create your account'}
               </h2>
               <p className="auth-sub">
                 {view === 'login'
                   ? 'Enter your username or email to continue to your roadmap.'
-                  : 'Set up your personalized DSA study plan in seconds.'}
+                  : otpStep
+                    ? otpInfo
+                    : (presetSubtitle || 'Verify your email with a 6-digit OTP to start your personalized DSA plan.')}
               </p>
             </div>
 
             <form onSubmit={handleCredentialsSubmit} className="auth-form">
-              {view === 'register' && (
+              {view === 'register' && !otpStep && (
                 <label className="auth-field">
                   <span>Your Name</span>
                   <input
@@ -551,30 +657,77 @@ function AuthScreen({ onAuth, onOpenPublicPage, theme, onToggleTheme }) {
                 </label>
               )}
 
-              <label className="auth-field">
-                <span>Username or Email</span>
-                <input
-                  type="text"
-                  value={usernameOrEmail}
-                  onChange={e => setUsernameOrEmail(e.target.value)}
-                  placeholder="your_username or you@email.com"
-                  autoComplete="username"
-                  autoFocus
-                  required
-                />
-              </label>
+              {!otpStep && (
+                <>
+                  <label className="auth-field">
+                    <span>{view === 'register' ? 'Email Address (OTP Verified)' : 'Username or Email'}</span>
+                    <input
+                      type={view === 'register' ? 'email' : 'text'}
+                      value={usernameOrEmail}
+                      onChange={e => setUsernameOrEmail(e.target.value)}
+                      placeholder={view === 'register' ? 'you@gmail.com' : 'your_username or you@email.com'}
+                      autoComplete={view === 'register' ? 'email' : 'username'}
+                      autoFocus
+                      required
+                    />
+                  </label>
 
-              <label className="auth-field">
-                <span>Password</span>
-                <input
-                  type="password"
-                  value={password}
-                  onChange={e => setPassword(e.target.value)}
-                  placeholder={view === 'register' ? 'Create password (min 6 chars)' : 'Your password'}
-                  autoComplete={view === 'register' ? 'new-password' : 'current-password'}
-                  required
-                />
-              </label>
+                  <label className="auth-field">
+                    <span>Password</span>
+                    <input
+                      type="password"
+                      value={password}
+                      onChange={e => setPassword(e.target.value)}
+                      placeholder={view === 'register' ? 'Create password (min 6 chars)' : 'Your password'}
+                      autoComplete={view === 'register' ? 'new-password' : 'current-password'}
+                      required
+                    />
+                  </label>
+                </>
+              )}
+
+              {view === 'register' && otpStep && (
+                <div className="auth-otp-box">
+                  <label className="auth-field">
+                    <span>6-Digit Verification Code</span>
+                    <input
+                      type="text"
+                      inputMode="numeric"
+                      pattern="[0-9]{6}"
+                      maxLength={6}
+                      value={emailOtpCode}
+                      onChange={e => setEmailOtpCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                      placeholder="123456"
+                      className="auth-otp-input"
+                      autoFocus
+                      required
+                    />
+                  </label>
+                  <div className="auth-otp-actions">
+                    <button
+                      type="button"
+                      className="auth-link"
+                      onClick={() => {
+                        setOtpStep(false);
+                        setEmailOtpCode('');
+                        setOtpToken('');
+                        setOtpInfo('');
+                        setError('');
+                      }}
+                    >
+                      ← Change email
+                    </button>
+                    <button
+                      type="button"
+                      className="auth-link"
+                      disabled={resendingOtp}
+                      onClick={handleResendOtp}
+                    >
+                      {resendingOtp ? 'Sending…' : 'Resend code'}
+                    </button>
+                  </div>
+                </div>
+              )}
 
               {error && <div className="auth-error">{error}</div>}
 
@@ -583,7 +736,9 @@ function AuthScreen({ onAuth, onOpenPublicPage, theme, onToggleTheme }) {
                   ? 'Please wait…'
                   : view === 'login'
                     ? 'Sign In →'
-                    : 'Create Account & Start →'}
+                    : otpStep
+                      ? 'Verify Code & Create Account →'
+                      : 'Send Verification Code →'}
               </button>
             </form>
 
@@ -594,7 +749,7 @@ function AuthScreen({ onAuth, onOpenPublicPage, theme, onToggleTheme }) {
                   <button
                     type="button"
                     className="auth-link"
-                    onClick={() => { setView('register'); setError(''); }}
+                    onClick={() => { setView('register'); setOtpStep(false); setError(''); }}
                   >
                     Create one
                   </button>
@@ -605,11 +760,21 @@ function AuthScreen({ onAuth, onOpenPublicPage, theme, onToggleTheme }) {
                   <button
                     type="button"
                     className="auth-link"
-                    onClick={() => { setView('login'); setError(''); }}
+                    onClick={() => { setView('login'); setOtpStep(false); setError(''); }}
                   >
                     Sign in
                   </button>
                 </p>
+              )}
+              {onBackToLanding && (
+                <button
+                  type="button"
+                  className="auth-link"
+                  style={{ marginTop: 8, display: 'inline-block' }}
+                  onClick={onBackToLanding}
+                >
+                  ← Back to interactive preview
+                </button>
               )}
             </div>
 
@@ -813,7 +978,8 @@ function App() {
 
   const [noteTaskId, setNoteTaskId] = useState(null);
   const [toast, setToast] = useState('');
-  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [authModal, setAuthModal] = useState(null);
+  const pendingPresetRef = useRef(null);
   const [quote, setQuote] = useState(() => pickRandomQuote());
   const [theme, setTheme] = useState(() => {
     try { return localStorage.getItem('planli_theme') === 'light' ? 'light' : 'dark'; } catch { return 'dark'; }
@@ -857,7 +1023,8 @@ function App() {
           toggleSidebar();
         }
       } else if (e.key === 'Escape') {
-        if (showPreview) setShowPreview(false);
+        if (authModal) setAuthModal(null);
+        else if (showPreview) setShowPreview(false);
         else if (showAdjust) setShowAdjust(false);
         else if (showSprintDrawer) setShowSprintDrawer(false);
         else if (planToDelete) setPlanToDelete(null);
@@ -867,7 +1034,7 @@ function App() {
     }
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [toggleSidebar, showPreview, showAdjust, showSprintDrawer, planToDelete, showNewPlan, plans.length, mobileNavOpen]);
+  }, [toggleSidebar, authModal, showPreview, showAdjust, showSprintDrawer, planToDelete, showNewPlan, plans.length, mobileNavOpen]);
 
   // ── Auth state listener ───────────────────────────────────────────────────
   useEffect(() => {
@@ -899,12 +1066,20 @@ function App() {
       if (!saved.length) {
         setPlans([]);
         setActiveId(null);
-        setNewPlanSheetType('striver180');
-        setNewPlanName('Striver 180');
+        const preset = pendingPresetRef.current;
+        pendingPresetRef.current = null;
+        const presetSheet = preset?.sheetType === 'striverA2Z' ? 'striverA2Z' : 'striver180';
+        const presetHours =
+          typeof preset?.hours === 'number' && preset.hours >= 0.5
+            ? Math.round(preset.hours * 10) / 10
+            : 2.2;
+        setNewPlanSheetType(presetSheet);
+        setNewPlanName(presetSheet === 'striverA2Z' ? 'Striver A-Z' : 'Striver 180');
         setNewPlanStartDate(today());
-        setNewPlanHours(2.2);
+        setNewPlanHours(presetHours);
         setShowNewPlan(true);
       } else {
+        pendingPresetRef.current = null;
         setPlans(saved);
         setActiveId(saved[0].id);
       }
@@ -1166,6 +1341,8 @@ function App() {
     setPlans([]);
     setActiveId(null);
     setPublicPage(null);
+    setAuthModal(null);
+    pendingPresetRef.current = null;
   }
 
   function exportBackup() {
@@ -1214,6 +1391,24 @@ function App() {
     }
   }
 
+  function handleOpenAuthFromLanding({ mode = 'register', presetSheet, presetHours } = {}) {
+    if (presetSheet || presetHours) {
+      pendingPresetRef.current = {
+        sheetType: presetSheet === 'striverA2Z' ? 'striverA2Z' : 'striver180',
+        hours: presetHours,
+      };
+    }
+    const sheetLabel = presetSheet === 'striverA2Z' ? 'Striver A-Z' : 'Striver 180';
+    const hrsLabel = typeof presetHours === 'number' ? ` · ${presetHours} hrs/day` : '';
+    setAuthModal({
+      mode,
+      presetSubtitle:
+        mode === 'register' && presetSheet
+          ? `Verify your email with a 6-digit OTP to save your ${sheetLabel} plan${hrsLabel}.`
+          : undefined,
+    });
+  }
+
   // ── Render: auth check ────────────────────────────────────────────────────
   if (user === undefined) {
     return <div className="loading-screen"><div className="brand-mark">P</div><p>Checking your session…</p></div>;
@@ -1235,7 +1430,7 @@ function App() {
           </div>
           <ContactPage
             onBack={() => setPublicPage(null)}
-            backLabel="← Back to Sign In"
+            backLabel="← Back to Home"
             onNotify={notify}
           />
           {toast && <div className="toast">{toast}</div>}
@@ -1259,13 +1454,54 @@ function App() {
           <PrivacyPolicyPage
             onBack={() => setPublicPage(null)}
             onOpenContact={() => setPublicPage('contact')}
-            backLabel="← Back to Sign In"
+            backLabel="← Back to Home"
           />
           {toast && <div className="toast">{toast}</div>}
         </div>
       );
     }
-    return <AuthScreen onAuth={u => setUser(u)} onOpenPublicPage={setPublicPage} theme={theme} onToggleTheme={toggleTheme} />;
+    return (
+      <>
+        <LandingPage
+          sheets={SHEETS}
+          theme={theme}
+          onToggleTheme={toggleTheme}
+          onOpenAuth={handleOpenAuthFromLanding}
+          onOpenContact={() => setPublicPage('contact')}
+          onOpenPrivacy={() => setPublicPage('privacy')}
+        />
+        {authModal && (
+          <div
+            className="modal-backdrop auth-modal-backdrop"
+            onClick={() => setAuthModal(null)}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Sign in or create account"
+          >
+            <div className="auth-modal-wrap" onClick={e => e.stopPropagation()}>
+              <button
+                type="button"
+                className="icon-button close-simple auth-modal-close"
+                onClick={() => setAuthModal(null)}
+                aria-label="Close authentication modal"
+              >
+                ×
+              </button>
+              <AuthScreen
+                initialMode={authModal.mode}
+                presetSubtitle={authModal.presetSubtitle}
+                onBackToLanding={() => setAuthModal(null)}
+                onAuth={u => { setAuthModal(null); setUser(u); }}
+                onOpenPublicPage={page => { setAuthModal(null); setPublicPage(page); }}
+                theme={theme}
+                onToggleTheme={toggleTheme}
+              />
+            </div>
+          </div>
+        )}
+        {toast && <div className="toast">{toast}</div>}
+      </>
+    );
   }
 
   if (loading) {
@@ -1548,15 +1784,18 @@ function App() {
           <div><b>Planli</b><small>YOUR STUDY SPACE</small></div>
         </button>
         <div className="brand-actions">
-          <button
-            type="button"
-            className="theme-toggle-btn"
-            onClick={toggleTheme}
-            title={theme === 'dark' ? 'Switch to Light mode' : 'Switch to Dark mode'}
-            aria-label={theme === 'dark' ? 'Switch to Light mode' : 'Switch to Dark mode'}
-          >
-            {theme === 'dark' ? <SunIcon size={14} /> : <MoonIcon size={14} />}
-          </button>
+          <div className="mobile-profile-slot">
+            <ProfileMenu
+              user={user}
+              theme={theme}
+              onToggleTheme={toggleTheme}
+              onExport={exportBackup}
+              onImport={importBackup}
+              onOpenContact={() => navigateTab('contact')}
+              onOpenPrivacy={() => navigateTab('privacy')}
+              onSignOut={handleSignOut}
+            />
+          </div>
           <button
             type="button"
             className="sidebar-toggle-btn"
@@ -1640,88 +1879,41 @@ function App() {
       <button className="new-plan-button" onClick={() => { setShowNewPlan(true); setMobileNavOpen(false); }}>＋ New plan</button>
 
       <div className="sidebar-bottom">
-        <button
-          type="button"
-          className={`settings-trigger side-util-btn ${settingsOpen || workspaceTab === 'contact' || workspaceTab === 'privacy' ? 'open' : ''}`}
-          onClick={() => setSettingsOpen(o => !o)}
-          aria-expanded={settingsOpen}
-        >
-          <SlidersIcon size={15} />
-          <span>Settings</span>
-          <span className="settings-chevron">{settingsOpen ? '▾' : '▸'}</span>
-        </button>
-
-        {settingsOpen && (
-          <div className="settings-organizer">
-            <div className="settings-group">
-              <div className="settings-group-label">DATA &amp; BACKUP</div>
-              <button type="button" onClick={exportBackup} className="side-util-btn settings-sub-item">
-                <DownloadIcon size={14} />
-                <span>Export backup</span>
-              </button>
-              <label className="import-button side-util-btn settings-sub-item">
-                <UploadIcon size={14} />
-                <span>Import backup</span>
-                <input type="file" accept=".json" onChange={importBackup} />
-              </label>
-            </div>
-
-            <div className="settings-group">
-              <div className="settings-group-label">SUPPORT &amp; LEGAL</div>
-              <button
-                type="button"
-                className={`side-util-btn settings-sub-item ${workspaceTab === 'contact' ? 'active-sub' : ''}`}
-                onClick={() => navigateTab('contact')}
-              >
-                <MailIcon size={14} />
-                <span>Contact</span>
-              </button>
-              <button
-                type="button"
-                className={`side-util-btn settings-sub-item ${workspaceTab === 'privacy' ? 'active-sub' : ''}`}
-                onClick={() => navigateTab('privacy')}
-              >
-                <ShieldIcon size={14} />
-                <span>Privacy Policy</span>
-              </button>
-            </div>
-          </div>
-        )}
-
-        <button onClick={handleSignOut} className="sign-out-btn side-util-btn">
-          <LogOutIcon />
-          <span>Sign out ({user.displayName || user.email})</span>
-        </button>
-        <p>Planli v0.2 · synced to cloud</p>
+        <p>Planli · synced to cloud</p>
       </div>
     </aside>
 
     <main className="main-content">
-      {sidebarCollapsed && (
-        <div className="dashboard-restore-bar">
-          <button
-            type="button"
-            className="sidebar-restore-btn"
-            onClick={toggleSidebar}
-            title="Show sidebar (Ctrl+B)"
-            aria-label="Show sidebar"
-          >
-            <SidebarToggleIcon collapsed={true} />
-            <span>Dashboard Menu</span>
-          </button>
-          <button
-            type="button"
-            className="theme-toggle-btn"
-            onClick={toggleTheme}
-            title={theme === 'dark' ? 'Switch to Light mode' : 'Switch to Dark mode'}
-            aria-label={theme === 'dark' ? 'Switch to Light mode' : 'Switch to Dark mode'}
-          >
-            {theme === 'dark' ? <SunIcon size={15} /> : <MoonIcon size={15} />}
-          </button>
+      <div className="app-top-utility">
+        <div className="app-top-utility-left">
+          {sidebarCollapsed && (
+            <button
+              type="button"
+              className="sidebar-restore-btn"
+              onClick={toggleSidebar}
+              title="Show sidebar (Ctrl+B)"
+              aria-label="Show sidebar"
+            >
+              <SidebarToggleIcon collapsed={true} />
+              <span>Dashboard Menu</span>
+            </button>
+          )}
         </div>
-      )}
+        <div className="app-top-utility-right">
+          <ProfileMenu
+            user={user}
+            theme={theme}
+            onToggleTheme={toggleTheme}
+            onExport={exportBackup}
+            onImport={importBackup}
+            onOpenContact={() => navigateTab('contact')}
+            onOpenPrivacy={() => navigateTab('privacy')}
+            onSignOut={handleSignOut}
+          />
+        </div>
+      </div>
 
-      {/* Mobile-only tab bar so Revision List & Support are always reachable on phones */}
+      {/* Mobile-only tab bar so Revision List stays one tap away on phones */}
       <div className="mobile-tab-bar">
         <button
           className={`button small ${workspaceTab === 'plans' ? 'primary' : 'secondary'}`}
@@ -1734,18 +1926,6 @@ function App() {
           onClick={() => navigateTab('revision')}
         >
           <StarIcon size={13} filled={revisionCount > 0} /> Revision ({revisionCount})
-        </button>
-        <button
-          className={`button small ${workspaceTab === 'contact' ? 'primary' : 'secondary'}`}
-          onClick={() => navigateTab('contact')}
-        >
-          <MailIcon size={13} /> Contact
-        </button>
-        <button
-          className={`button small ${workspaceTab === 'privacy' ? 'primary' : 'secondary'}`}
-          onClick={() => navigateTab('privacy')}
-        >
-          <ShieldIcon size={13} /> Policy
         </button>
       </div>
 
