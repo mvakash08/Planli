@@ -4,6 +4,7 @@ import {
   LogOutIcon,
   MailIcon,
   MoonIcon,
+  RefreshIcon,
   ShieldIcon,
   SunIcon,
   UploadIcon,
@@ -26,6 +27,9 @@ export function ProfileMenu({
   onToggleTheme,
   onExport,
   onImport,
+  onOpenSync,
+  syncedCount = 0,
+  onUnsync,
   onOpenContact,
   onOpenPrivacy,
   onSignOut,
@@ -150,6 +154,28 @@ export function ProfileMenu({
 
           <div className="profile-dropdown-group">
             <span className="profile-group-label">Preferences &amp; Backups</span>
+            {onOpenSync && (
+              <button
+                type="button"
+                role="menuitem"
+                className="profile-menu-item"
+                onClick={() => handleAction(onOpenSync)}
+              >
+                <span className="profile-menu-icon"><RefreshIcon /></span>
+                <span className="profile-menu-text">Sync LeetCode / TUF</span>
+              </button>
+            )}
+            {onUnsync && syncedCount > 0 && (
+              <button
+                type="button"
+                role="menuitem"
+                className="profile-menu-item danger"
+                onClick={() => handleAction(onUnsync)}
+              >
+                <span className="profile-menu-icon"><RefreshIcon /></span>
+                <span className="profile-menu-text">Unsync LC / TUF ({syncedCount})</span>
+              </button>
+            )}
             <button
               type="button"
               role="menuitem"

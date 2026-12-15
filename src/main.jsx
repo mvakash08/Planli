@@ -7,6 +7,7 @@ import { getAllPlans, savePlan, deletePlan } from './lib/firestore-db';
 import { serializeBackup, parseAndNormalizeBackup } from './lib/backup';
 import { pickRandomQuote, computeStudyStreak } from './lib/streak';
 import { computeRealCompletion } from './lib/realCompletion';
+import { applySyncedIdsToPlan, getSyncedCountForPlan, revertSyncedIdsFromPlan } from './lib/progressSync';
 import { apiUrl } from './lib/apiBase';
 import { ContactPage, PrivacyPolicyPage } from './components/InfoPages';
 import {
@@ -16,6 +17,7 @@ import {
 import { LiquidProgressCircle, TiltCard } from './components/LiquidProgress';
 import { ProfileMenu } from './components/ProfileMenu';
 import { LandingPage } from './components/LandingPage';
+import { SyncProgressModal } from './components/SyncProgressModal';
 import { auth, googleProvider } from './lib/firebase';
 import {
   createUserWithEmailAndPassword,
@@ -961,6 +963,7 @@ function App() {
   const [showAdjust, setShowAdjust] = useState(false);
   const [showPreview, setShowPreview] = useState(false);
   const [showSprintDrawer, setShowSprintDrawer] = useState(false);
+  const [showSyncModal, setShowSyncModal] = useState(false);
   const [draftAvailability, setDraftAvailability] = useState(makeUniformAvailability(2.2));
   const [draftPauseDates, setDraftPauseDates] = useState([]);
   const [draftStartDate, setDraftStartDate] = useState(today());
@@ -1024,6 +1027,7 @@ function App() {
         }
       } else if (e.key === 'Escape') {
         if (authModal) setAuthModal(null);
+        else if (showSyncModal) setShowSyncModal(false);
         else if (showPreview) setShowPreview(false);
         else if (showAdjust) setShowAdjust(false);
         else if (showSprintDrawer) setShowSprintDrawer(false);
@@ -1034,7 +1038,7 @@ function App() {
     }
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [toggleSidebar, authModal, showPreview, showAdjust, showSprintDrawer, planToDelete, showNewPlan, plans.length, mobileNavOpen]);
+  }, [toggleSidebar, authModal, showSyncModal, showPreview, showAdjust, showSprintDrawer, planToDelete, showNewPlan, plans.length, mobileNavOpen]);
 
   // ── Auth state listener ───────────────────────────────────────────────────
   useEffect(() => {
@@ -1245,12 +1249,13 @@ function App() {
         ? done.filter(id => id !== taskId)
         : [...done, taskId];
       const nextCompletedAt = { ...(current.completedAt || {}) };
+      const nextSynced = (current.syncedTaskIds || []).filter(id => id !== taskId);
       if (isRemoving) {
         delete nextCompletedAt[String(taskId)];
       } else {
         nextCompletedAt[String(taskId)] = todayDate;
       }
-      const next = { ...current, completedTaskIds: list, completedAt: nextCompletedAt };
+      const next = { ...current, completedTaskIds: list, syncedTaskIds: nextSynced, completedAt: nextCompletedAt };
       savePlan(user.uid, next).catch(err => notify(`Sync error: ${err.message}`));
       return prev.map(p => p.id === next.id ? next : p);
     });
@@ -1280,6 +1285,26 @@ function App() {
     });
     notify('Note saved');
   }
+  async function applyExternalSync(newlyMatchedIds) {
+    if (!active || !newlyMatchedIds?.length) return;
+    const { plan: next, addedCount } = applySyncedIdsToPlan(active, newlyMatchedIds);
+    await persist(next);
+    setShowSyncModal(false);
+    notify(`Synced ${addedCount} solved problem${addedCount === 1 ? '' : 's'} into "${active.name}"`);
+  }
+
+  async function revertExternalSync() {
+    if (!active) return;
+    const { plan: next, removedCount } = revertSyncedIdsFromPlan(active);
+    if (removedCount === 0) {
+      notify('No synced LC/TUF problems to unsync in this plan');
+      return;
+    }
+    await persist(next);
+    setShowSyncModal(false);
+    notify(`Unsynced ${removedCount} LC/TUF item${removedCount === 1 ? '' : 's'} — pre-sync progress restored`);
+  }
+
   async function applyAdjustment() {
     await persist({
       ...active,
@@ -1769,6 +1794,7 @@ function App() {
   }
 
   const defaultSprintIdx = findCurrentSprintIndex(staticSchedule.sprints);
+  const activeSyncedCount = getSyncedCountForPlan(active);
 
   return <div className={`app-shell ${sidebarCollapsed ? 'sidebar-collapsed' : ''} ${mobileNavOpen ? 'mobile-nav-open' : ''}`}>
     {mobileNavOpen && <div className="mobile-drawer-backdrop" onClick={() => setMobileNavOpen(false)} />}
@@ -1791,6 +1817,9 @@ function App() {
               onToggleTheme={toggleTheme}
               onExport={exportBackup}
               onImport={importBackup}
+              onOpenSync={() => setShowSyncModal(true)}
+              syncedCount={activeSyncedCount}
+              onUnsync={revertExternalSync}
               onOpenContact={() => navigateTab('contact')}
               onOpenPrivacy={() => navigateTab('privacy')}
               onSignOut={handleSignOut}
@@ -1906,6 +1935,9 @@ function App() {
             onToggleTheme={toggleTheme}
             onExport={exportBackup}
             onImport={importBackup}
+            onOpenSync={() => setShowSyncModal(true)}
+            syncedCount={activeSyncedCount}
+            onUnsync={revertExternalSync}
             onOpenContact={() => navigateTab('contact')}
             onOpenPrivacy={() => navigateTab('privacy')}
             onSignOut={handleSignOut}
@@ -2072,6 +2104,10 @@ function App() {
                   {streakInfo.solvedToday ? 'Lit' : 'Streak'}
                 </span>
               </div>
+              <button className="button secondary btn-with-icon" onClick={() => setShowSyncModal(true)} title="Sync captured LeetCode & TUF progress into this plan">
+                <RefreshIcon size={14} />
+                <span>Sync LC / TUF</span>
+              </button>
               <button className="button secondary btn-with-icon" onClick={() => setShowSprintDrawer(true)}>
                 <LayersIcon />
                 <span>All Sprints</span>
@@ -2482,6 +2518,17 @@ function App() {
 
     {/* New Plan modal */}
     {showNewPlan && renderNewPlanModal()}
+
+    {/* LeetCode & TUF Sync modal */}
+    {showSyncModal && active && (
+      <SyncProgressModal
+        plan={active}
+        questions={activeQuestions}
+        onClose={() => setShowSyncModal(false)}
+        onApplySync={applyExternalSync}
+        onUnsync={revertExternalSync}
+      />
+    )}
 
     {toast && <div className="toast">{toast}</div>}
   </div>;

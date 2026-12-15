@@ -234,7 +234,7 @@ export function LandingPage({
               <div className="landing-console-header">
                 <div className="landing-console-title">
                   <span className={`landing-streak-pill ${streakActive ? 'lit' : ''}`}>
-                    <StreakFlameIcon lit={streakActive} />
+                    <StreakFlameIcon active={streakActive} size={18} />
                     <span>{streakActive ? '7-Day Streak Active' : 'Tick 1 task to light streak'}</span>
                   </span>
                 </div>
@@ -417,7 +417,7 @@ export function LandingPage({
                 <span className="landing-badge accent">{activeStep.badge}</span>
                 <span className="landing-tour-icon">
                   {activeTourIndex === 0 && <SlidersIcon />}
-                  {activeTourIndex === 1 && <StreakFlameIcon lit />}
+                  {activeTourIndex === 1 && <StreakFlameIcon active size={20} />}
                   {activeTourIndex === 2 && <RefreshIcon />}
                   {activeTourIndex === 3 && <LayersIcon />}
                 </span>

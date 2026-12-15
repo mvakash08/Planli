@@ -1,0 +1,70 @@
+{
+  "manifest_version": 3,
+  "name": "Planli Progress Sync (LeetCode & TUF)",
+  "version": "1.1.0",
+  "description": "Automatically captures your LeetCode & TakeUForward (TUF) progress with live login detection and syncs with your chosen Planli plan.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Planli Progress Sync",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "storage",
+    "tabs",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://leetcode.com/*",
+    "https://takeuforward.org/*",
+    "https://*.takeuforward.org/*",
+    "https://backend-go.takeuforward.org/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "http://localhost/*",
+        "http://127.0.0.1/*",
+        "https://planli-study.web.app/*",
+        "https://planli-39e77.web.app/*",
+        "https://planli-web.vercel.app/*"
+      ],
+      "js": [
+        "content-planli.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://takeuforward.org/*",
+        "https://*.takeuforward.org/*"
+      ],
+      "js": [
+        "content-tuf-main.js"
+      ],
+      "world": "MAIN",
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://takeuforward.org/*",
+        "https://*.takeuforward.org/*"
+      ],
+      "js": [
+        "content-tuf-bridge.js"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}

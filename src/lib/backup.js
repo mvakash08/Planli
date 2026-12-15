@@ -36,7 +36,7 @@ function normalizeCompletedAt(map) {
   if (!map || typeof map !== 'object' || Array.isArray(map)) return {};
   const out = {};
   for (const [k, v] of Object.entries(map)) {
-    if (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v)) {
+    if (typeof v === 'string' && (/^\d{4}-\d{2}-\d{2}$/.test(v) || v === 'synced')) {
       out[k] = v;
     }
   }
@@ -59,6 +59,7 @@ export function serializeBackup(plans) {
     availability: p.availability || {},
     pausedDates: Array.isArray(p.pausedDates) ? p.pausedDates : [],
     completedTaskIds: normalizeTaskIdList(p.completedTaskIds),
+    syncedTaskIds: normalizeTaskIdList(p.syncedTaskIds),
     revisionTaskIds: normalizeTaskIdList(p.revisionTaskIds),
     completedAt: normalizeCompletedAt(p.completedAt),
     notes: p.notes && typeof p.notes === 'object' ? p.notes : {},
@@ -128,6 +129,7 @@ export function parseAndNormalizeBackup(rawText) {
         ? p.pausedDates.filter(d => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d))
         : [],
       completedTaskIds: normalizeTaskIdList(p.completedTaskIds),
+      syncedTaskIds: normalizeTaskIdList(p.syncedTaskIds),
       revisionTaskIds: normalizeTaskIdList(p.revisionTaskIds),
       completedAt: normalizeCompletedAt(p.completedAt),
       notes: p.notes && typeof p.notes === 'object' && !Array.isArray(p.notes) ? p.notes : {},
