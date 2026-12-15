@@ -141,3 +141,24 @@ test('leetcode-progress API handles OPTIONS and rejects invalid usernames cleanl
   assert.equal(badRes.statusCode, 400);
   assert.equal(badRes.parsed().success, false);
 });
+
+import { mergeExternalHandles } from '../src/lib/progressSync.js';
+
+test('mergeExternalHandles and applySyncedIdsToPlan record LeetCode & TUF handles without overwriting existing ones', () => {
+  const basePlan = { id: 'p1', name: 'Striver 180', completedTaskIds: [], completedAt: {} };
+  const firstCapture = mergeExternalHandles(basePlan, {
+    leetcode: { username: '@M_VenkataAkash' },
+    tuf: { username: 'TUF Account' }, // generic placeholder ignored
+  });
+  assert.equal(firstCapture.changed, true);
+  assert.equal(firstCapture.plan.externalHandles.leetcodeUsername, 'M_VenkataAkash');
+  assert.equal(firstCapture.plan.externalHandles.tufUsername, undefined);
+
+  const synced = applySyncedIdsToPlan(firstCapture.plan, [35015022], {
+    leetcode: { username: 'session-user' }, // placeholder does not wipe out M_VenkataAkash
+    tuf: { username: 'akash_tuf' },
+  });
+  assert.equal(synced.plan.externalHandles.leetcodeUsername, 'M_VenkataAkash');
+  assert.equal(synced.plan.externalHandles.tufUsername, 'akash_tuf');
+  assert.ok(synced.plan.externalHandles.lastSyncedAt);
+});

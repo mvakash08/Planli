@@ -205,8 +205,9 @@ export function PrivacyPolicyPage({ onBack, onOpenContact, backLabel = '← Back
             </li>
             <li>
               <strong>Study Plan Data:</strong> Your created roadmaps, weekly time availability, pause dates,
-              completed problem IDs, starred revision items, and personal notes are stored in Google Cloud Firestore
-              under your private user account path.
+              completed problem IDs, starred revision items, personal notes, and any linked LeetCode or
+              TakeUForward handles you choose to extract/sync are stored in Google Cloud Firestore under
+              your user account path.
             </li>
             <li>
               <strong>Local UI Preferences:</strong> Non-sensitive interface preferences (such as theme mode and collapsed sidebar

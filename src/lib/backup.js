@@ -64,6 +64,7 @@ export function serializeBackup(plans) {
     completedAt: normalizeCompletedAt(p.completedAt),
     notes: p.notes && typeof p.notes === 'object' ? p.notes : {},
     actualMinutes: p.actualMinutes && typeof p.actualMinutes === 'object' ? p.actualMinutes : {},
+    ...(p.externalHandles && typeof p.externalHandles === 'object' ? { externalHandles: p.externalHandles } : {}),
     scheduleVersion: Number.isFinite(Number(p.scheduleVersion)) ? Number(p.scheduleVersion) : 1,
     createdAt: normalizeTimestamp(p.createdAt),
     updatedAt: normalizeTimestamp(p.updatedAt),
@@ -136,6 +137,9 @@ export function parseAndNormalizeBackup(rawText) {
       actualMinutes: p.actualMinutes && typeof p.actualMinutes === 'object' && !Array.isArray(p.actualMinutes)
         ? p.actualMinutes
         : {},
+      ...(p.externalHandles && typeof p.externalHandles === 'object' && !Array.isArray(p.externalHandles)
+        ? { externalHandles: p.externalHandles }
+        : {}),
       scheduleVersion: Number.isFinite(Number(p.scheduleVersion)) ? Number(p.scheduleVersion) : 1,
       createdAt: normalizeTimestamp(p.createdAt),
     };

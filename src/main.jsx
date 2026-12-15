@@ -3,11 +3,11 @@ import { createRoot } from 'react-dom/client';
 import striver180Data from './data/striver180.json';
 import striverA2ZData from './data/striverA2Z.json';
 import { generateSchedule, makeUniformAvailability, weeklyMinutes } from './lib/scheduler';
-import { getAllPlans, savePlan, deletePlan } from './lib/firestore-db';
+import { getAllPlans, savePlan, deletePlan, saveUserExternalHandles } from './lib/firestore-db';
 import { serializeBackup, parseAndNormalizeBackup } from './lib/backup';
 import { pickRandomQuote, computeStudyStreak } from './lib/streak';
 import { computeRealCompletion } from './lib/realCompletion';
-import { applySyncedIdsToPlan, getSyncedCountForPlan, revertSyncedIdsFromPlan } from './lib/progressSync';
+import { applySyncedIdsToPlan, getSyncedCountForPlan, mergeExternalHandles, revertSyncedIdsFromPlan } from './lib/progressSync';
 import { apiUrl } from './lib/apiBase';
 import { ContactPage, PrivacyPolicyPage } from './components/InfoPages';
 import {
@@ -1285,10 +1285,22 @@ function App() {
     });
     notify('Note saved');
   }
-  async function applyExternalSync(newlyMatchedIds) {
+  function recordExternalHandles(payload) {
+    if (!active || !user || !payload) return;
+    const { plan: updated, changed } = mergeExternalHandles(active, payload);
+    if (!changed) return;
+    setPlans(prev => prev.map(p => (p.id === updated.id ? updated : p)));
+    savePlan(user.uid, updated).catch(() => {});
+    saveUserExternalHandles(user.uid, updated.externalHandles);
+  }
+
+  async function applyExternalSync(newlyMatchedIds, _matchResult, payload = null) {
     if (!active || !newlyMatchedIds?.length) return;
-    const { plan: next, addedCount } = applySyncedIdsToPlan(active, newlyMatchedIds);
+    const { plan: next, addedCount } = applySyncedIdsToPlan(active, newlyMatchedIds, payload);
     await persist(next);
+    if (next.externalHandles) {
+      saveUserExternalHandles(user.uid, next.externalHandles);
+    }
     setShowSyncModal(false);
     notify(`Synced ${addedCount} solved problem${addedCount === 1 ? '' : 's'} into "${active.name}"`);
   }
@@ -2527,6 +2539,7 @@ function App() {
         onClose={() => setShowSyncModal(false)}
         onApplySync={applyExternalSync}
         onUnsync={revertExternalSync}
+        onRecordHandles={recordExternalHandles}
       />
     )}
 

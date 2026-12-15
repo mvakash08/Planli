@@ -199,7 +199,46 @@ export function getSyncedCountForPlan(plan) {
   return count;
 }
 
-export function applySyncedIdsToPlan(plan, newlyMatchedIds = []) {
+function cleanExternalHandle(raw, ignoredList = []) {
+  const clean = String(raw || '').trim().replace(/^@/, '');
+  if (!clean) return '';
+  if (ignoredList.some((x) => x.toLowerCase() === clean.toLowerCase())) return '';
+  return clean.slice(0, 80);
+}
+
+export function mergeExternalHandles(plan, payload) {
+  if (!plan || !payload) return { plan, changed: false };
+  const prev = plan.externalHandles || {};
+  const nextLc =
+    cleanExternalHandle(payload?.leetcode?.username || payload?.leetcodeUsername, ['session-user', 'LeetCode Account']) ||
+    prev.leetcodeUsername ||
+    '';
+  const nextTuf =
+    cleanExternalHandle(payload?.tuf?.username || payload?.tufUsername, ['TUF Account']) ||
+    prev.tufUsername ||
+    '';
+
+  const changed =
+    nextLc !== (prev.leetcodeUsername || '') ||
+    nextTuf !== (prev.tufUsername || '');
+
+  if (!changed) return { plan, changed: false };
+
+  return {
+    changed: true,
+    plan: {
+      ...plan,
+      externalHandles: {
+        ...prev,
+        ...(nextLc ? { leetcodeUsername: nextLc } : {}),
+        ...(nextTuf ? { tufUsername: nextTuf } : {}),
+        lastCapturedAt: new Date().toISOString(),
+      },
+    },
+  };
+}
+
+export function applySyncedIdsToPlan(plan, newlyMatchedIds = [], payload = null) {
   if (!plan) return { plan, addedCount: 0 };
   const existingCompleted = new Set(plan.completedTaskIds || []);
   const nextCompleted = [...(plan.completedTaskIds || [])];
@@ -219,13 +258,19 @@ export function applySyncedIdsToPlan(plan, newlyMatchedIds = []) {
     }
   }
 
+  const withHandles = payload ? mergeExternalHandles(plan, payload).plan : plan;
+  const nextHandles = withHandles.externalHandles
+    ? { ...withHandles.externalHandles, lastSyncedAt: new Date().toISOString() }
+    : undefined;
+
   return {
     addedCount,
     plan: {
-      ...plan,
+      ...withHandles,
       completedTaskIds: nextCompleted,
       syncedTaskIds: Array.from(nextSynced),
       completedAt: nextCompletedAt,
+      ...(nextHandles ? { externalHandles: nextHandles } : {}),
     },
   };
 }

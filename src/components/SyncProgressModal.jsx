@@ -15,16 +15,18 @@ const INITIAL_TASK_STATE = {
   username: '',
 };
 
-export function SyncProgressModal({ plan, questions, onClose, onApplySync, onUnsync }) {
+export function SyncProgressModal({ plan, questions, onClose, onApplySync, onUnsync, onRecordHandles }) {
   const [extStatus, setExtStatus] = useState('checking'); // 'checking' | 'connected' | 'not-found'
   const [payload, setPayload] = useState(null);
-  const [lcUsername, setLcUsername] = useState('');
-  const [tufUsername, setTufUsername] = useState('');
+  const [lcUsername, setLcUsername] = useState(() => plan?.externalHandles?.leetcodeUsername || '');
+  const [tufUsername, setTufUsername] = useState(() => plan?.externalHandles?.tufUsername || '');
   const [lcState, setLcState] = useState(INITIAL_TASK_STATE);
   const [tufState, setTufState] = useState(INITIAL_TASK_STATE);
   const [applying, setApplying] = useState(false);
 
   const activeReqMapRef = useRef(new Map());
+  const onRecordHandlesRef = useRef(onRecordHandles);
+  useEffect(() => { onRecordHandlesRef.current = onRecordHandles; }, [onRecordHandles]);
   const syncedCount = useMemo(() => getSyncedCountForPlan(plan), [plan]);
 
   const pingExtension = useCallback(() => {
@@ -41,6 +43,7 @@ export function SyncProgressModal({ plan, questions, onClose, onApplySync, onUns
         const p = event.data.payload;
         if (p) {
           setPayload(p);
+          onRecordHandlesRef.current?.(p);
           if (p.leetcode?.username) {
             setLcUsername((prev) => prev || p.leetcode.username);
             if ((p.leetcode.slugs?.length || 0) > 0) {
@@ -109,6 +112,9 @@ export function SyncProgressModal({ plan, questions, onClose, onApplySync, onUns
 
       if (ev.payload) {
         setPayload(ev.payload);
+        if (ev.status === 'done') {
+          onRecordHandlesRef.current?.(ev.payload);
+        }
       }
     }
 
@@ -148,10 +154,12 @@ export function SyncProgressModal({ plan, questions, onClose, onApplySync, onUns
         throw new Error(data.error || 'Could not fetch LeetCode user.');
       }
 
-      setPayload((prev) => ({
-        tuf: prev?.tuf || { username: '', slugs: [], titles: [], contentIds: [], taskIds: [], capturedAt: null },
+      const nextPayload = {
+        tuf: payload?.tuf || { username: '', slugs: [], titles: [], contentIds: [], taskIds: [], capturedAt: null },
         leetcode: data.leetcode,
-      }));
+      };
+      setPayload(nextPayload);
+      onRecordHandlesRef.current?.(nextPayload);
       setLcState({
         status: 'done',
         pct: 100,
@@ -215,7 +223,7 @@ export function SyncProgressModal({ plan, questions, onClose, onApplySync, onUns
     if (!matchResult || matchResult.newlyMatchedCount === 0) return;
     setApplying(true);
     try {
-      await onApplySync(matchResult.newlyMatchedIds, matchResult);
+      await onApplySync(matchResult.newlyMatchedIds, matchResult, payload);
     } finally {
       setApplying(false);
     }
