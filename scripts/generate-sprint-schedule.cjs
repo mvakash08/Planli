@@ -1,7 +1,7 @@
 /**
  * Planli – Striver 180 Sprint Schedule PDF Generator
  * Run: node generate-pdf.js
- * Output: planli-sprint-schedule.html  (open in browser → Print → Save as PDF)
+ * Output: docs/planli-sprint-schedule.html  (open in browser → Print → Save as PDF)
  *
  * Schedule: 2.2 hrs (132 min) per day, starting Nov 23, 2026
  */
@@ -10,7 +10,7 @@ const fs = require('fs');
 const path = require('path');
 
 // Load questions
-const data = JSON.parse(fs.readFileSync(path.join(__dirname, 'src/data/striver180.json'), 'utf8'));
+const data = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'src/data/striver180.json'), 'utf8'));
 const questions = data.questions.slice().sort((a, b) => a.sequence - b.sequence);
 
 // Schedule settings
@@ -267,11 +267,11 @@ ${sprintsHTML}
 </body>
 </html>`;
 
-const outPath = path.join(__dirname, 'planli-sprint-schedule.html');
+const outPath = path.join(__dirname, '..', 'docs', 'planli-sprint-schedule.html');
 fs.writeFileSync(outPath, html, 'utf8');
 console.log(`✅ HTML generated: ${outPath}`);
 console.log(`📋 Total: ${questions.length} questions, ${sprints.length} sprints, ${days.length} days`);
 console.log(`📅 ${fmtDate(START_DATE)} → ${fmtDate(completionDate)}`);
 console.log('\nTo create PDF:');
-console.log('  1. Open planli-sprint-schedule.html in Chrome');
+console.log('  1. Open docs/planli-sprint-schedule.html in Chrome');
 console.log('  2. Press Ctrl+P → Save as PDF → A4 → Print');
