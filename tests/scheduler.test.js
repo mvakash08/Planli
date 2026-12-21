@@ -104,3 +104,24 @@ test('enriched LeetCode and YouTube URLs follow strict validation rules', () => 
     }
   }
 });
+
+test('companyIndex and lazy-loaded company datasets are valid and non-empty', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const idx = JSON.parse(await readFile(new URL('../src/data/companyIndex.json', import.meta.url), 'utf8'));
+  assert.equal(idx.companies.length, 6);
+  const validTaskIds = new Set([...master.questions, ...striverA2Z.questions].map(q => q.taskId));
+  for (const tid of Object.keys(idx.byTaskId)) {
+    assert.ok(validTaskIds.has(Number(tid)), `Unknown taskId in companyIndex: ${tid}`);
+  }
+  for (const c of idx.companies) {
+    const payload = JSON.parse(await readFile(new URL(`../src/data/companies/${c.id}.json`, import.meta.url), 'utf8'));
+    assert.equal(payload.questions.length, c.totalQuestions);
+    assert.ok(payload.questions.length > 0);
+    assert.equal(new Set(payload.questions.map(q => q.id)).size, payload.questions.length, `Duplicate IDs in ${c.id}`);
+    for (const q of payload.questions) {
+      if (q.leetcodeUrl) {
+        assert.match(q.leetcodeUrl, /^https:\/\/leetcode\.com\/problems\/[a-z0-9-]+\/$/);
+      }
+    }
+  }
+});

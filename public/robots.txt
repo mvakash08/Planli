@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://planli-study.web.app/sitemap.xml

@@ -1,0 +1,169 @@
+import React, { useEffect, useState } from 'react';
+import CompanyBadge from './CompanyBadge';
+import { CodeIcon, LeetCodeIcon, TimerIcon, TufIcon, YouTubeIcon } from './Icons';
+
+export default function TaskRow({
+  question,
+  completed,
+  revision,
+  noteOpen,
+  noteValue = '',
+  loggedMinutes = 0,
+  companies = [],
+  timerEnabled = false,
+  timerActive = false,
+  showDetailsButton = false,
+  metaLabel,
+  onComplete,
+  onRevision,
+  onNoteToggle,
+  onSaveNote,
+  onStartTimer,
+  onOpenCompany,
+  onOpenDetails,
+  sheetType,
+}) {
+  const [draft, setDraft] = useState(noteValue);
+  useEffect(() => setDraft(noteValue), [noteValue, question.taskId, question.id]);
+
+  const isTheory = question.contentType === 'Theory' || question.type === 'theory';
+  const hasNote = Boolean((noteValue || '').trim());
+  const tufUrl =
+    sheetType === 'striverA2Z'
+      ? question.tufSheetUrl || 'https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet'
+      : question.tufSheetUrl || (question.taskId ? 'https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns' : null);
+  const ytUrl = question.youtubeUrl || null;
+  const lcUrl = question.leetcodeUrl || null;
+  const hasCompanyDetails = showDetailsButton || companies.length > 0;
+
+  return (
+    <div className={`task-wrap ${completed ? 'task-complete' : ''} ${timerActive ? 'task-timing' : ''}`}>
+      <div className="task-row">
+        <label className="check-wrap" aria-label={`Mark ${question.title} as ${completed ? 'incomplete' : 'complete'}`}>
+          <input type="checkbox" checked={completed} onChange={onComplete} />
+          <span className="custom-check">✓</span>
+        </label>
+
+        <div className="task-info">
+          <div className="task-title-line">
+            {hasCompanyDetails && onOpenDetails ? (
+              <button type="button" className="task-title-btn" onClick={onOpenDetails} title="View problem description & solution">
+                {question.title}
+              </button>
+            ) : (
+              <b>{question.title}</b>
+            )}
+            {isTheory && <span className="pill pill-purple-xs">Theory</span>}
+          </div>
+
+          <div className="task-meta-line">
+            <small>
+              {metaLabel || `${question.estimatedMinutes || 25} min`}
+              {question.sequence != null && (
+                <>
+                  <span>·</span>#{question.sequence}
+                </>
+              )}
+              {loggedMinutes > 0 && (
+                <span className="logged-time-chip">⏱ {loggedMinutes}m</span>
+              )}
+            </small>
+            {companies.length > 0 && (
+              <CompanyBadge companies={companies} onOpenCompany={onOpenCompany} />
+            )}
+          </div>
+        </div>
+
+        <div className="task-actions">
+          {timerEnabled && onStartTimer && (
+            <button
+              type="button"
+              className={`action-btn ${timerActive ? 'timer-active-btn' : ''}`}
+              onClick={onStartTimer}
+              title={timerActive ? 'Timer running for this question' : 'Start timer for this question'}
+              aria-label="Start timer"
+            >
+              <TimerIcon size={14} />
+            </button>
+          )}
+
+          {hasCompanyDetails && onOpenDetails && (
+            <button
+              type="button"
+              className="action-btn"
+              onClick={onOpenDetails}
+              title="Open description & solution"
+              aria-label="Open description and solution"
+            >
+              <CodeIcon size={14} />
+            </button>
+          )}
+
+          <button
+            type="button"
+            className={`action-btn ${revision ? 'active-icon' : ''}`}
+            onClick={onRevision}
+            title={revision ? 'Remove from revision list' : 'Add to revision list'}
+            aria-label={revision ? 'Remove from revision list' : 'Add to revision list'}
+            aria-pressed={Boolean(revision)}
+          >
+            {revision ? '★' : '☆'}
+          </button>
+
+          <button
+            type="button"
+            className={`action-btn ${hasNote || noteOpen ? 'has-note' : ''}`}
+            onClick={onNoteToggle}
+            title="Personal notes"
+            aria-label="Personal notes"
+          >
+            ▤
+          </button>
+
+          {ytUrl ? (
+            <a href={ytUrl} target="_blank" rel="noreferrer" className="action-icon-link" title="Watch video on YouTube" aria-label="Watch on YouTube">
+              <YouTubeIcon />
+            </a>
+          ) : (
+            <span className="action-icon-disabled" title="YouTube link unavailable" aria-disabled="true">
+              <YouTubeIcon />
+            </span>
+          )}
+
+          {lcUrl ? (
+            <a href={lcUrl} target="_blank" rel="noreferrer" className="action-icon-link" title="Solve on LeetCode" aria-label="Solve on LeetCode">
+              <LeetCodeIcon />
+            </a>
+          ) : (
+            <span className="action-icon-disabled" title="LeetCode link unavailable" aria-disabled="true">
+              <LeetCodeIcon />
+            </span>
+          )}
+
+          {tufUrl ? (
+            <a href={tufUrl} target="_blank" rel="noreferrer" className="action-icon-link" title="Open on takeUforward" aria-label="Open on takeUforward">
+              <TufIcon />
+            </a>
+          ) : (
+            <span className="action-icon-disabled" title="TUF link unavailable" aria-disabled="true">
+              <TufIcon />
+            </span>
+          )}
+        </div>
+      </div>
+
+      {noteOpen && (
+        <div className="note-editor">
+          <textarea
+            value={draft}
+            onChange={e => setDraft(e.target.value)}
+            placeholder="Write your approach, mistakes, complexity, or revision notes…"
+          />
+          <button type="button" className="btn btn-secondary btn-sm" onClick={() => onSaveNote(draft)}>
+            Save note
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}

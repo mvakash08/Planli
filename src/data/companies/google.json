@@ -1,0 +1,1740 @@
+{
+  "id": "google",
+  "name": "Google",
+  "short": "G",
+  "color": "#4285F4",
+  "accentBg": "rgba(66, 133, 244, 0.16)",
+  "tagline": "Python DSA Guide",
+  "totalQuestions": 65,
+  "inStriverCount": 43,
+  "leetcodeCount": 50,
+  "pdfOnlyCount": 22,
+  "questions": [
+    {
+      "id": "google:two-sum",
+      "title": "Two Sum",
+      "originalTitle": "Two Sum",
+      "topic": "Arrays",
+      "leetcodeNumber": 1,
+      "leetcodeSlug": "two-sum",
+      "leetcodeUrl": "https://leetcode.com/problems/two-sum/",
+      "youtubeUrl": "https://youtu.be/UXDSeD9mN-k",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015034,
+        38434326
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Given an array of integers nums and an integer target, return indices of the two numbers such that they\nadd up to target. Assume exactly one solution and no element can be used twice.",
+      "explanation": "Use a hashmap to track seen numbers and find complements efficiently.\n   1. Initialize a hashmap seen to store numbers and their indices.\n   2. For each number, calculate the complement (target - num).\n   3. If complement exists in seen, return indices.\n   4. Otherwise, add the current number to seen.",
+      "solutions": {
+        "python": "def twoSum(nums, target):\n    seen = {}\n    for i, num in enumerate(nums):\n        complement = target - num\n        if complement in seen:\n            return [seen[complement], i]\n        seen[num] = i"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(n)",
+      "spaceComplexity": "O(n)",
+      "sequence": 1
+    },
+    {
+      "id": "google:best-time-to-buy-and-sell-stock",
+      "title": "Best time to buy and sell stock",
+      "originalTitle": "Best Time to Buy and Sell Stock",
+      "topic": "Arrays",
+      "leetcodeNumber": 121,
+      "leetcodeSlug": "best-time-to-buy-and-sell-stock",
+      "leetcodeUrl": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",
+      "youtubeUrl": "https://youtu.be/excAOvwF_Wk",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet",
+      "matchedTaskIds": [
+        38434653
+      ],
+      "matchedSheets": [
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Given a list prices where prices[i] is the stock price on day i, find the maximum profit from one buy\nand one sell.",
+      "explanation": "Track minimum price and max profit while traversing once.\n   1. Initialize min_price to infinity, max_profit to zero.\n   2. Update min_price to lowest seen price as we go.\n   3. Calculate profit for each price and update max_profit.\n   4. Return max profit found.",
+      "solutions": {
+        "python": "def maxProfit(prices):\n    min_price = float('inf')\n    max_profit = 0\n    for price in prices:\n        min_price = min(min_price, price)\n        max_profit = max(max_profit, price - min_price)\n    return max_profit"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(n)",
+      "spaceComplexity": "O(1)",
+      "sequence": 2
+    },
+    {
+      "id": "google:merge-intervals",
+      "title": "Merge Intervals",
+      "originalTitle": "Merge Intervals",
+      "topic": "Arrays",
+      "leetcodeNumber": 56,
+      "leetcodeSlug": "merge-intervals",
+      "leetcodeUrl": "https://leetcode.com/problems/merge-intervals/",
+      "youtubeUrl": "https://www.youtube.com/watch?v=2JzRBPFYbKE&list=PLgUwDviBIf0rPG3Ictpu74YWBQ1CaBkm2&index=6",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet",
+      "matchedTaskIds": [
+        38434477
+      ],
+      "matchedSheets": [
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Given a list of intervals [start, end], merge all overlapping intervals.",
+      "explanation": "Sort intervals and merge overlapping intervals in one pass.\n   1. Sort intervals by start time.\n   2. Use merged list to store results.\n   3. Merge if current interval overlaps with last in merged.\n   4. Else, add current interval as new.",
+      "solutions": {
+        "python": "def merge(intervals):\n    if not intervals:\n        return []\n    intervals.sort(key=lambda x: x[0])\n    merged = [intervals[0]]\n    for current in intervals[1:]:\n        last = merged[-1]\n        if current[0] <= last[1]:\n            last[1] = max(last[1], current[1])\n        else:\n            merged.append(current)\n    return merged"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(n log n)",
+      "spaceComplexity": "O(n)",
+      "sequence": 3
+    },
+    {
+      "id": "google:product-of-array-except-self",
+      "title": "Product of Array Except Self",
+      "originalTitle": "Product of Array Except Self",
+      "topic": "Arrays",
+      "leetcodeNumber": 238,
+      "leetcodeSlug": "product-of-array-except-self",
+      "leetcodeUrl": "https://leetcode.com/problems/product-of-array-except-self/",
+      "youtubeUrl": null,
+      "tufSheetUrl": null,
+      "matchedTaskIds": [],
+      "matchedSheets": [],
+      "matchMethod": "alias_lc_only",
+      "description": "Given an integer array nums, return an array answer such that answer[i] is the product of all elements\nexcept nums[i], without using division.",
+      "explanation": "Use prefix and suffix products to compute results in O(n).\n   1. Compute prefix products for each position.\n   2. Compute suffix products in reverse and multiply.\n   3. Avoid division by using separate passes.\n   4. Store result in answer.",
+      "solutions": {
+        "python": "def productExceptSelf(nums):\n    n = len(nums)\n    answer = [1] * n\n    prefix = 1\n    for i in range(n):\n        answer[i] = prefix\n        prefix *= nums[i]\n    suffix = 1\n    for i in range(n - 1, -1, -1):\n        answer[i] *= suffix\n        suffix *= nums[i]\n    return answer"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(n)",
+      "spaceComplexity": "O(1) (ignoring output array)",
+      "sequence": 4
+    },
+    {
+      "id": "google:move-zeroes",
+      "title": "Move Zeros to End",
+      "originalTitle": "Move Zeroes",
+      "topic": "Arrays",
+      "leetcodeNumber": 283,
+      "leetcodeSlug": "move-zeroes",
+      "leetcodeUrl": "https://leetcode.com/problems/move-zeroes/",
+      "youtubeUrl": "https://youtu.be/wvcQg43_V8U?t=1633",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet",
+      "matchedTaskIds": [
+        38434312
+      ],
+      "matchedSheets": [
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Move all zeroes in the array to the end while maintaining the order of non-zero elements.",
+      "explanation": "Use two pointers to swap zero and non-zero elements.\n   1. Use pointer j to track position of next non-zero.\n   2. Iterate array with i.\n   3. When non-zero found, swap with j and increment j.\n   4. Zeroes naturally move to the end.",
+      "solutions": {
+        "python": "def moveZeroes(nums):\n    j = 0\n    for i in range(len(nums)):\n        if nums[i] != 0:\n            nums[j], nums[i] = nums[i], nums[j]\n            j += 1"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(n)",
+      "spaceComplexity": "O(1)",
+      "sequence": 5
+    },
+    {
+      "id": "google:contains-duplicate",
+      "title": "Contains Duplicate",
+      "originalTitle": "Contains Duplicate",
+      "topic": "Arrays",
+      "leetcodeNumber": 217,
+      "leetcodeSlug": "contains-duplicate",
+      "leetcodeUrl": "https://leetcode.com/problems/contains-duplicate/",
+      "youtubeUrl": null,
+      "tufSheetUrl": null,
+      "matchedTaskIds": [],
+      "matchedSheets": [],
+      "matchMethod": "alias_lc_only",
+      "description": "Check if any value appears at least twice in the array.",
+      "explanation": "Use a set to track seen elements.\n   1. Create empty set seen.\n   2. For each number, check if in seen.\n   3. Return True if duplicate found.\n   4. Else add number and continue.",
+      "solutions": {
+        "python": "def containsDuplicate(nums):\n    seen = set()\n    for num in nums:\n        if num in seen:\n            return True\n        seen.add(num)\n    return False"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(n)",
+      "spaceComplexity": "O(n)",
+      "sequence": 6
+    },
+    {
+      "id": "google:find-the-duplicate-number",
+      "title": "Find the Duplicate Number",
+      "originalTitle": "Find the Duplicate Number",
+      "topic": "Arrays",
+      "leetcodeNumber": 287,
+      "leetcodeSlug": "find-the-duplicate-number",
+      "leetcodeUrl": "https://leetcode.com/problems/find-the-duplicate-number/",
+      "youtubeUrl": null,
+      "tufSheetUrl": null,
+      "matchedTaskIds": [],
+      "matchedSheets": [],
+      "matchMethod": "alias_lc_only",
+      "description": "Given an array of n + 1 integers where each integer is between 1 and n, find the duplicate number.",
+      "explanation": "Use Floyd’s Tortoise and Hare (cycle detection) to find duplicate.\n   1. Use two pointers moving at different speeds to detect cycle.\n   2. Once cycle detected, reset one pointer to start.\n   3. Move both pointers at same speed until they meet.\n   4. Meeting point is the duplicate.",
+      "solutions": {
+        "python": "def findDuplicate(nums):\n    slow = fast = nums[0]\n    while True:\n        slow = nums[slow]\n        fast = nums[nums[fast]]\n        if slow == fast:\n            break\n    slow = nums[0]\n    while slow != fast:\n        slow = nums[slow]\n\n        fast = nums[fast]\n    return slow"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(n)",
+      "spaceComplexity": "O(1)",
+      "sequence": 7
+    },
+    {
+      "id": "google:maximum-subarray",
+      "title": "Kadane's Algorithm",
+      "originalTitle": "Maximum Subarray (Kadane’s Algorithm)",
+      "topic": "Arrays",
+      "leetcodeNumber": 53,
+      "leetcodeSlug": "maximum-subarray",
+      "leetcodeUrl": "https://leetcode.com/problems/maximum-subarray/",
+      "youtubeUrl": "https://youtu.be/AHZpyENo7k4",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015023,
+        38434330
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Find the contiguous subarray with the largest sum.",
+      "explanation": "Track current subarray sum and update max sum dynamically.\n   1. Initialize curr_sum and max_sum with first element.\n   2. For each number, decide to start fresh or continue subarray.\n   3. Update max sum accordingly.\n   4. Return max sum after iteration.",
+      "solutions": {
+        "python": "def maxSubArray(nums):\n    max_sum = curr_sum = nums[0]\n    for num in nums[1:]:\n        curr_sum = max(num, curr_sum + num)\n        max_sum = max(max_sum, curr_sum)\n    return max_sum"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(n)",
+      "spaceComplexity": "O(1)",
+      "sequence": 8
+    },
+    {
+      "id": "google:set-matrix-zeroes",
+      "title": "Set Matrix Zeroes",
+      "originalTitle": "Set Matrix Zeroes",
+      "topic": "Arrays",
+      "leetcodeNumber": 73,
+      "leetcodeSlug": "set-matrix-zeroes",
+      "leetcodeUrl": "https://leetcode.com/problems/set-matrix-zeroes/",
+      "youtubeUrl": "https://youtu.be/N0MgLvceX7M",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet",
+      "matchedTaskIds": [
+        38434325
+      ],
+      "matchedSheets": [
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Given a matrix, if an element is 0, set its entire row and column to 0.",
+      "explanation": "Use first row and column as markers to track zero rows/columns.\n\n   1. Use first row and column to mark zero presence.\n   2. Mark zeros found in inner matrix on first row/column.\n   3. Zero out rows and columns based on markers.\n   4. Handle first row and column separately.",
+      "solutions": {
+        "python": "def setZeroes(matrix):\n    rows, cols = len(matrix), len(matrix[0])\n    row_zero = any(matrix[0][j] == 0 for j in range(cols))\n    col_zero = any(matrix[i][0] == 0 for i in range(rows))\n    for i in range(1, rows):\n        for j in range(1, cols):\n            if matrix[i][j] == 0:\n                matrix[i][0] = 0\n                matrix[0][j] = 0\n    for i in range(1, rows):\n        if matrix[i][0] == 0:\n            for j in range(1, cols):\n                matrix[i][j] = 0\n    for j in range(1, cols):\n        if matrix[0][j] == 0:\n            for i in range(1, rows):\n                matrix[i][j] = 0\n    if row_zero:\n        for j in range(cols):\n            matrix[0][j] = 0\n    if col_zero:\n        for i in range(rows):\n            matrix[i][0] = 0"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(m*n)",
+      "spaceComplexity": "O(1)",
+      "sequence": 9
+    },
+    {
+      "id": "google:rotate-array",
+      "title": "Left Rotate Array by One",
+      "originalTitle": "Rotate Array",
+      "topic": "Arrays",
+      "leetcodeNumber": 189,
+      "leetcodeSlug": "rotate-array",
+      "leetcodeUrl": "https://leetcode.com/problems/rotate-array/",
+      "youtubeUrl": "https://youtu.be/wvcQg43_V8U?t=61",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet",
+      "matchedTaskIds": [
+        38434310,
+        38434311
+      ],
+      "matchedSheets": [
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Rotate the array to the right by k steps.",
+      "explanation": "Reverse whole array, then reverse parts to achieve rotation.\n   1. Normalize k within array length.\n   2. Reverse entire array.\n   3. Reverse first k elements.\n   4. Reverse remaining elements.",
+      "solutions": {
+        "python": "def rotate(nums, k):\n    k %= len(nums)\n    nums.reverse()\n    nums[:k] = reversed(nums[:k])\n    nums[k:] = reversed(nums[k:])"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(n)",
+      "spaceComplexity": "O(1)",
+      "sequence": 10
+    },
+    {
+      "id": "google:find-all-numbers-disappeared-in-an-array",
+      "title": "Find All Numbers Disappeared in an Array",
+      "originalTitle": "Find All Numbers Disappeared in an Array",
+      "topic": "Arrays",
+      "leetcodeNumber": 448,
+      "leetcodeSlug": null,
+      "leetcodeUrl": null,
+      "youtubeUrl": null,
+      "tufSheetUrl": null,
+      "matchedTaskIds": [],
+      "matchedSheets": [],
+      "matchMethod": "pdf_only",
+      "description": "Find all numbers in the range [1, n] that do not appear in the array.",
+      "explanation": "Mark visited numbers by negation and collect missing indices.\n   1. For each number, negate the value at corresponding index.\n   2. Positive values indicate missing numbers.\n   3. Collect indices + 1 for positive values.\n   4. Return list of missing numbers.",
+      "solutions": {
+        "python": "def findDisappearedNumbers(nums):\n    for num in nums:\n        index = abs(num) - 1\n        if nums[index] > 0:\n            nums[index] = -nums[index]\n    return [i + 1 for i, num in enumerate(nums) if num > 0]"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(n)",
+      "spaceComplexity": "O(1)",
+      "sequence": 11
+    },
+    {
+      "id": "google:top-k-frequent-elements",
+      "title": "Top K Frequent Elements",
+      "originalTitle": "Top K Frequent Elements",
+      "topic": "Arrays",
+      "leetcodeNumber": 347,
+      "leetcodeSlug": "top-k-frequent-elements",
+      "leetcodeUrl": "https://leetcode.com/problems/top-k-frequent-elements/",
+      "youtubeUrl": "https://youtu.be/3oI-34aPMWM",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet",
+      "matchedTaskIds": [
+        38434593
+      ],
+      "matchedSheets": [
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Return the k most frequent elements in the array.",
+      "explanation": "Use a hashmap for frequency count and a heap to extract top k.\n   1. Count frequency of each element using Counter.\n   2. Use heapq.nlargest to get top k keys by frequency.\n   3. Return those keys.\n   4. Efficiently find top k without sorting entire list.",
+      "solutions": {
+        "python": "from collections import Counter\nimport heapq\n\ndef topKFrequent(nums, k):\n    count = Counter(nums)\n    return heapq.nlargest(k, count.keys(), key=count.get)"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(n log k)",
+      "spaceComplexity": "O(n)",
+      "sequence": 12
+    },
+    {
+      "id": "google:longest-substring-without-repeating-characters",
+      "title": "Longest Substring Without Repeating Characters",
+      "originalTitle": "Longest Substring Without Repeating Characters",
+      "topic": "Strings",
+      "leetcodeNumber": 3,
+      "leetcodeSlug": "longest-substring-without-repeating-characters",
+      "leetcodeUrl": "https://leetcode.com/problems/longest-substring-without-repeating-characters/",
+      "youtubeUrl": "https://youtu.be/-zSxTJkcdAo?si=I2zfR-vlDMg0zU9z",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015052,
+        38434484
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Given a string, find the length of the longest substring without repeating characters.",
+      "explanation": "Use sliding window and a hashmap to track the last seen positions.\n   1. Use left and right pointers to create a sliding window.\n   2. Track last seen index of characters in char_index.\n   3. Move left when a repeating char is found inside the window.\n   4. Update max length after expanding right.",
+      "solutions": {
+        "python": "def lengthOfLongestSubstring(s):\n    char_index = {}\n    left = max_length = 0\n    for right, char in enumerate(s):\n        if char in char_index and char_index[char] >= left:\n            left = char_index[char] + 1\n        char_index[char] = right\n        max_length = max(max_length, right - left + 1)\n    return max_length"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(n)",
+      "spaceComplexity": "O(min(m, n)) where m is charset size",
+      "sequence": 13
+    },
+    {
+      "id": "google:valid-anagram",
+      "title": "Valid Anagram",
+      "originalTitle": "Valid Anagram",
+      "topic": "Strings",
+      "leetcodeNumber": 242,
+      "leetcodeSlug": "valid-anagram",
+      "leetcodeUrl": "https://leetcode.com/problems/valid-anagram/",
+      "youtubeUrl": null,
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet",
+      "matchedTaskIds": [
+        38434285
+      ],
+      "matchedSheets": [
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Given two strings, determine if one is an anagram of the other.",
+      "explanation": "Compare frequency counts of both strings.\n   1. Use Counter to get character counts of both strings.\n   2. Compare the two counters for equality.\n   3. Return True if identical, False otherwise.\n   4. Efficient frequency comparison.",
+      "solutions": {
+        "python": "from collections import Counter\ndef isAnagram(s, t):\n    return Counter(s) == Counter(t)"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(n)",
+      "spaceComplexity": "O(1) assuming fixed charset",
+      "sequence": 14
+    },
+    {
+      "id": "google:group-anagrams",
+      "title": "Group Anagrams",
+      "originalTitle": "Group Anagrams",
+      "topic": "Strings",
+      "leetcodeNumber": 49,
+      "leetcodeSlug": "group-anagrams",
+      "leetcodeUrl": "https://leetcode.com/problems/group-anagrams/",
+      "youtubeUrl": null,
+      "tufSheetUrl": null,
+      "matchedTaskIds": [],
+      "matchedSheets": [],
+      "matchMethod": "alias_lc_only",
+      "description": "Group a list of strings into anagrams.",
+      "explanation": "Sort each string and use it as a hashmap key.\n   1. Sort each string to get canonical form.\n   2. Use sorted string tuple as key in hashmap.\n   3. Append original strings to corresponding groups.\n   4. Return grouped anagrams.",
+      "solutions": {
+        "python": "from collections import defaultdict\ndef groupAnagrams(strs):\n    groups = defaultdict(list)\n    for s in strs:\n        groups[tuple(sorted(s))].append(s)\n    return list(groups.values())"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(n k log k) (k = average string length)",
+      "spaceComplexity": "O(n k)",
+      "sequence": 15
+    },
+    {
+      "id": "google:find-the-index-of-the-first-occurrence-in-a-string",
+      "title": "KMP Algorithm or LPS array",
+      "originalTitle": "Implement strStr()",
+      "topic": "Strings",
+      "leetcodeNumber": 28,
+      "leetcodeSlug": "find-the-index-of-the-first-occurrence-in-a-string",
+      "leetcodeUrl": "https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/",
+      "youtubeUrl": null,
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015194,
+        38434706
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Return the index of the first occurrence of needle in haystack, or -1 if not found.",
+      "explanation": "Use Python's built-in find method or sliding window check.\n   1. Handle empty needle case (return 0).\n   2. Slide over haystack checking substrings of length needle.\n   3. Return first matching index or -1 if none.\n   4. Simple brute force solution.",
+      "solutions": {
+        "python": "def strStr(haystack, needle):\n    if not needle:\n        return 0\n    for i in range(len(haystack) - len(needle) + 1):\n        if haystack[i:i+len(needle)] == needle:\n            return i\n    return -1"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O((n - m) * m)",
+      "spaceComplexity": "O(1)",
+      "sequence": 16
+    },
+    {
+      "id": "google:longest-palindromic-substring",
+      "title": "Longest Palindromic Substring",
+      "originalTitle": "Longest Palindromic Substring",
+      "topic": "Strings",
+      "leetcodeNumber": 5,
+      "leetcodeSlug": "longest-palindromic-substring",
+      "leetcodeUrl": "https://leetcode.com/problems/longest-palindromic-substring/",
+      "youtubeUrl": null,
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet",
+      "matchedTaskIds": [
+        38434380
+      ],
+      "matchedSheets": [
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Find the longest palindromic substring in a given string.",
+      "explanation": "Expand around center for all positions.\n   1. Define helper to expand around center and check palindrome.\n   2. Check odd-length and even-length centers.\n   3. Update longest palindrome indices.\n   4. Return substring based on recorded indices.",
+      "solutions": {
+        "python": "def longestPalindrome(s):\n    def expand(left, right):\n        while left >= 0 and right < len(s) and s[left] == s[right]:\n            left -= 1\n            right += 1\n        return left + 1, right - 1\n    start = end = 0\n    for i in range(len(s)):\n        l1, r1 = expand(i, i)\n        l2, r2 = expand(i, i + 1)\n        if r1 - l1 > end - start:\n            start, end = l1, r1\n        if r2 - l2 > end - start:\n\n            start, end = l2, r2\n    return s[start:end+1]"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(n²)",
+      "spaceComplexity": "O(1)",
+      "sequence": 17
+    },
+    {
+      "id": "google:count-and-say",
+      "title": "Count and say",
+      "originalTitle": "Count and Say",
+      "topic": "Strings",
+      "leetcodeNumber": 38,
+      "leetcodeSlug": "count-and-say",
+      "leetcodeUrl": "https://leetcode.com/problems/count-and-say/",
+      "youtubeUrl": null,
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet",
+      "matchedTaskIds": [
+        38434702
+      ],
+      "matchedSheets": [
+        "striverA2Z"
+      ],
+      "matchMethod": "exact_title",
+      "description": "Given an integer n, generate the nth term of the count-and-say sequence.",
+      "explanation": "Iteratively build the string by counting consecutive characters.\n   1. Start with base \"1\".\n   2. For each iteration, count consecutive chars and form new string.\n   3. Use nested loops to process current string.\n   4. Return final result after n iterations.",
+      "solutions": {
+        "python": "def countAndSay(n):\n    result = \"1\"\n    for _ in range(n - 1):\n        temp = \"\"\n        i = 0\n        while i < len(result):\n            count = 1\n            while i + 1 < len(result) and result[i] == result[i + 1]:\n                i += 1\n                count += 1\n            temp += str(count) + result[i]\n            i += 1\n        result = temp\n    return result"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(n * 2^n) (approximate, due to string growth)",
+      "spaceComplexity": "O(2^n)",
+      "sequence": 18
+    },
+    {
+      "id": "google:valid-parentheses",
+      "title": "Balanced Paranthesis",
+      "originalTitle": "Valid Parentheses",
+      "topic": "Strings",
+      "leetcodeNumber": 20,
+      "leetcodeSlug": "valid-parentheses",
+      "leetcodeUrl": "https://leetcode.com/problems/valid-parentheses/",
+      "youtubeUrl": "https://youtu.be/xwjS0iZhw4I?si=UoyKpFn4Q3nf5h2R",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet",
+      "matchedTaskIds": [
+        38434502
+      ],
+      "matchedSheets": [
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Determine if a string of parentheses is valid (open brackets must be closed in order).",
+      "explanation": "Use a stack to match open and close parentheses.\n   1. Use a stack to track opening brackets.\n   2. When closing bracket encountered, check stack top matches.\n   3. Return False on mismatch.\n   4. Valid if stack empty at the end.",
+      "solutions": {
+        "python": "def isValid(s):\n    stack = []\n    mapping = {')': '(', '}': '{', ']': '['}\n    for char in s:\n        if char in mapping:\n            top = stack.pop() if stack else '#'\n            if mapping[char] != top:\n                return False\n        else:\n            stack.append(char)\n    return not stack"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(n)",
+      "spaceComplexity": "O(n)",
+      "sequence": 19
+    },
+    {
+      "id": "google:encode-and-decode-strings",
+      "title": "Encode and Decode Strings",
+      "originalTitle": "Encode and Decode Strings",
+      "topic": "Strings",
+      "leetcodeNumber": 271,
+      "leetcodeSlug": null,
+      "leetcodeUrl": null,
+      "youtubeUrl": null,
+      "tufSheetUrl": null,
+      "matchedTaskIds": [],
+      "matchedSheets": [],
+      "matchMethod": "pdf_only",
+      "description": "Design an algorithm to encode a list of strings to a single string and decode it back.",
+      "explanation": "Use length-prefixed encoding to avoid delimiter issues.\n   1. Encode each string with its length and a delimiter.\n   2. During decode, read length, then extract substring.\n   3. Avoid delimiter collision by length prefix.\n   4. Reconstruct original list accurately.",
+      "solutions": {
+        "python": "def encode(strs):\n    return ''.join(f\"{len(s)}#{s}\" for s in strs)\ndef decode(s):\n    res, i = [], 0\n    while i < len(s):\n        j = s.find('#', i)\n        length = int(s[i:j])\n        res.append(s[j+1:j+1+length])\n        i = j + 1 + length\n    return res"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(n)",
+      "spaceComplexity": "O(n)",
+      "sequence": 20
+    },
+    {
+      "id": "google:permutations",
+      "title": "Palindrome Permutation",
+      "originalTitle": "Palindrome Permutation",
+      "topic": "Strings",
+      "leetcodeNumber": 266,
+      "leetcodeSlug": "permutations",
+      "leetcodeUrl": "https://leetcode.com/problems/permutations/",
+      "youtubeUrl": null,
+      "tufSheetUrl": null,
+      "matchedTaskIds": [],
+      "matchedSheets": [],
+      "matchMethod": "alias_lc_only",
+      "description": "Check if any permutation of the string can form a palindrome.",
+      "explanation": "A palindrome can have at most one odd-count character.\n   1. Count frequencies of all characters.\n   2. Sum characters with odd counts.\n   3. Return True if <= 1, else False.\n   4. Follows palindrome formation rules.",
+      "solutions": {
+        "python": "from collections import Counter\ndef canPermutePalindrome(s):\n    counts = Counter(s)\n    odd_count = sum(v % 2 for v in counts.values())\n    return odd_count <= 1"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(n)",
+      "spaceComplexity": "O(1) (assuming fixed charset)",
+      "sequence": 21
+    },
+    {
+      "id": "google:minimum-window-substring",
+      "title": "Minimum Window Substring ",
+      "originalTitle": "Minimum Window Substring",
+      "topic": "Strings",
+      "leetcodeNumber": 76,
+      "leetcodeSlug": "minimum-window-substring",
+      "leetcodeUrl": "https://leetcode.com/problems/minimum-window-substring/",
+      "youtubeUrl": "https://youtu.be/WJaij9ffOIY?si=-xnsWIH84zWU0ICd",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015057,
+        38434489
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Find the smallest substring in s containing all characters of t.",
+      "explanation": "Use sliding window and hashmap to track character requirements.\n   1. Use dict_t for target char counts and window_counts for current window.\n   2. Expand right pointer to include characters until all are included.\n   3. Contract left pointer to minimize window while valid.\n   4. Track and return minimum window found.",
+      "solutions": {
+        "python": "from collections import Counter\n\ndef minWindow(s, t):\n    if not s or not t:\n        return \"\"\n    dict_t = Counter(t)\n    required = len(dict_t)\n    l = r = formed = 0\n    window_counts = {}\n    ans = float('inf'), None, None\n    while r < len(s):\n        c = s[r]\n        window_counts[c] = window_counts.get(c, 0) + 1\n        if c in dict_t and window_counts[c] == dict_t[c]:\n            formed += 1\n        while l <= r and formed == required:\n            c = s[l]\n            if r - l + 1 < ans[0]:\n                ans = (r - l + 1, l, r)\n            window_counts[c] -= 1\n            if c in dict_t and window_counts[c] < dict_t[c]:\n                formed -= 1\n            l += 1\n        r += 1\n    return \"\" if ans[0] == float('inf') else s[ans[1]:ans[2] + 1]"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(n)",
+      "spaceComplexity": "O(m) where m is size of t",
+      "sequence": 22
+    },
+    {
+      "id": "google:reverse-linked-list",
+      "title": "Reverse a LL",
+      "originalTitle": "Reverse Linked List",
+      "topic": "Linked Lists",
+      "leetcodeNumber": 206,
+      "leetcodeSlug": "reverse-linked-list",
+      "leetcodeUrl": "https://leetcode.com/problems/reverse-linked-list/",
+      "youtubeUrl": "https://youtu.be/D2vI2DNJGd8?si=RCaLSx01qR21IBdh",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015078,
+        38434431,
+        38434436
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Reverse a singly linked list.",
+      "explanation": "Iteratively reverse pointers by tracking previous and current nodes.\n   1. Initialize prev as None.\n   2. Traverse list, reverse next pointers.\n   3. Move prev and curr forward.\n   4. Return prev as new head.",
+      "solutions": {
+        "python": "class ListNode:\n    def __init__(self, val=0, next=None):\n        self.val = val\n        self.next = next\ndef reverseList(head):\n\n    prev = None\n    curr = head\n    while curr:\n        nxt = curr.next\n        curr.next = prev\n        prev = curr\n        curr = nxt\n    return prev"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(n)",
+      "spaceComplexity": "O(1)",
+      "sequence": 23
+    },
+    {
+      "id": "google:merge-two-sorted-lists",
+      "title": "Merge two Sorted Lists ",
+      "originalTitle": "Merge Two Sorted Lists",
+      "topic": "Linked Lists",
+      "leetcodeNumber": 21,
+      "leetcodeSlug": "merge-two-sorted-lists",
+      "leetcodeUrl": "https://leetcode.com/problems/merge-two-sorted-lists/",
+      "youtubeUrl": "https://www.youtube.com/watch?v=Xb4slcp1U38&list=PLgUwDviBIf0p4ozDR_kJJkONnb1wdx2Ma&index=29",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015079,
+        38434447
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Merge two sorted linked lists and return a sorted merged list.",
+      "explanation": "Iteratively pick smaller node from either list.\n   1. Use a dummy node to start merged list.\n   2. Compare heads of l1 and l2, append smaller.\n   3. Move pointers accordingly until one list ends.\n   4. Append remaining nodes and return merged list.",
+      "solutions": {
+        "python": "def mergeTwoLists(l1, l2):\n    dummy = tail = ListNode()\n    while l1 and l2:\n        if l1.val < l2.val:\n            tail.next = l1\n            l1 = l1.next\n        else:\n            tail.next = l2\n            l2 = l2.next\n        tail = tail.next\n    tail.next = l1 or l2\n    return dummy.next"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(n + m)",
+      "spaceComplexity": "O(1)",
+      "sequence": 24
+    },
+    {
+      "id": "google:linked-list-cycle",
+      "title": "Detect a loop in LL",
+      "originalTitle": "Linked List Cycle",
+      "topic": "Linked Lists",
+      "leetcodeNumber": 141,
+      "leetcodeSlug": "linked-list-cycle",
+      "leetcodeUrl": "https://leetcode.com/problems/linked-list-cycle/",
+      "youtubeUrl": "https://youtu.be/wiOo4DC5GGA?si=zagt6O6tFXc4_3cx",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015074,
+        38434442
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Detect if a linked list has a cycle.",
+      "explanation": "Use two pointers moving at different speeds (Floyd’s cycle detection).\n   1. Initialize slow and fast pointers at head.\n   2. Move slow by 1 step, fast by 2 steps.\n   3. If they meet, cycle exists.\n   4. Return False if fast reaches end.",
+      "solutions": {
+        "python": "def hasCycle(head):\n    slow = fast = head\n    while fast and fast.next:\n        slow = slow.next\n        fast = fast.next.next\n        if slow == fast:\n            return True\n    return False"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(n)",
+      "spaceComplexity": "O(1)",
+      "sequence": 25
+    },
+    {
+      "id": "google:remove-nth-node-from-end-of-list",
+      "title": "Remove Nth node from the back of the LL",
+      "originalTitle": "Remove Nth Node From End",
+      "topic": "Linked Lists",
+      "leetcodeNumber": 19,
+      "leetcodeSlug": "remove-nth-node-from-end-of-list",
+      "leetcodeUrl": "https://leetcode.com/problems/remove-nth-node-from-end-of-list/",
+      "youtubeUrl": "https://youtu.be/3kMKYQ2wNIU?si=DtFDnPU7z9HMz_GM",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015075,
+        38434435
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Remove the nth node from the end of a linked list.",
+      "explanation": "Use two pointers spaced n apart.\n\n   1. Use dummy to handle edge cases.\n   2. Move first pointer n+1 steps ahead.\n   3. Move both pointers until first reaches end.\n   4. Remove node after second.",
+      "solutions": {
+        "python": "def removeNthFromEnd(head, n):\n    dummy = ListNode(0, head)\n    first = second = dummy\n    for _ in range(n + 1):\n        first = first.next\n    while first:\n        first = first.next\n        second = second.next\n    second.next = second.next.next\n    return dummy.next"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(n)",
+      "spaceComplexity": "O(1)",
+      "sequence": 26
+    },
+    {
+      "id": "google:intersection-of-two-linked-lists",
+      "title": "Find the intersection point of Y LL",
+      "originalTitle": "Intersection of Two Linked Lists",
+      "topic": "Linked Lists",
+      "leetcodeNumber": 160,
+      "leetcodeSlug": "intersection-of-two-linked-lists",
+      "leetcodeUrl": "https://leetcode.com/problems/intersection-of-two-linked-lists/",
+      "youtubeUrl": "https://youtu.be/0DYoPz2Tpt4?si=L-uJs5yXUxj4VJM2",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015072,
+        38434441
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Find the node where two singly linked lists intersect, or None.",
+      "explanation": "Use two pointers and switch heads to equalize path length.\n   1. Use two pointers starting at each head.\n   2. When pointer reaches end, switch to other list head.\n   3. Pointers meet at intersection or None.\n   4. Equalizes lengths for sync comparison.",
+      "solutions": {
+        "python": "def getIntersectionNode(headA, headB):\n    if not headA or not headB:\n        return None\n    a, b = headA, headB\n    while a != b:\n        a = a.next if a else headB\n        b = b.next if b else headA\n    return a"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(n + m)",
+      "spaceComplexity": "O(1)",
+      "sequence": 27
+    },
+    {
+      "id": "google:palindrome-linked-list",
+      "title": "Check if LL is palindrome or not",
+      "originalTitle": "Palindrome Linked List",
+      "topic": "Linked Lists",
+      "leetcodeNumber": 234,
+      "leetcodeSlug": "palindrome-linked-list",
+      "leetcodeUrl": "https://leetcode.com/problems/palindrome-linked-list/",
+      "youtubeUrl": "https://youtu.be/lRY_G-u_8jk?si=BpM8hRYvXSYyjl-G",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015073,
+        38434440
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Check if a singly linked list is a palindrome.",
+      "explanation": "Find middle, reverse second half, compare halves.\n   1. Use slow and fast pointers to find midpoint.\n   2. Reverse second half of the list.\n   3. Compare nodes from start and reversed half.\n   4. Return True if all match.",
+      "solutions": {
+        "python": "def isPalindrome(head):\n    slow = fast = head\n    while fast and fast.next:\n\n        slow = slow.next\n        fast = fast.next.next\n    prev = None\n    while slow:\n        nxt = slow.next\n        slow.next = prev\n        prev = slow\n        slow = nxt\n    left, right = head, prev\n    while right:\n        if left.val != right.val:\n            return False\n        left = left.next\n        right = right.next\n    return True"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(n)",
+      "spaceComplexity": "O(1)",
+      "sequence": 28
+    },
+    {
+      "id": "google:add-two-numbers",
+      "title": "Add two numbers in Linked List",
+      "originalTitle": "Add Two Numbers",
+      "topic": "Linked Lists",
+      "leetcodeNumber": 2,
+      "leetcodeSlug": "add-two-numbers",
+      "leetcodeUrl": "https://leetcode.com/problems/add-two-numbers/",
+      "youtubeUrl": "https://www.youtube.com/watch?v=LBVsXSMOIk4&list=PLgUwDviBIf0p4ozDR_kJJkONnb1wdx2Ma&index=32",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015081,
+        38434432
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Add two numbers represented by linked lists where each node contains a digit in reverse order.",
+      "explanation": "Iterate nodes, sum digits with carry, create new list.\n\n   1. Sum digits and carry as we iterate both lists.\n   2. Use divmod to split sum into digit and carry.\n   3. Create new node for each digit in result.\n   4. Continue until both lists and carry are processed.",
+      "solutions": {
+        "python": "def addTwoNumbers(l1, l2):\n    dummy = tail = ListNode()\n    carry = 0\n    while l1 or l2 or carry:\n        val1 = l1.val if l1 else 0\n        val2 = l2.val if l2 else 0\n        carry, out = divmod(val1 + val2 + carry, 10)\n        tail.next = ListNode(out)\n        tail = tail.next\n        l1 = l1.next if l1 else None\n        l2 = l2.next if l2 else None\n    return dummy.next"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(max(n, m))",
+      "spaceComplexity": "O(max(n, m))",
+      "sequence": 29
+    },
+    {
+      "id": "google:remove-linked-list-elements",
+      "title": "Remove Linked List Elements",
+      "originalTitle": "Remove Linked List Elements",
+      "topic": "Linked Lists",
+      "leetcodeNumber": 203,
+      "leetcodeSlug": null,
+      "leetcodeUrl": null,
+      "youtubeUrl": null,
+      "tufSheetUrl": null,
+      "matchedTaskIds": [],
+      "matchedSheets": [],
+      "matchMethod": "pdf_only",
+      "description": "Remove all nodes with a specific value.",
+      "explanation": "Use dummy node and iterate, skipping unwanted nodes.\n   1. Use dummy node for easy removal of head.\n   2. Iterate through list, skip nodes with value val.\n   3. Connect previous node to next valid node.\n   4. Return adjusted list head.",
+      "solutions": {
+        "python": "def removeElements(head, val):\n    dummy = ListNode(next=head)\n    current = dummy\n    while current.next:\n        if current.next.val == val:\n            current.next = current.next.next\n        else:\n            current = current.next\n    return dummy.next"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(n)",
+      "spaceComplexity": "O(1)",
+      "sequence": 30
+    },
+    {
+      "id": "google:copy-list-with-random-pointer",
+      "title": "Clone a LL with random and next pointer",
+      "originalTitle": "Copy List with Random Pointer",
+      "topic": "Linked Lists",
+      "leetcodeNumber": 138,
+      "leetcodeSlug": "copy-list-with-random-pointer",
+      "leetcodeUrl": "https://leetcode.com/problems/copy-list-with-random-pointer/",
+      "youtubeUrl": "https://youtu.be/q570bKdrnlw?si=epZtpWvtNwuTf23o",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015084,
+        38434450
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Deep copy a linked list with a random pointer in addition to next.",
+      "explanation": "Use hashmap to map original to copied nodes.\n   1. Create new nodes and store mapping from old to new.\n   2. Assign next and random pointers using mapping.\n   3. Return copied head.\n   4. Avoids modifying original list.",
+      "solutions": {
+        "python": "def copyRandomList(head):\n    if not head:\n\n        return None\n    old_to_new = {}\n    curr = head\n    while curr:\n        old_to_new[curr] = ListNode(curr.val)\n        curr = curr.next\n    curr = head\n    while curr:\n        old_to_new[curr].next = old_to_new.get(curr.next)\n        old_to_new[curr].random = old_to_new.get(curr.random)\n        curr = curr.next\n    return old_to_new[head]"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(n)",
+      "spaceComplexity": "O(n)",
+      "sequence": 31
+    },
+    {
+      "id": "google:remove-duplicates-from-sorted-list",
+      "title": "Remove Duplicates from Sorted List",
+      "originalTitle": "Remove Duplicates from Sorted List",
+      "topic": "Linked Lists",
+      "leetcodeNumber": 83,
+      "leetcodeSlug": null,
+      "leetcodeUrl": null,
+      "youtubeUrl": null,
+      "tufSheetUrl": null,
+      "matchedTaskIds": [],
+      "matchedSheets": [],
+      "matchMethod": "pdf_only",
+      "description": "Delete duplicates from a sorted linked list such that each element appears once.",
+      "explanation": "Iterate and remove nodes with duplicate values.\n   1. Traverse list with pointer current.\n   2. If current and next node values are same, skip next node.\n   3. Otherwise, move to next node.\n   4. Return cleaned list.",
+      "solutions": {
+        "python": "def deleteDuplicates(head):\n    current = head\n    while current and current.next:\n        if current.val == current.next.val:\n            current.next = current.next.next\n        else:\n            current = current.next\n    return head"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(n)",
+      "spaceComplexity": "O(1)",
+      "sequence": 32
+    },
+    {
+      "id": "google:implement-queue-using-stacks",
+      "title": "Implement Queue using Stack",
+      "originalTitle": "Implement Queue using Stacks",
+      "topic": "Queues",
+      "leetcodeNumber": 232,
+      "leetcodeSlug": "implement-queue-using-stacks",
+      "leetcodeUrl": "https://leetcode.com/problems/implement-queue-using-stacks/",
+      "youtubeUrl": "https://youtu.be/tqQ5fTamIN4?si=ofLt8Zt1ZvhikZ6w",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet",
+      "matchedTaskIds": [
+        38434499
+      ],
+      "matchedSheets": [
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Implement a queue using two stacks supporting enqueue, dequeue, peek, and empty operations.",
+      "explanation": "Use two stacks: one for enqueue and one for dequeue.\n   1. Push elements onto in_stack.\n   2. Pop/peek from out_stack.\n   3. Transfer all elements from in_stack to out_stack when out_stack empty.\n   4. Check emptiness by both stacks.",
+      "solutions": {
+        "python": "class MyQueue:\n    def __init__(self):\n        self.in_stack = []\n        self.out_stack = []\n    def push(self, x):\n        self.in_stack.append(x)\n    def pop(self):\n        self.peek()\n        return self.out_stack.pop()\n    def peek(self):\n        if not self.out_stack:\n            while self.in_stack:\n                self.out_stack.append(self.in_stack.pop())\n        return self.out_stack[-1]\n    def empty(self):\n        return not self.in_stack and not self.out_stack"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "Amortized O(1)",
+      "spaceComplexity": "O(n)",
+      "sequence": 33
+    },
+    {
+      "id": "google:number-of-recent-calls",
+      "title": "Number of Recent Calls",
+      "originalTitle": "Number of Recent Calls",
+      "topic": "Queues",
+      "leetcodeNumber": 933,
+      "leetcodeSlug": null,
+      "leetcodeUrl": null,
+      "youtubeUrl": null,
+      "tufSheetUrl": null,
+      "matchedTaskIds": [],
+      "matchedSheets": [],
+      "matchMethod": "pdf_only",
+      "description": "Implement a class to count recent requests in the last 3000 milliseconds.",
+      "explanation": "Use a queue to store timestamps and pop outdated ones.\n\n   1. Append current timestamp.\n   2. Remove timestamps older than 3000ms from front.\n   3. Return current size of queue.",
+      "solutions": {
+        "python": "from collections import deque\nclass RecentCounter:\n    def __init__(self):\n        self.q = deque()\n    def ping(self, t):\n        self.q.append(t)\n        while self.q[0] < t - 3000:\n            self.q.popleft()\n        return len(self.q)"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(1) amortized",
+      "spaceComplexity": "O(n)",
+      "sequence": 34
+    },
+    {
+      "id": "google:sliding-window-maximum",
+      "title": "Sliding Window Maximum",
+      "originalTitle": "Sliding Window Maximum",
+      "topic": "Queues",
+      "leetcodeNumber": 239,
+      "leetcodeSlug": "sliding-window-maximum",
+      "leetcodeUrl": "https://leetcode.com/problems/sliding-window-maximum/",
+      "youtubeUrl": "https://youtu.be/NwBvene4Imo?si=eU1PY-bcQfk5wdog",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015093,
+        38434517
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Find maximum values in each sliding window of size k.",
+      "explanation": "Use a deque to store indices of potentially max elements.\n   1. Maintain deque with indices in decreasing order of values.\n   2. Remove smaller elements from back when current is larger.\n   3. Remove indices out of window from front.\n   4. Append front value as max for window.",
+      "solutions": {
+        "python": "from collections import deque\ndef maxSlidingWindow(nums, k):\n    dq = deque()\n    res = []\n    for i, num in enumerate(nums):\n        while dq and nums[dq[-1]] < num:\n            dq.pop()\n        dq.append(i)\n        if dq[0] == i - k:\n            dq.popleft()\n        if i >= k - 1:\n            res.append(nums[dq[0]])\n    return res"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(n)",
+      "spaceComplexity": "O(k)",
+      "sequence": 35
+    },
+    {
+      "id": "google:perfect-squares",
+      "title": "Perfect Squares",
+      "originalTitle": "Perfect Squares",
+      "topic": "Queues",
+      "leetcodeNumber": 279,
+      "leetcodeSlug": null,
+      "leetcodeUrl": null,
+      "youtubeUrl": null,
+      "tufSheetUrl": null,
+      "matchedTaskIds": [],
+      "matchedSheets": [],
+      "matchMethod": "pdf_only",
+      "description": "Find the least number of perfect square numbers that sum to n.",
+      "explanation": "Use BFS to explore numbers subtracting squares.\n   1. Generate perfect squares <= n.\n   2. Use BFS starting from n, subtracting squares.\n   3. Return level when remainder 0 is found.\n   4. Avoid revisiting states with visited.",
+      "solutions": {
+        "python": "from collections import deque\nimport math\ndef numSquares(n):\n    squares = [i * i for i in range(1, int(math.sqrt(n)) + 1)]\n    queue = deque([n])\n    level = 0\n    visited = set([n])\n    while queue:\n        level += 1\n        for _ in range(len(queue)):\n            remainder = queue.popleft()\n            for sq in squares:\n                next_val = remainder - sq\n                if next_val == 0:\n                    return level\n                if next_val < 0:\n                    break\n                if next_val not in visited:\n                    visited.add(next_val)\n                    queue.append(next_val)\n    return level"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(n * sqrt(n))",
+      "spaceComplexity": "O(n)",
+      "sequence": 36
+    },
+    {
+      "id": "google:implement-circular-queue",
+      "title": "Implement Circular Queue",
+      "originalTitle": "Implement Circular Queue",
+      "topic": "Queues",
+      "leetcodeNumber": 622,
+      "leetcodeSlug": null,
+      "leetcodeUrl": null,
+      "youtubeUrl": null,
+      "tufSheetUrl": null,
+      "matchedTaskIds": [],
+      "matchedSheets": [],
+      "matchMethod": "pdf_only",
+      "description": "Design a circular queue supporting enqueue, dequeue, front, rear, and empty operations.",
+      "explanation": "Use fixed-size array with pointers.\n   1. Use array and two pointers for front and rear.\n   2. Wrap pointers using modulo for circularity.\n   3. Check full condition when next rear equals front.\n   4. Handle empty condition when pointers reset.",
+      "solutions": {
+        "python": "class MyCircularQueue:\n    def __init__(self, k):\n        self.queue = [0] * k\n        self.head = self.tail = -1\n        self.size = k\n    def enQueue(self, value):\n        if self.isFull():\n            return False\n        if self.isEmpty():\n            self.head = 0\n        self.tail = (self.tail + 1) % self.size\n        self.queue[self.tail] = value\n        return True\n    def deQueue(self):\n        if self.isEmpty():\n            return False\n        if self.head == self.tail:\n            self.head = self.tail = -1\n        else:\n            self.head = (self.head + 1) % self.size\n        return True\n    def Front(self):\n        return -1 if self.isEmpty() else self.queue[self.head]\n    def Rear(self):\n        return -1 if self.isEmpty() else self.queue[self.tail]\n    def isEmpty(self):\n        return self.head == -1\n    def isFull(self):\n        return (self.tail + 1) % self.size == self.head"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(1) for all ops",
+      "spaceComplexity": "O(k)",
+      "sequence": 37
+    },
+    {
+      "id": "google:design-hit-counter",
+      "title": "Design Hit Counter",
+      "originalTitle": "Design Hit Counter",
+      "topic": "Queues",
+      "leetcodeNumber": 362,
+      "leetcodeSlug": null,
+      "leetcodeUrl": null,
+      "youtubeUrl": null,
+      "tufSheetUrl": null,
+      "matchedTaskIds": [],
+      "matchedSheets": [],
+      "matchMethod": "pdf_only",
+      "description": "Count hits received in the past 5 minutes.",
+      "explanation": "Store timestamps in queue and remove outdated ones.\n   1. Record hit timestamps in a queue.\n   2. Remove hits older than 300 seconds on query.\n   3. Return number of hits in last 5 minutes.",
+      "solutions": {
+        "python": "from collections import deque\nclass HitCounter:\n    def __init__(self):\n        self.hits = deque()\n    def hit(self, timestamp):\n        self.hits.append(timestamp)\n    def getHits(self, timestamp):\n        while self.hits and self.hits[0] <= timestamp - 300:\n            self.hits.popleft()\n        return len(self.hits)"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(1) amortized",
+      "spaceComplexity": "O(n)",
+      "sequence": 38
+    },
+    {
+      "id": "google:moving-average-from-data-stream",
+      "title": "Moving Average from Data Stream",
+      "originalTitle": "Moving Average from Data Stream",
+      "topic": "Queues",
+      "leetcodeNumber": 346,
+      "leetcodeSlug": null,
+      "leetcodeUrl": null,
+      "youtubeUrl": null,
+      "tufSheetUrl": null,
+      "matchedTaskIds": [],
+      "matchedSheets": [],
+      "matchMethod": "pdf_only",
+      "description": "Calculate moving average from a stream of integers given a window size.",
+      "explanation": "Use a queue to store window elements and running sum.\n   1. Keep a fixed-size window using queue.\n   2. Maintain sum of elements in window.\n   3. On new input, remove oldest if window full, add new value.\n   4. Return average by sum divided by current window size.",
+      "solutions": {
+        "python": "from collections import deque\nclass MovingAverage:\n    def __init__(self, size):\n        self.size = size\n        self.queue = deque()\n        self.window_sum = 0\n    def next(self, val):\n        if len(self.queue) == self.size:\n            self.window_sum -= self.queue.popleft()\n        self.queue.append(val)\n        self.window_sum += val\n        return self.window_sum / len(self.queue)"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(size)",
+      "sequence": 39
+    },
+    {
+      "id": "google:number-of-islands",
+      "title": "Number of islands",
+      "originalTitle": "Number of Islands (BFS)",
+      "topic": "Queues",
+      "leetcodeNumber": 200,
+      "leetcodeSlug": "number-of-islands",
+      "leetcodeUrl": "https://leetcode.com/problems/number-of-islands/",
+      "youtubeUrl": "https://www.youtube.com/watch?v=muncqlKJrH0&list=PLgUwDviBIf0oE3gA41TKO2H5bHpPd7fzn&index=8",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015140,
+        38434598
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Count number of islands (connected groups of '1's) in a 2D grid.",
+      "explanation": "Use BFS to traverse each island and mark visited.\n   1. Iterate all cells, start BFS on unvisited land.\n   2. BFS visits all connected land cells marking them visited.\n   3. Increment island count for each BFS.\n   4. Return total islands.",
+      "solutions": {
+        "python": "from collections import deque\ndef numIslands(grid):\n    if not grid:\n        return 0\n    rows, cols = len(grid), len(grid[0])\n    visited = set()\n    islands = 0\n    def bfs(r, c):\n        queue = deque([(r, c)])\n        visited.add((r, c))\n        while queue:\n            row, col = queue.popleft()\n            for nr, nc in [(row-1,col), (row+1,col), (row,col-1), (row,col+1)]:\n                if 0 <= nr < rows and 0 <= nc < cols:\n                    if grid[nr][nc] == '1' and (nr,nc) not in visited:\n                    visited.add((nr,nc))\n                    queue.append((nr,nc))\n    for r in range(rows):\n        for c in range(cols):\n            if grid[r][c] == '1' and (r, c) not in visited:\n                bfs(r, c)\n                islands += 1\n    return islands"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(rows * cols)",
+      "spaceComplexity": "O(rows * cols)",
+      "sequence": 40
+    },
+    {
+      "id": "google:shortest-path-in-binary-matrix",
+      "title": "Shortest Distance in a Binary Maze",
+      "originalTitle": "Shortest Path in Binary Matrix",
+      "topic": "Queues",
+      "leetcodeNumber": 1091,
+      "leetcodeSlug": "shortest-path-in-binary-matrix",
+      "leetcodeUrl": "https://leetcode.com/problems/shortest-path-in-binary-matrix/",
+      "youtubeUrl": "https://www.youtube.com/watch?v=U5Mw4eyUmw4&list=PLgUwDviBIf0oE3gA41TKO2H5bHpPd7fzn&index=36",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet",
+      "matchedTaskIds": [
+        38434619
+      ],
+      "matchedSheets": [
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Find shortest clear path from top-left to bottom-right in a binary matrix moving 8 directions.",
+      "explanation": "Use BFS to find shortest path length.\n   1. Check start and end are clear.\n   2. Use BFS with distance tracking.\n   3. Visit neighbors in 8 directions if unblocked.\n   4. Return distance when destination reached.",
+      "solutions": {
+        "python": "from collections import deque\ndef shortestPathBinaryMatrix(grid):\n    n = len(grid)\n    if grid[0][0] or grid[n-1][n-1]:\n        return -1\n    directions = [(-1,-1),(-1,0),(-1,1),(0,-1),(0,1),(1,-1),(1,0),(1,1)]\n    queue = deque([(0,0,1)])\n    visited = set([(0,0)])\n    while queue:\n        r, c, dist = queue.popleft()\n        if r == c == n-1:\n            return dist\n        for dr, dc in directions:\n            nr, nc = r + dr, c + dc\n            if 0 <= nr < n and 0 <= nc < n and grid[nr][nc] == 0 and (nr,nc) not in\nvisited:\n                visited.add((nr,nc))\n                queue.append((nr,nc,dist+1))\n    return -1"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(n²)",
+      "spaceComplexity": "O(n²)",
+      "sequence": 41
+    },
+    {
+      "id": "google:number-of-islands-2",
+      "title": "Number of islands II",
+      "originalTitle": "Number of Islands II",
+      "topic": "Queues",
+      "leetcodeNumber": 305,
+      "leetcodeSlug": null,
+      "leetcodeUrl": null,
+      "youtubeUrl": "https://youtu.be/Rn6B-Q4SNyA",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015166,
+        38434634
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "exact_title",
+      "description": "Given a list of positions to add land in a grid, return number of islands after each addition.",
+      "explanation": "Use Union-Find data structure to merge islands dynamically.\n   1. Initialize Union-Find for all cells.\n   2. For each position, add land and increment island count.\n   3. Union adjacent lands to merge islands.\n   4. Append current island count after each addition.",
+      "solutions": {
+        "python": "class UnionFind:\n    def __init__(self, n):\n        self.parent = list(range(n))\n        self.rank = [0] * n\n        self.count = 0\n    def find(self, x):\n        if self.parent[x] != x:\n            self.parent[x] = self.find(self.parent[x])\n        return self.parent[x]\n    def union(self, x, y):\n        rootX, rootY = self.find(x), self.find(y)\n        if rootX != rootY:\n            if self.rank[rootX] > self.rank[rootY]:\n                self.parent[rootY] = rootX\n            elif self.rank[rootX] < self.rank[rootY]:\n                self.parent[rootX] = rootY\n            else:\n                self.parent[rootY] = rootX\n                self.rank[rootX] += 1\n            self.count -= 1\ndef numIslands2(m, n, positions):\n    uf = UnionFind(m * n)\n    grid = [[0]*n for _ in range(m)]\n    res = []\n    for r, c in positions:\n        if grid[r][c] == 1:\n            res.append(uf.count)\n            continue\n        grid[r][c] = 1\n        uf.count += 1\n        idx = r * n + c\n        for nr, nc in [(r-1,c),(r+1,c),(r,c-1),(r,c+1)]:\n            if 0 <= nr < m and 0 <= nc < n and grid[nr][nc] == 1:\n                uf.union(idx, nr * n + nc)\n        res.append(uf.count)\n    return res"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(k α(mn)) (k = number of positions, α = inverse Ackermann)",
+      "spaceComplexity": "O(mn)",
+      "sequence": 42
+    },
+    {
+      "id": "google:validate-binary-search-tree",
+      "title": "Check if a tree is a BST or not",
+      "originalTitle": "Validate Binary Search Tree",
+      "topic": "Queues",
+      "leetcodeNumber": 98,
+      "leetcodeSlug": "validate-binary-search-tree",
+      "leetcodeUrl": "https://leetcode.com/problems/validate-binary-search-tree/",
+      "youtubeUrl": "https://youtu.be/f-sj7I5oXEI",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015134,
+        38434565
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Check if a binary tree is a valid BST (left < root < right).",
+      "explanation": "Use in-order traversal to check if values are strictly increasing.\n   1. Traverse in-order to get nodes in sorted order.\n   2. Check if current node value > previous value.\n   3. If violated, return False.\n   4. Return True if all nodes satisfy BST property.",
+      "solutions": {
+        "python": "def isValidBST(root):\n    prev = [float('-inf')]\n    def inorder(node):\n        if not node:\n            return True\n        if not inorder(node.left):\n            return False\n        if node.val <= prev[0]:\n            return False\n        prev[0] = node.val\n        return inorder(node.right)\n    return inorder(root)"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(n)",
+      "spaceComplexity": "O(h) — height of tree (stack space)",
+      "sequence": 43
+    },
+    {
+      "id": "google:lowest-common-ancestor-of-a-binary-search-tree",
+      "title": "LCA in BST",
+      "originalTitle": "Lowest Common Ancestor of BST",
+      "topic": "Queues",
+      "leetcodeNumber": 235,
+      "leetcodeSlug": "lowest-common-ancestor-of-a-binary-search-tree",
+      "leetcodeUrl": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/",
+      "youtubeUrl": "https://youtu.be/cX_kPV_foZc",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015130,
+        38434566
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Find the lowest common ancestor (LCA) of two nodes in a BST.",
+      "explanation": "Utilize BST properties to move towards LCA.\n   1. If both p and q less than root, go left.\n   2. If both greater, go right.\n   3. Otherwise, root is LCA.",
+      "solutions": {
+        "python": "def lowestCommonAncestor(root, p, q):\n    while root:\n        if p.val < root.val > q.val:\n            root = root.left\n        elif p.val > root.val < q.val:\n\n            root = root.right\n        else:\n            return root"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(h)",
+      "spaceComplexity": "O(1)",
+      "sequence": 44
+    },
+    {
+      "id": "google:binary-tree-level-order-traversal",
+      "title": "Level Order Traversal",
+      "originalTitle": "Binary Tree Level Order Traversal",
+      "topic": "Queues",
+      "leetcodeNumber": 102,
+      "leetcodeSlug": "binary-tree-level-order-traversal",
+      "leetcodeUrl": "https://leetcode.com/problems/binary-tree-level-order-traversal/",
+      "youtubeUrl": "https://youtu.be/EoAsWbO7sqg",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015114,
+        38434530
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Return level order traversal of binary tree nodes' values.",
+      "explanation": "Use BFS with queue to traverse each level.\n   1. Use queue to hold nodes at current level.\n   2. Traverse all nodes at level, enqueue children.\n   3. Collect values level-wise.",
+      "solutions": {
+        "python": "from collections import deque\ndef levelOrder(root):\n    if not root:\n        return []\n    res, queue = [], deque([root])\n    while queue:\n        level = []\n        for _ in range(len(queue)):\n            node = queue.popleft()\n            level.append(node.val)\n            if node.left:\n                queue.append(node.left)\n            if node.right:\n                queue.append(node.right)\n        res.append(level)\n    return res"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(n)",
+      "spaceComplexity": "O(n)",
+      "sequence": 45
+    },
+    {
+      "id": "google:serialize-and-deserialize-binary-tree",
+      "title": "Serialize and De-serialize BT",
+      "originalTitle": "Serialize and Deserialize Binary Tree",
+      "topic": "Queues",
+      "leetcodeNumber": 297,
+      "leetcodeSlug": "serialize-and-deserialize-binary-tree",
+      "leetcodeUrl": "https://leetcode.com/problems/serialize-and-deserialize-binary-tree/",
+      "youtubeUrl": "https://youtu.be/-YbXySKJsX8",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015128,
+        38434555
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Design an algorithm to serialize and deserialize a binary tree.",
+      "explanation": "Use preorder traversal with markers for null nodes.\n   1. Serialize with preorder adding '#' for nulls.\n   2. Deserialize recursively by reading values.\n   3. Construct nodes and their children accordingly.",
+      "solutions": {
+        "python": "def serialize(root):\n    vals = []\n    def preorder(node):\n        if node:\n            vals.append(str(node.val))\n            preorder(node.left)\n            preorder(node.right)\n        else:\n            vals.append('#')\n    preorder(root)\n    return ','.join(vals)\ndef deserialize(data):\n    vals = iter(data.split(','))\n    def build():\n        val = next(vals)\n        if val == '#':\n            return None\n        node = TreeNode(int(val))\n        node.left = build()\n        node.right = build()\n        return node\n    return build()"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(n)",
+      "spaceComplexity": "O(n)",
+      "sequence": 46
+    },
+    {
+      "id": "google:binary-tree-maximum-path-sum",
+      "title": "Maximum path sum ",
+      "originalTitle": "Binary Tree Maximum Path Sum",
+      "topic": "Queues",
+      "leetcodeNumber": 124,
+      "leetcodeSlug": "binary-tree-maximum-path-sum",
+      "leetcodeUrl": "https://leetcode.com/problems/binary-tree-maximum-path-sum/",
+      "youtubeUrl": "https://youtu.be/WszrfSwMz58",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015127,
+        38434536
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Find the maximum path sum in a binary tree, where a path can start and end at any node.",
+      "explanation": "Use DFS to find max path sum including current node.\n   1. DFS returns max gain from left/right subtree ignoring negatives.\n   2. Update global max with sum through current node.\n   3. Return max path sum including current node plus one branch.",
+      "solutions": {
+        "python": "def maxPathSum(root):\n    max_sum = float('-inf')\n\n    def dfs(node):\n        nonlocal max_sum\n        if not node:\n            return 0\n        left = max(dfs(node.left), 0)\n        right = max(dfs(node.right), 0)\n        max_sum = max(max_sum, node.val + left + right)\n        return node.val + max(left, right)\n    dfs(root)\n    return max_sum"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(n)",
+      "spaceComplexity": "O(h)",
+      "sequence": 47
+    },
+    {
+      "id": "google:invert-binary-tree",
+      "title": "Invert Binary Tree",
+      "originalTitle": "Invert Binary Tree",
+      "topic": "Queues",
+      "leetcodeNumber": 226,
+      "leetcodeSlug": "invert-binary-tree",
+      "leetcodeUrl": "https://leetcode.com/problems/invert-binary-tree/",
+      "youtubeUrl": null,
+      "tufSheetUrl": null,
+      "matchedTaskIds": [],
+      "matchedSheets": [],
+      "matchMethod": "alias_lc_only",
+      "description": "Invert a binary tree (mirror it).",
+      "explanation": "Recursively swap left and right children.\n   1. Recursively invert left and right subtrees.\n   2. Swap left and right pointers.\n   3. Return inverted tree.",
+      "solutions": {
+        "python": "def invertTree(root):\n    if not root:\n        return None\n    root.left, root.right = invertTree(root.right), invertTree(root.left)\n    return root"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(n)",
+      "spaceComplexity": "O(h)",
+      "sequence": 48
+    },
+    {
+      "id": "google:construct-binary-tree-from-preorder-and-inorder-traversal",
+      "title": "Construct a BT from Preorder and Inorder",
+      "originalTitle": "Construct Binary Tree from Preorder and Inorder Traversal",
+      "topic": "Queues",
+      "leetcodeNumber": 105,
+      "leetcodeSlug": "construct-binary-tree-from-preorder-and-inorder-traversal",
+      "leetcodeUrl": "https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/",
+      "youtubeUrl": "https://youtu.be/aZNaLrVebKQ",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015125,
+        38434553
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Build binary tree from preorder and inorder traversal arrays.",
+      "explanation": "Use preorder root and inorder partition to build tree recursively.\n   1. First preorder element is root.\n   2. Find root in inorder to split left/right subtrees.\n   3. Recursively build left and right subtrees.",
+      "solutions": {
+        "python": "def buildTree(preorder, inorder):\n    if not preorder or not inorder:\n        return None\n    root_val = preorder[0]\n    root = TreeNode(root_val)\n    mid = inorder.index(root_val)\n    root.left = buildTree(preorder[1:mid+1], inorder[:mid])\n    root.right = buildTree(preorder[mid+1:], inorder[mid+1:])\n    return root"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(n²) — can be improved with hashmap",
+      "spaceComplexity": "O(n)",
+      "sequence": 49
+    },
+    {
+      "id": "google:symmetric-tree",
+      "title": "Check for symmetrical BTs",
+      "originalTitle": "Symmetric Tree",
+      "topic": "Queues",
+      "leetcodeNumber": 101,
+      "leetcodeSlug": "symmetric-tree",
+      "leetcodeUrl": "https://leetcode.com/problems/symmetric-tree/",
+      "youtubeUrl": "https://www.youtube.com/watch?v=nKggNAiEpBE",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet",
+      "matchedTaskIds": [
+        38434537
+      ],
+      "matchedSheets": [
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Check if a binary tree is symmetric (mirror of itself).",
+      "explanation": "Use recursion to compare left and right subtrees.\n   1. Check if two subtrees are mirror images.\n   2. Compare root values and recursive children crosswise.\n   3. Return True if all match.",
+      "solutions": {
+        "python": "def isSymmetric(root):\n    def isMirror(t1, t2):\n        if not t1 and not t2:\n            return True\n        if not t1 or not t2:\n            return False\n        return (t1.val == t2.val) and isMirror(t1.left, t2.right) and\nisMirror(t1.right, t2.left)\n    return isMirror(root, root)"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(n)",
+      "spaceComplexity": "O(h)",
+      "sequence": 50
+    },
+    {
+      "id": "google:kth-smallest-element-in-a-bst",
+      "title": "Kth Smallest and Largest element in BST",
+      "originalTitle": "Kth Smallest Element in a BST",
+      "topic": "Queues",
+      "leetcodeNumber": 230,
+      "leetcodeSlug": "kth-smallest-element-in-a-bst",
+      "leetcodeUrl": "https://leetcode.com/problems/kth-smallest-element-in-a-bst/",
+      "youtubeUrl": "https://youtu.be/9TJYWh0adfk",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015133,
+        38434564
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Find the kth smallest element in a BST.",
+      "explanation": "Inorder traversal gives sorted order; return kth element.\n   1. Use iterative inorder traversal.\n   2. Decrement k on each visited node.\n   3. Return value when k reaches 0.",
+      "solutions": {
+        "python": "def kthSmallest(root, k):\n    stack = []\n    while True:\n        while root:\n            stack.append(root)\n            root = root.left\n        root = stack.pop()\n        k -= 1\n        if k == 0:\n            return root.val\n        root = root.right"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(h + k)",
+      "spaceComplexity": "O(h)",
+      "sequence": 51
+    },
+    {
+      "id": "google:insert-into-a-binary-search-tree",
+      "title": "Insert a given node in BST",
+      "originalTitle": "Insert into a Binary Search Tree",
+      "topic": "Queues",
+      "leetcodeNumber": 701,
+      "leetcodeSlug": "insert-into-a-binary-search-tree",
+      "leetcodeUrl": "https://leetcode.com/problems/insert-into-a-binary-search-tree/",
+      "youtubeUrl": "https://youtu.be/FiFiNvM29ps",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015129,
+        38434562
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Insert a value into a BST and return the root.",
+      "explanation": "Recursively insert in correct subtree.\n   1. If root is None, insert here.\n   2. If val < root, insert left.\n   3. Else insert right.\n   4. Return updated root.",
+      "solutions": {
+        "python": "def insertIntoBST(root, val):\n    if not root:\n        return TreeNode(val)\n    if val < root.val:\n        root.left = insertIntoBST(root.left, val)\n    else:\n        root.right = insertIntoBST(root.right, val)\n\n    return root"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(h)",
+      "spaceComplexity": "O(h)",
+      "sequence": 52
+    },
+    {
+      "id": "google:clone-graph",
+      "title": "Clone Graph",
+      "originalTitle": "Clone Graph",
+      "topic": "Graphs",
+      "leetcodeNumber": 133,
+      "leetcodeSlug": "clone-graph",
+      "leetcodeUrl": "https://leetcode.com/problems/clone-graph/",
+      "youtubeUrl": null,
+      "tufSheetUrl": null,
+      "matchedTaskIds": [],
+      "matchedSheets": [],
+      "matchMethod": "alias_lc_only",
+      "description": "Clone an undirected graph represented as adjacency list.",
+      "explanation": "Use DFS with hashmap to copy nodes and neighbors.\n   1. Use DFS to visit each node.\n   2. Store clones in hashmap to avoid duplicates.\n   3. Recursively clone neighbors.\n   4. Return cloned graph root.",
+      "solutions": {
+        "python": "def cloneGraph(node):\n    if not node:\n        return None\n    visited = {}\n    def dfs(n):\n        if n in visited:\n            return visited[n]\n        copy = Node(n.val)\n        visited[n] = copy\n        for nei in n.neighbors:\n            copy.neighbors.append(dfs(nei))\n        return copy\n    return dfs(node)"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(V + E)",
+      "spaceComplexity": "O(V)",
+      "sequence": 53
+    },
+    {
+      "id": "google:course-schedule",
+      "title": "Detect a cycle in an undirected graph",
+      "originalTitle": "Course Schedule",
+      "topic": "Graphs",
+      "leetcodeNumber": 207,
+      "leetcodeSlug": "course-schedule",
+      "leetcodeUrl": "https://leetcode.com/problems/course-schedule/",
+      "youtubeUrl": "https://youtu.be/zQ3zgFypzX4",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015145,
+        35015147,
+        38434605,
+        38434608,
+        38434610
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Given prerequisites, check if you can finish all courses (detect cycle in directed graph).",
+      "explanation": "Use DFS to detect cycles.\n   1. Build adjacency list from prerequisites.\n   2. Use DFS with states: 0=unvisited, 1=visiting, 2=visited.\n   3. Detect back edge (cycle) if node visited twice in stack.\n   4. Return False if cycle found.",
+      "solutions": {
+        "python": "def canFinish(numCourses, prerequisites):\n    graph = [[] for _ in range(numCourses)]\n    for u, v in prerequisites:\n        graph[v].append(u)\n    visited = [0] * numCourses\n    def dfs(i):\n        if visited[i] == 1:\n            return False\n        if visited[i] == 2:\n            return True\n        visited[i] = 1\n        for neighbor in graph[i]:\n            if not dfs(neighbor):\n                return False\n        visited[i] = 2\n        return True\n    return all(dfs(i) for i in range(numCourses))"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(V + E)",
+      "spaceComplexity": "O(V + E)",
+      "sequence": 54
+    },
+    {
+      "id": "google:course-schedule-ii",
+      "title": "Course Schedule II",
+      "originalTitle": "Course Schedule II",
+      "topic": "Graphs",
+      "leetcodeNumber": 210,
+      "leetcodeSlug": "course-schedule-ii",
+      "leetcodeUrl": "https://leetcode.com/problems/course-schedule-ii/",
+      "youtubeUrl": "https://youtu.be/WAOfKpxYHR8",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015149,
+        38434611
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Return an order of courses you should take to finish all courses (topological sort).",
+      "explanation": "Use DFS or BFS to perform topological sorting.\n   1. Build graph and indegree array.\n   2. Enqueue all courses with no prerequisites.\n   3. Remove edges and enqueue next courses.\n   4. Return order if all courses included.",
+      "solutions": {
+        "python": "from collections import deque\ndef findOrder(numCourses, prerequisites):\n    graph = [[] for _ in range(numCourses)]\n    indegree = [0] * numCourses\n    for u, v in prerequisites:\n        graph[v].append(u)\n        indegree[u] += 1\n    queue = deque([i for i in range(numCourses) if indegree[i] == 0])\n    order = []\n\n    while queue:\n        node = queue.popleft()\n        order.append(node)\n        for neighbor in graph[node]:\n            indegree[neighbor] -= 1\n            if indegree[neighbor] == 0:\n                queue.append(neighbor)\n    return order if len(order) == numCourses else []"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(V + E)",
+      "spaceComplexity": "O(V + E)",
+      "sequence": 55
+    },
+    {
+      "id": "google:pacific-atlantic-water-flow",
+      "title": "Pacific Atlantic Water Flow",
+      "originalTitle": "Pacific Atlantic Water Flow",
+      "topic": "Graphs",
+      "leetcodeNumber": 417,
+      "leetcodeSlug": null,
+      "leetcodeUrl": null,
+      "youtubeUrl": null,
+      "tufSheetUrl": null,
+      "matchedTaskIds": [],
+      "matchedSheets": [],
+      "matchMethod": "pdf_only",
+      "description": "Find cells where water can flow to both the Pacific and Atlantic oceans in a height matrix.",
+      "explanation": "Use DFS/BFS from oceans inward and find intersecting cells.\n   1. DFS from ocean borders inward if next cell height ≥ current.\n   2. Track reachable cells from both oceans.\n   3. Intersection gives cells that flow to both.",
+      "solutions": {
+        "python": "def pacificAtlantic(heights):\n    if not heights:\n        return []\n    rows, cols = len(heights), len(heights[0])\n    def dfs(r, c, visited, prev_height):\n        if (r < 0 or r >= rows or c < 0 or c >= cols or\n            (r, c) in visited or heights[r][c] < prev_height):\n            return\n        visited.add((r, c))\n        for dr, dc in [(1,0),(-1,0),(0,1),(0,-1)]:\n            dfs(r+dr, c+dc, visited, heights[r][c])\n    pacific, atlantic = set(), set()\n    for i in range(rows):\n        dfs(i, 0, pacific, heights[i][0])\n        dfs(i, cols - 1, atlantic, heights[i][cols - 1])\n    for j in range(cols):\n        dfs(0, j, pacific, heights[0][j])\n        dfs(rows - 1, j, atlantic, heights[rows - 1][j])\n    return list(pacific & atlantic)"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(rows * cols)",
+      "spaceComplexity": "O(rows * cols)",
+      "sequence": 56
+    },
+    {
+      "id": "google:number-of-connected-components-in-an-undirected-graph",
+      "title": "Number of Connected Components in an Undirected Graph",
+      "originalTitle": "Number of Connected Components in an Undirected Graph",
+      "topic": "Graphs",
+      "leetcodeNumber": 323,
+      "leetcodeSlug": null,
+      "leetcodeUrl": null,
+      "youtubeUrl": null,
+      "tufSheetUrl": null,
+      "matchedTaskIds": [],
+      "matchedSheets": [],
+      "matchMethod": "pdf_only",
+      "description": "Find the number of connected components in an undirected graph.",
+      "explanation": "Use DFS or Union-Find to count components.\n   1. Build adjacency list.\n   2. DFS on unvisited nodes to mark component.\n   3. Increment count per DFS call.\n   4. Return total connected components.",
+      "solutions": {
+        "python": "def countComponents(n, edges):\n    graph = [[] for _ in range(n)]\n    for u, v in edges:\n        graph[u].append(v)\n        graph[v].append(u)\n    visited = set()\n    count = 0\n    def dfs(node):\n        visited.add(node)\n        for neighbor in graph[node]:\n            if neighbor not in visited:\n                dfs(neighbor)\n    for i in range(n):\n        if i not in visited:\n            dfs(i)\n            count += 1\n    return count"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(n + e)",
+      "spaceComplexity": "O(n + e)",
+      "sequence": 57
+    },
+    {
+      "id": "google:graph-valid-tree",
+      "title": "Graph Valid Tree",
+      "originalTitle": "Graph Valid Tree",
+      "topic": "Graphs",
+      "leetcodeNumber": 261,
+      "leetcodeSlug": null,
+      "leetcodeUrl": null,
+      "youtubeUrl": null,
+      "tufSheetUrl": null,
+      "matchedTaskIds": [],
+      "matchedSheets": [],
+      "matchMethod": "pdf_only",
+      "description": "Check if given edges make a valid tree with n nodes.",
+      "explanation": "Check if graph is connected and edges = n-1.\n   1. Tree must have exactly n-1 edges.\n   2. Graph must be fully connected.\n   3. DFS to check connectivity.\n   4. Return True if connected and edges correct.",
+      "solutions": {
+        "python": "def validTree(n, edges):\n    if len(edges) != n - 1:\n        return False\n    graph = [[] for _ in range(n)]\n    for u, v in edges:\n        graph[u].append(v)\n        graph[v].append(u)\n    visited = set()\n    def dfs(node):\n        visited.add(node)\n        for neighbor in graph[node]:\n            if neighbor not in visited:\n                dfs(neighbor)\n    dfs(0)\n    return len(visited) == n"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(n)",
+      "spaceComplexity": "O(n)",
+      "sequence": 58
+    },
+    {
+      "id": "google:word-ladder",
+      "title": "Word ladder I",
+      "originalTitle": "Word Ladder",
+      "topic": "Graphs",
+      "leetcodeNumber": 127,
+      "leetcodeSlug": "word-ladder",
+      "leetcodeUrl": "https://leetcode.com/problems/word-ladder/",
+      "youtubeUrl": "https://youtu.be/tRPda0rcf8E",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015161,
+        38434615
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Find shortest transformation sequence length from beginWord to endWord changing one letter at a time.",
+      "explanation": "Use BFS on word graph where edges represent single letter difference.\n   1. BFS from beginWord.\n   2. Generate all single letter transformations.\n   3. Enqueue valid words and remove to avoid repeats.\n   4. Return length when endWord found.",
+      "solutions": {
+        "python": "from collections import deque\ndef ladderLength(beginWord, endWord, wordList):\n    wordSet = set(wordList)\n    if endWord not in wordSet:\n        return 0\n\n    queue = deque([(beginWord, 1)])\n    while queue:\n        word, length = queue.popleft()\n        if word == endWord:\n            return length\n        for i in range(len(word)):\n            for c in 'abcdefghijklmnopqrstuvwxyz':\n                new_word = word[:i] + c + word[i+1:]\n                if new_word in wordSet:\n                    wordSet.remove(new_word)\n                    queue.append((new_word, length + 1))\n    return 0"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(MN26) (M=word length, N=word list size)",
+      "spaceComplexity": "O(N)",
+      "sequence": 59
+    },
+    {
+      "id": "google:minimum-height-trees",
+      "title": "Minimum Height Trees",
+      "originalTitle": "Minimum Height Trees",
+      "topic": "Graphs",
+      "leetcodeNumber": 310,
+      "leetcodeSlug": null,
+      "leetcodeUrl": null,
+      "youtubeUrl": null,
+      "tufSheetUrl": null,
+      "matchedTaskIds": [],
+      "matchedSheets": [],
+      "matchMethod": "pdf_only",
+      "description": "Find roots of minimum height trees in an undirected graph.",
+      "explanation": "Remove leaves iteratively until 1 or 2 nodes remain.\n   1. Initialize leaves (nodes with degree 1).\n   2. Remove leaves layer by layer.\n   3. Update degrees of neighbors.\n   4. Remaining nodes are MHT roots.",
+      "solutions": {
+        "python": "from collections import deque\ndef findMinHeightTrees(n, edges):\n    if n == 1:\n        return [0]\n    graph = [[] for _ in range(n)]\n    degree = [0] * n\n    for u, v in edges:\n        graph[u].append(v)\n        graph[v].append(u)\n        degree[u] += 1\n        degree[v] += 1\n    leaves = deque([i for i in range(n) if degree[i] == 1])\n    remaining = n\n    while remaining > 2:\n        leaves_count = len(leaves)\n        remaining -= leaves_count\n        for _ in range(leaves_count):\n\n            leaf = leaves.popleft()\n            for neighbor in graph[leaf]:\n                degree[neighbor] -= 1\n                if degree[neighbor] == 1:\n                    leaves.append(neighbor)\n    return list(leaves)"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(n)",
+      "spaceComplexity": "O(n)",
+      "sequence": 60
+    },
+    {
+      "id": "google:reconstruct-itinerary",
+      "title": "Reconstruct Itinerary",
+      "originalTitle": "Reconstruct Itinerary",
+      "topic": "Graphs",
+      "leetcodeNumber": 332,
+      "leetcodeSlug": "reconstruct-itinerary",
+      "leetcodeUrl": "https://leetcode.com/problems/reconstruct-itinerary/",
+      "youtubeUrl": null,
+      "tufSheetUrl": null,
+      "matchedTaskIds": [],
+      "matchedSheets": [],
+      "matchMethod": "lc_only",
+      "description": "Given airline tickets, reconstruct itinerary in lexical order starting from 'JFK'.",
+      "explanation": "Hierholzer's algorithm for Eulerian path using DFS.\n1. Build graph with adjacency sorted in reverse lexical order.\n2. DFS visit consuming edges to build path.\n3. Append airport when no further path.\n4. Reverse route to get itinerary.",
+      "solutions": {
+        "python": "from collections import defaultdict\ndef findItinerary(tickets):\n    graph = defaultdict(list)\n    for src, dst in sorted(tickets, reverse=True):\n        graph[src].append(dst)\n    route = []\n    def visit(airport):\n        while graph[airport]:\n            visit(graph[airport].pop())\n        route.append(airport)\n    visit('JFK')\n    return route[::-1\n]"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(E log E) due to sorting edges",
+      "spaceComplexity": "O(E)",
+      "sequence": 61
+    },
+    {
+      "id": "google:climbing-stairs",
+      "title": "Climbing stairs",
+      "originalTitle": "Climbing Stairs",
+      "topic": "Graphs",
+      "leetcodeNumber": 70,
+      "leetcodeSlug": "climbing-stairs",
+      "leetcodeUrl": "https://leetcode.com/problems/climbing-stairs/",
+      "youtubeUrl": "https://youtu.be/mLfjzJsN8us",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet",
+      "matchedTaskIds": [
+        38434641
+      ],
+      "matchedSheets": [
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "You can climb 1 or 2 steps at a time. How many distinct ways to reach the top (n steps)?",
+      "explanation": "Use DP: ways to reach step n = ways(n-1) + ways(n-2).\n   1. Base cases: 1 way for step 1, 2 ways for step 2.\n   2. For each step, sum ways from previous two steps.\n   3. Return ways for nth step.",
+      "solutions": {
+        "python": "def climbStairs(n):\n    if n <= 2:\n        return n\n    dp = [0]*(n+1)\n    dp[1], dp[2] = 1, 2\n    for i in range(3, n+1):\n        dp[i] = dp[i-1] + dp[i-2]\n    return dp[n]"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(n)",
+      "spaceComplexity": "O(n)",
+      "sequence": 62
+    },
+    {
+      "id": "google:word-break",
+      "title": "Word Break",
+      "originalTitle": "Word Break",
+      "topic": "Graphs",
+      "leetcodeNumber": 139,
+      "leetcodeSlug": "word-break",
+      "leetcodeUrl": "https://leetcode.com/problems/word-break/",
+      "youtubeUrl": null,
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet",
+      "matchedTaskIds": [
+        38434685
+      ],
+      "matchedSheets": [
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Given a string and word dictionary, determine if the string can be segmented into dictionary words.",
+      "explanation": "Use DP to check substrings if they can be segmented.\n   1. dp[i] is True if s[:i] can be segmented.\n   2. Check all substrings s[j:i].\n   3. If s[j:i] in dictionary and dp[j] True, dp[i] True.\n   4. Return dp for full string.",
+      "solutions": {
+        "python": "def wordBreak(s, wordDict):\n    wordSet = set(wordDict)\n    dp = [False]*(len(s)+1)\n    dp[0] = True\n    for i in range(1, len(s)+1):\n        for j in range(i):\n            if dp[j] and s[j:i] in wordSet:\n                dp[i] = True\n\n                break\n    return dp[-1]"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(n^2)",
+      "spaceComplexity": "O(n)",
+      "sequence": 63
+    },
+    {
+      "id": "google:combination-sum",
+      "title": "Combination Sum",
+      "originalTitle": "Combination Sum",
+      "topic": "Graphs",
+      "leetcodeNumber": 39,
+      "leetcodeSlug": "combination-sum",
+      "leetcodeUrl": "https://leetcode.com/problems/combination-sum/",
+      "youtubeUrl": "https://www.youtube.com/watch?v=OyZFFqQtu98&list=PLgUwDviBIf0p4ozDR_kJJkONnb1wdx2Ma&index=49",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015064,
+        38434392
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Find all unique combinations where candidate numbers sum to target. Candidates can be used unlimited\ntimes.",
+      "explanation": "Use backtracking to explore combinations.\n   1. Sort candidates for pruning.\n   2. Backtrack: add candidates to path if target ≥ 0.\n   3. Append path when target == 0.\n   4. Explore next candidates from current index.",
+      "solutions": {
+        "python": "def combinationSum(candidates, target):\n    res = []\n    candidates.sort()\n    def backtrack(start, path, target):\n        if target == 0:\n            res.append(path[:])\n            return\n        if target < 0:\n            return\n        for i in range(start, len(candidates)):\n            path.append(candidates[i])\n            backtrack(i, path, target - candidates[i])\n            path.pop()\n    backtrack(0, [], target)\n    return res"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(2^t) (t = target)",
+      "spaceComplexity": "O(t)",
+      "sequence": 64
+    },
+    {
+      "id": "google:master-fundamentals-problem-patterns",
+      "title": "Master fundamentals & problem patterns",
+      "originalTitle": "Master fundamentals & problem patterns",
+      "topic": "Graphs",
+      "leetcodeNumber": null,
+      "leetcodeSlug": null,
+      "leetcodeUrl": null,
+      "youtubeUrl": null,
+      "tufSheetUrl": null,
+      "matchedTaskIds": [],
+      "matchedSheets": [],
+      "matchMethod": "pdf_only",
+      "description": "Why: Google interviews test core DS + alg patterns (sliding window, two pointers, DFS/BFS, heaps,\nunion-find, DP, graphs).\nDo this: Drill 50–150 problems across arrays/strings/trees/graphs/DP. For each problem, identify the\npattern, then solve 3 variations of that pattern. Track patterns in a notebook (or doc).\n2) Practice clear, verbal problem-solving\nWhy: Interviewers assess how you think — not just the final code. Clear communication wins.\nDo this: In mock interviews, always: restate the problem, ask clarifying Qs, outline brute force →\noptimize, pick an approach, write pseudocode, then code.\n3) Simulate real interviews (timed + whiteboard style)\nWhy: Time pressure and no-autocomplete environments change how you code.\nDo this: Do 45–60 minute mock sessions: 1 medium + 1 easy/medium, on a blank editor or whiteboard.\nPractice coding by hand or in a plain text editor with no linting. Review and improve after each mock.\n4) Write clean, correct, well-tested code\nWhy: Google expects readable, bug-free code and good testing/thinking about edge cases.\nDo this: Use meaningful variable names, handle edge cases, and run 3–5 test cases aloud (including\nboundaries). Always state complexity (time & space) at the end.\n5) Prepare system design + role-appropriate topics\nWhy: For SDE II & above (and sometimes for SDE I), system design matters; architecture shows\nproduct & engineering judgment.\nDo this: Learn design patterns (caching, load balancing, DB choices), practice 3–4 end-to-end designs\n(e.g., URL shortener, news feed, rate limiter). Be ready to discuss trade-offs, scaling, and APIs.\n6) Behavioral & hiring process prep\nWhy: Google evaluates “Googliness” (collaboration, leadership, problem ownership) alongside\ntechnical skills. Good interview signals make a big difference.\nDo this: Prepare 6–8 STAR stories covering impact, conflict, ambiguity, learning from failure, technical\nleadership. Also: polish your resume to highlight impact (metrics), get referrals if possible, and be ready\nto discuss any project on your resume deeply.\nQuick daily plan (practical)\n    60–90 min/day: Problem solving (mix of new + review)\n    30 min/day: Read/write notes on patterns or revisit mistakes\n    Weekly: 1 mock (timed), 1 system-design walkthrough, 1 behavioral rehearsal\n\nCongratulations! You have successfully completed this DSA & Tech guide. This marks a\nstep forward in your coding journey! Remember, learning never stops—keep practicing,\nsolving problems, and building projects. Every line of code you write brings you closer to\nbecoming a master of Data Structures, Algorithms, and modern tech skills. Stay\nconnected with us for more coding tutorials, challenges, tips, and tech content on\nInstagram: @SYNTAXERROR. Let’s grow together as a community of passionate\ncoders!\n© 2025-26 SYNTAX ERROR. All Rights Reserved. This content is exclusively created\nby SYNTAX ERROR. Unauthorized copying, sharing, or redistribution of this DSA &\nTech content is strictly prohibited. Protecting intellectual property ensures quality\nlearning for everyone and maintains the integrity of this work.",
+      "explanation": "",
+      "solutions": {},
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 65
+    }
+  ]
+}

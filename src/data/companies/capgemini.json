@@ -1,0 +1,2026 @@
+{
+  "id": "capgemini",
+  "name": "Capgemini",
+  "short": "C",
+  "color": "#38BDF8",
+  "accentBg": "rgba(56, 189, 248, 0.16)",
+  "tagline": "C++ · Python Guides",
+  "totalQuestions": 74,
+  "inStriverCount": 45,
+  "leetcodeCount": 52,
+  "pdfOnlyCount": 29,
+  "questions": [
+    {
+      "id": "capgemini:two-sum",
+      "title": "Two Sum",
+      "originalTitle": "Two Sum - Find pair with given sum",
+      "topic": "ARRAYS",
+      "leetcodeNumber": null,
+      "leetcodeSlug": "two-sum",
+      "leetcodeUrl": "https://leetcode.com/problems/two-sum/",
+      "youtubeUrl": "https://youtu.be/UXDSeD9mN-k",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015034,
+        38434326
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "alias_slug",
+      "description": "You are given an array of integers and a target sum. Find two numbers that add up to the target.",
+      "explanation": "Uses hash map to store visited elements. For each element, checks if its\ncomplement exists in the map. Time complexity is O(n) with O(n) space.",
+      "solutions": {
+        "cpp": "vector<int> twoSum(vector<int>& nums, int target) {\n     unordered_map<int, int> mp;\n     for(int i = 0; i < nums.size(); i++) {\n         int complement = target - nums[i];\n         if(mp.find(complement) != mp.end()) {\n              return {mp[complement], i};\n         }\n         mp[nums[i]] = i;\n     }\n     return {};\n}",
+        "python": "def twoSum(nums, target):\n     mp = {}\n     for i in range(len(nums)):\n         complement = target - nums[i]\n         if complement in mp:\n              return [mp[complement], i]\n         mp[nums[i]] = i\n     return []"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 1
+    },
+    {
+      "id": "capgemini:maximum-subarray",
+      "title": "Kadane's Algorithm",
+      "originalTitle": "Maximum Subarray Sum (Kadane's Algorithm)",
+      "topic": "ARRAYS",
+      "leetcodeNumber": null,
+      "leetcodeSlug": "maximum-subarray",
+      "leetcodeUrl": "https://leetcode.com/problems/maximum-subarray/",
+      "youtubeUrl": "https://youtu.be/AHZpyENo7k4",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015023,
+        38434330
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "alias_slug",
+      "description": "You are given an array of integers. Find the contiguous subarray with the maximum sum.",
+      "explanation": "Maintains current sum and global maximum sum. At each position, decides\nwhether to extend current subarray or start new one. Time complexity O(n).",
+      "solutions": {
+        "cpp": "int maxSubArray(vector<int>& nums) {\n     int maxSum = nums[0], currentSum = nums[0];\n     for(int i = 1; i < nums.size(); i++) {\n         currentSum = max(nums[i], currentSum + nums[i]);\n         maxSum = max(maxSum, currentSum);\n     }\n     return maxSum;\n}",
+        "python": "def maxSubArray(nums):\n     maxSum = nums[0]\n     currentSum = nums[0]\n     for i in range(1, len(nums)):\n         currentSum = max(nums[i], currentSum + nums[i])\n         maxSum = max(maxSum, currentSum)\n     return maxSum"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 2
+    },
+    {
+      "id": "capgemini:rotate-array",
+      "title": "Left Rotate Array by One",
+      "originalTitle": "Rotate Array",
+      "topic": "ARRAYS",
+      "leetcodeNumber": null,
+      "leetcodeSlug": "rotate-array",
+      "leetcodeUrl": "https://leetcode.com/problems/rotate-array/",
+      "youtubeUrl": "https://youtu.be/wvcQg43_V8U?t=61",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet",
+      "matchedTaskIds": [
+        38434310,
+        38434311
+      ],
+      "matchedSheets": [
+        "striverA2Z"
+      ],
+      "matchMethod": "alias_slug",
+      "description": "You are given an array and an integer k. Rotate the array to the right by k steps.",
+      "explanation": "Uses three reversals to achieve rotation. First reverses entire array, then first k\nelements, then remaining elements. Time O(n), space O(1).",
+      "solutions": {
+        "cpp": "void rotate(vector<int>& nums, int k) {\n     k = k % nums.size();\n     reverse(nums.begin(), nums.end());\n     reverse(nums.begin(), nums.begin() + k);\n     reverse(nums.begin() + k, nums.end());\n}",
+        "python": "def rotate(nums, k):\n     k = k % len(nums)\n     nums.reverse()\n     nums[:k] = reversed(nums[:k])\n     nums[k:] = reversed(nums[k:])"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 3
+    },
+    {
+      "id": "capgemini:find-the-duplicate-number",
+      "title": "Find Duplicate Number",
+      "originalTitle": "Find Duplicate Number",
+      "topic": "ARRAYS",
+      "leetcodeNumber": null,
+      "leetcodeSlug": "find-the-duplicate-number",
+      "leetcodeUrl": "https://leetcode.com/problems/find-the-duplicate-number/",
+      "youtubeUrl": null,
+      "tufSheetUrl": null,
+      "matchedTaskIds": [],
+      "matchedSheets": [],
+      "matchMethod": "alias_lc_only",
+      "description": "You are given an array containing n+1 integers where each integer is between 1 and n. Find the\nduplicate number.",
+      "explanation": "Uses Floyd's cycle detection algorithm treating array as linked list. Fast and slow\npointers detect cycle, then finds cycle start which is the duplicate. O(n) time, O(1) space.",
+      "solutions": {
+        "cpp": "int findDuplicate(vector<int>& nums) {\n     int slow = nums[0], fast = nums[0];\n     do {\n         slow = nums[slow];\n         fast = nums[nums[fast]];\n     } while(slow != fast);\n     slow = nums[0];\n     while(slow != fast) {\n         slow = nums[slow];\n         fast = nums[fast];\n     }\n     return slow;\n}",
+        "python": "def findDuplicate(nums):\n     slow = nums[0]\n     fast = nums[0]\n     while True:\n         slow = nums[slow]\n         fast = nums[nums[fast]]\n         if slow == fast:\n              break\n     slow = nums[0]\n     while slow != fast:\n         slow = nums[slow]\n         fast = nums[fast]\n     return slow"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 4
+    },
+    {
+      "id": "capgemini:merge-sorted-array",
+      "title": "Merge two sorted arrays without extra space",
+      "originalTitle": "Merge Sorted Arrays",
+      "topic": "ARRAYS",
+      "leetcodeNumber": null,
+      "leetcodeSlug": "merge-sorted-array",
+      "leetcodeUrl": "https://leetcode.com/problems/merge-sorted-array/",
+      "youtubeUrl": "https://youtu.be/n7uwj04E0I4",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015030,
+        38434337
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "alias_slug",
+      "description": "You are given two sorted arrays. Merge them into a single sorted array.",
+      "explanation": "Merges from end to beginning to avoid overwriting elements. Compares elements\nfrom both arrays and places larger one at the end. Time O(m+n), space O(1).",
+      "solutions": {
+        "cpp": "void merge(vector<int>& nums1, int m, vector<int>& nums2, int n) {\n     int i = m - 1, j = n - 1, k = m + n - 1;\n     while(i >= 0 && j >= 0) {\n         if(nums1[i] > nums2[j])\n              nums1[k--] = nums1[i--];\n         else\n              nums1[k--] = nums2[j--];\n     }\n     while(j >= 0)\n         nums1[k--] = nums2[j--];\n}",
+        "python": "def merge(nums1, m, nums2, n):\n     i = m - 1\n     j = n - 1\n     k = m + n - 1\n     while i >= 0 and j >= 0:\n         if nums1[i] > nums2[j]:\n              nums1[k] = nums1[i]\n              i -= 1\n         else:\n              nums1[k] = nums2[j]\n              j -= 1\n         k -= 1\n     while j >= 0:\n         nums1[k] = nums2[j]\n         j -= 1\n         k -= 1"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 5
+    },
+    {
+      "id": "capgemini:best-time-to-buy-and-sell-stock",
+      "title": "Best time to buy and sell stock",
+      "originalTitle": "Best Time to Buy and Sell Stock",
+      "topic": "ARRAYS",
+      "leetcodeNumber": null,
+      "leetcodeSlug": "best-time-to-buy-and-sell-stock",
+      "leetcodeUrl": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",
+      "youtubeUrl": "https://youtu.be/excAOvwF_Wk",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet",
+      "matchedTaskIds": [
+        38434653
+      ],
+      "matchedSheets": [
+        "striverA2Z"
+      ],
+      "matchMethod": "exact_title",
+      "description": "You are given an array of stock prices. Find the maximum profit from one buy and one sell\ntransaction.",
+      "explanation": "Tracks minimum price seen so far and calculates profit at each point. Updates\nmaximum profit if current profit is higher. Time O(n), space O(1).",
+      "solutions": {
+        "cpp": "int maxProfit(vector<int>& prices) {\n     int minPrice = INT_MAX, maxProfit = 0;\n     for(int price : prices) {\n         minPrice = min(minPrice, price);\n         maxProfit = max(maxProfit, price - minPrice);\n     }\n     return maxProfit;\n}",
+        "python": "def maxProfit(prices):\n     minPrice = float('inf')\n\n     maxProfit = 0\n     for price in prices:\n         minPrice = min(minPrice, price)\n         maxProfit = max(maxProfit, price - minPrice)\n     return maxProfit"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 6
+    },
+    {
+      "id": "capgemini:move-zeroes",
+      "title": "Move Zeros to End",
+      "originalTitle": "Move Zeros to End",
+      "topic": "ARRAYS",
+      "leetcodeNumber": null,
+      "leetcodeSlug": "move-zeroes",
+      "leetcodeUrl": "https://leetcode.com/problems/move-zeroes/",
+      "youtubeUrl": "https://youtu.be/wvcQg43_V8U?t=1633",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet",
+      "matchedTaskIds": [
+        38434312
+      ],
+      "matchedSheets": [
+        "striverA2Z"
+      ],
+      "matchMethod": "exact_title",
+      "description": "You are given an array with zeros and non-zeros. Move all zeros to the end maintaining relative\norder.",
+      "explanation": "Uses two pointers where j tracks position for next non-zero element. Swaps\nnon-zero elements to front maintaining order. Time O(n), space O(1).",
+      "solutions": {
+        "cpp": "void moveZeroes(vector<int>& nums) {\n     int j = 0;\n     for(int i = 0; i < nums.size(); i++) {\n         if(nums[i] != 0) {\n              swap(nums[i], nums[j]);\n              j++;\n         }\n     }\n}",
+        "python": "def moveZeroes(nums):\n     j = 0\n     for i in range(len(nums)):\n         if nums[i] != 0:\n              nums[i], nums[j] = nums[j], nums[i]\n              j += 1"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 7
+    },
+    {
+      "id": "capgemini:product-of-array-except-self",
+      "title": "Product of Array Except Self",
+      "originalTitle": "Product of Array Except Self",
+      "topic": "ARRAYS",
+      "leetcodeNumber": null,
+      "leetcodeSlug": "product-of-array-except-self",
+      "leetcodeUrl": "https://leetcode.com/problems/product-of-array-except-self/",
+      "youtubeUrl": null,
+      "tufSheetUrl": null,
+      "matchedTaskIds": [],
+      "matchedSheets": [],
+      "matchMethod": "alias_lc_only",
+      "description": "You are given an array. Return array where each element is the product of all other elements.",
+      "explanation": "First pass calculates left products, second pass calculates right products and\nmultiplies. Avoids division and handles zeros correctly. Time O(n), space O(1) excluding output.",
+      "solutions": {
+        "cpp": "vector<int> productExceptSelf(vector<int>& nums) {\n     int n = nums.size();\n     vector<int> result(n, 1);\n     int left = 1, right = 1;\n     for(int i = 0; i < n; i++) {\n         result[i] *= left;\n         left *= nums[i];\n     }\n     for(int i = n - 1; i >= 0; i--) {\n         result[i] *= right;\n         right *= nums[i];\n     }\n     return result;\n}",
+        "python": "def moveZeroes(nums):\n     j = 0\n     for i in range(len(nums)):\n         if nums[i] != 0:\n\n              nums[i], nums[j] = nums[j], nums[i]\n              j += 1"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 8
+    },
+    {
+      "id": "capgemini:missing-number",
+      "title": "Find missing number",
+      "originalTitle": "Find Missing Number",
+      "topic": "ARRAYS",
+      "leetcodeNumber": null,
+      "leetcodeSlug": "missing-number",
+      "leetcodeUrl": "https://leetcode.com/problems/missing-number/",
+      "youtubeUrl": "https://www.youtube.com/watch?v=bYWLJb3vCWY",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet",
+      "matchedTaskIds": [
+        38434314
+      ],
+      "matchedSheets": [
+        "striverA2Z"
+      ],
+      "matchMethod": "exact_title",
+      "description": "You are given an array containing n distinct numbers from 0 to n. Find the missing number.",
+      "explanation": "Calculates expected sum using formula n(n+1)/2 and subtracts actual sum. The\ndifference is the missing number. Time O(n), space O(1).",
+      "solutions": {
+        "cpp": "int missingNumber(vector<int>& nums) {\n     int n = nums.size();\n     int expectedSum = n * (n + 1) / 2;\n     int actualSum = 0;\n     for(int num : nums)\n         actualSum += num;\n     return expectedSum - actualSum;\n}",
+        "python": "def missingNumber(nums):\n     n = len(nums)\n     expectedSum = n * (n + 1) // 2\n     actualSum = sum(nums)\n     return expectedSum - actualSum"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 9
+    },
+    {
+      "id": "capgemini:maximum-product-subarray",
+      "title": "Maximum Product Subarray in an Array",
+      "originalTitle": "Maximum Product Subarray",
+      "topic": "ARRAYS",
+      "leetcodeNumber": null,
+      "leetcodeSlug": "maximum-product-subarray",
+      "leetcodeUrl": "https://leetcode.com/problems/maximum-product-subarray/",
+      "youtubeUrl": "https://www.youtube.com/watch?v=hnswaLJvr6g",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015025,
+        38434336
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "alias_slug",
+      "description": "You are given an array of integers. Find the contiguous subarray with the maximum product.",
+      "explanation": "Tracks both maximum and minimum products as negatives can become positives.\nSwaps when encountering negative number. Time O(n), space O(1).",
+      "solutions": {
+        "cpp": "int maxProduct(vector<int>& nums) {\n     int maxProd = nums[0], minProd = nums[0], result = nums[0];\n     for(int i = 1; i < nums.size(); i++) {\n         if(nums[i] < 0) swap(maxProd, minProd);\n         maxProd = max(nums[i], maxProd * nums[i]);\n         minProd = min(nums[i], minProd * nums[i]);\n         result = max(result, maxProd);\n     }\n     return result;\n}",
+        "python": "def maxProduct(nums):\n     maxProd = nums[0]\n     minProd = nums[0]\n     result = nums[0]\n     for i in range(1, len(nums)):\n         if nums[i] < 0:\n              maxProd, minProd = minProd, maxProd\n         maxProd = max(nums[i], maxProd * nums[i])\n         minProd = min(nums[i], minProd * nums[i])\n\n         result = max(result, maxProd)\n     return result"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 10
+    },
+    {
+      "id": "capgemini:valid-palindrome",
+      "title": "Palindrome Check",
+      "originalTitle": "Valid Palindrome",
+      "topic": "STRINGS",
+      "leetcodeNumber": null,
+      "leetcodeSlug": "valid-palindrome",
+      "leetcodeUrl": "https://leetcode.com/problems/valid-palindrome/",
+      "youtubeUrl": "https://www.youtube.com/watch?v=twuC1F6gLI8&list=PLgUwDviBIf0rGlzIn_7rsaR2FQ5e6ZOL9&index=4",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet",
+      "matchedTaskIds": [
+        38434280,
+        38434293
+      ],
+      "matchedSheets": [
+        "striverA2Z"
+      ],
+      "matchMethod": "alias_slug",
+      "description": "You are given a string. Check if it is a palindrome considering only alphanumeric characters and\nignoring case.",
+      "explanation": "Uses two pointers from both ends, skips non-alphanumeric characters. Compares\ncharacters after converting to lowercase. Time O(n), space O(1).",
+      "solutions": {
+        "cpp": "bool isPalindrome(string s) {\n     int left = 0, right = s.length() - 1;\n     while(left < right) {\n         while(left < right && !isalnum(s[left])) left++;\n         while(left < right && !isalnum(s[right])) right--;\n         if(tolower(s[left]) != tolower(s[right])) return false;\n         left++; right--;\n     }\n     return true;\n}",
+        "python": "def isPalindrome(s):\n     left = 0\n     right = len(s) - 1\n     while left < right:\n         while left < right and not s[left].isalnum():\n              left += 1\n         while left < right and not s[right].isalnum():\n              right -= 1\n         if s[left].lower() != s[right].lower():\n              return False\n         left += 1\n         right -= 1\n     return True"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 11
+    },
+    {
+      "id": "capgemini:longest-substring-without-repeating-characters",
+      "title": "Longest Substring Without Repeating Characters",
+      "originalTitle": "Longest Substring Without Repeating Characters",
+      "topic": "STRINGS",
+      "leetcodeNumber": null,
+      "leetcodeSlug": "longest-substring-without-repeating-characters",
+      "leetcodeUrl": "https://leetcode.com/problems/longest-substring-without-repeating-characters/",
+      "youtubeUrl": "https://youtu.be/-zSxTJkcdAo?si=I2zfR-vlDMg0zU9z",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015052,
+        38434484
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "exact_title",
+      "description": "You are given a string. Find the length of the longest substring without repeating characters.",
+      "explanation": "Uses sliding window with hash map to track last seen positions. Moves start\npointer when duplicate found. Time O(n), space O(min(m,n)).",
+      "solutions": {
+        "cpp": "int lengthOfLongestSubstring(string s) {\n     unordered_map<char, int> mp;\n     int maxLen = 0, start = 0;\n     for(int end = 0; end < s.length(); end++) {\n         if(mp.find(s[end]) != mp.end())\n              start = max(start, mp[s[end]] + 1);\n         mp[s[end]] = end;\n         maxLen = max(maxLen, end - start + 1);\n     }\n     return maxLen;\n}",
+        "python": "def lengthOfLongestSubstring(s):\n     mp = {}\n     maxLen = 0\n     start = 0\n     for end in range(len(s)):\n         if s[end] in mp:\n              start = max(start, mp[s[end]] + 1)\n         mp[s[end]] = end\n         maxLen = max(maxLen, end - start + 1)\n     return maxLen"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 12
+    },
+    {
+      "id": "capgemini:valid-anagram",
+      "title": "Valid Anagram",
+      "originalTitle": "Valid Anagram",
+      "topic": "STRINGS",
+      "leetcodeNumber": null,
+      "leetcodeSlug": "valid-anagram",
+      "leetcodeUrl": "https://leetcode.com/problems/valid-anagram/",
+      "youtubeUrl": null,
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet",
+      "matchedTaskIds": [
+        38434285
+      ],
+      "matchedSheets": [
+        "striverA2Z"
+      ],
+      "matchMethod": "exact_title",
+      "description": "You are given two strings. Check if they are anagrams of each other.",
+      "explanation": "Counts frequency of characters in first string and decrements for second string. If\nany count goes negative, not an anagram. Time O(n), space O(1).",
+      "solutions": {
+        "cpp": "bool isAnagram(string s, string t) {\n     if(s.length() != t.length()) return false;\n     unordered_map<char, int> count;\n     for(char c : s) count[c]++;\n     for(char c : t) {\n         if(--count[c] < 0) return false;\n     }\n     return true;\n}",
+        "python": "def isAnagram(s, t):\n     if len(s) != len(t):\n         return False\n     count = {}\n     for c in s:\n         count[c] = count.get(c, 0) + 1\n     for c in t:\n         count[c] = count.get(c, 0) - 1\n         if count[c] < 0:\n              return False\n     return True"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 13
+    },
+    {
+      "id": "capgemini:group-anagrams",
+      "title": "Group Anagrams",
+      "originalTitle": "Group Anagrams",
+      "topic": "STRINGS",
+      "leetcodeNumber": null,
+      "leetcodeSlug": "group-anagrams",
+      "leetcodeUrl": "https://leetcode.com/problems/group-anagrams/",
+      "youtubeUrl": null,
+      "tufSheetUrl": null,
+      "matchedTaskIds": [],
+      "matchedSheets": [],
+      "matchMethod": "alias_lc_only",
+      "description": "You are given an array of strings. Group anagrams together.",
+      "explanation": "Uses sorted string as key to group anagrams in hash map. All anagrams have\nsame sorted form. Time O(n*klogk) where k is max string length.",
+      "solutions": {
+        "cpp": "vector<vector<string>> groupAnagrams(vector<string>& strs) {\n     unordered_map<string, vector<string>> mp;\n     for(string s : strs) {\n         string key = s;\n         sort(key.begin(), key.end());\n         mp[key].push_back(s);\n     }\n     vector<vector<string>> result;\n     for(auto& p : mp)\n         result.push_back(p.second);\n     return result;\n\n}",
+        "python": "def groupAnagrams(strs):\n     mp = {}\n     for s in strs:\n         key = ''.join(sorted(s))\n         if key not in mp:\n              mp[key] = []\n         mp[key].append(s)\n     return list(mp.values())"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 14
+    },
+    {
+      "id": "capgemini:longest-palindromic-substring",
+      "title": "Longest Palindromic Substring",
+      "originalTitle": "Longest Palindromic Substring",
+      "topic": "STRINGS",
+      "leetcodeNumber": null,
+      "leetcodeSlug": "longest-palindromic-substring",
+      "leetcodeUrl": "https://leetcode.com/problems/longest-palindromic-substring/",
+      "youtubeUrl": null,
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet",
+      "matchedTaskIds": [
+        38434380
+      ],
+      "matchedSheets": [
+        "striverA2Z"
+      ],
+      "matchMethod": "exact_title",
+      "description": "You are given a string. Find the longest palindromic substring.",
+      "explanation": "Expands around each center (odd and even length palindromes). Tracks longest\npalindrome found. Time O(n²), space O(1).",
+      "solutions": {
+        "cpp": "string longestPalindrome(string s) {\n     int start = 0, maxLen = 0;\n     auto expand = [&](int left, int right) {\n         while(left >= 0 && right < s.length() && s[left] == s[right])\n{\n              left--; right++;\n         }\n         if(right - left - 1 > maxLen) {\n              maxLen = right - left - 1;\n              start = left + 1;\n         }\n     };\n     for(int i = 0; i < s.length(); i++) {\n         expand(i, i); expand(i, i + 1);\n     }\n     return s.substr(start, maxLen);\n}",
+        "python": "def longestPalindrome(s):\n     start = 0\n     maxLen = 0\n     def expand(left, right):\n         nonlocal start, maxLen\n         while left >= 0 and right < len(s) and s[left] == s[right]:\n              left -= 1\n              right += 1\n         if right - left - 1 > maxLen:\n\n              maxLen = right - left - 1\n              start = left + 1\n     for i in range(len(s)):\n         expand(i, i)\n         expand(i, i + 1)\n     return s[start:start + maxLen]"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 15
+    },
+    {
+      "id": "capgemini:string-to-integer-atoi",
+      "title": "String to Integer (atoi)",
+      "originalTitle": "String to Integer (atoi)",
+      "topic": "STRINGS",
+      "leetcodeNumber": null,
+      "leetcodeSlug": "string-to-integer-atoi",
+      "leetcodeUrl": "https://leetcode.com/problems/string-to-integer-atoi/",
+      "youtubeUrl": null,
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet",
+      "matchedTaskIds": [
+        38434378
+      ],
+      "matchedSheets": [
+        "striverA2Z"
+      ],
+      "matchMethod": "exact_title",
+      "description": "You are given a string. Convert it to a 32-bit signed integer following atoi rules.",
+      "explanation": "Handles whitespace, sign, and digits while checking overflow. Returns clamped\nvalue if overflow occurs. Time O(n), space O(1).",
+      "solutions": {
+        "cpp": "int myAtoi(string s) {\n     int i = 0, sign = 1;\n     long result = 0;\n     while(i < s.length() && s[i] == ' ') i++;\n     if(i < s.length() && (s[i] == '+' || s[i] == '-'))\n         sign = (s[i++] == '-') ? -1 : 1;\n     while(i < s.length() && isdigit(s[i])) {\n         result = result * 10 + (s[i++] - '0');\n         if(result * sign > INT_MAX) return INT_MAX;\n         if(result * sign < INT_MIN) return INT_MIN;\n     }\n     return result * sign;\n}",
+        "python": "def myAtoi(s):\n     i = 0\n     sign = 1\n     result = 0\n     INT_MAX = 2**31 - 1\n     INT_MIN = -2**31\n     while i < len(s) and s[i] == ' ':\n         i += 1\n     if i < len(s) and (s[i] == '+' or s[i] == '-'):\n         sign = -1 if s[i] == '-' else 1\n         i += 1\n     while i < len(s) and s[i].isdigit():\n         result = result * 10 + int(s[i])\n         if result * sign > INT_MAX:\n              return INT_MAX\n         if result * sign < INT_MIN:\n              return INT_MIN\n         i += 1\n\n     return result * sign"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 16
+    },
+    {
+      "id": "capgemini:count-and-say",
+      "title": "Count and say",
+      "originalTitle": "Count and Say",
+      "topic": "STRINGS",
+      "leetcodeNumber": null,
+      "leetcodeSlug": "count-and-say",
+      "leetcodeUrl": "https://leetcode.com/problems/count-and-say/",
+      "youtubeUrl": null,
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet",
+      "matchedTaskIds": [
+        38434702
+      ],
+      "matchedSheets": [
+        "striverA2Z"
+      ],
+      "matchMethod": "exact_title",
+      "description": "You are given an integer n. Generate the nth term of the count-and-say sequence.",
+      "explanation": "Iteratively builds sequence by counting consecutive digits. Appends count\nfollowed by digit to next term. Time O(n*m) where m is length.",
+      "solutions": {
+        "cpp": "string countAndSay(int n) {\n     string result = \"1\";\n     for(int i = 1; i < n; i++) {\n         string next = \"\";\n         int count = 1;\n         for(int j = 1; j < result.length(); j++) {\n              if(result[j] == result[j-1]) count++;\n              else {\n                  next += to_string(count) + result[j-1];\n                  count = 1;\n              }\n         }\n         next += to_string(count) + result.back();\n         result = next;\n     }\n     return result;\n}",
+        "python": "def countAndSay(n):\n     result = \"1\"\n     for i in range(1, n):\n         next_str = \"\"\n         count = 1\n         for j in range(1, len(result)):\n              if result[j] == result[j-1]:\n                  count += 1\n              else:\n                  next_str += str(count) + result[j-1]\n                  count = 1\n         next_str += str(count) + result[-1]\n         result = next_str\n     return result"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 17
+    },
+    {
+      "id": "capgemini:reverse-words-in-string",
+      "title": "Reverse Words in String",
+      "originalTitle": "Reverse Words in String",
+      "topic": "STRINGS",
+      "leetcodeNumber": null,
+      "leetcodeSlug": null,
+      "leetcodeUrl": null,
+      "youtubeUrl": null,
+      "tufSheetUrl": null,
+      "matchedTaskIds": [],
+      "matchedSheets": [],
+      "matchMethod": "pdf_only",
+      "description": "You are given a string containing words separated by spaces. Reverse the order of words.",
+      "explanation": "Reverses entire string, then reverses each word individually. Removes extra\nspaces in-place. Time O(n), space O(1).",
+      "solutions": {
+        "cpp": "string reverseWords(string s) {\n     reverse(s.begin(), s.end());\n     int n = s.length(), start = 0, end = 0;\n     while(start < n) {\n         while(start < n && s[start] == ' ') start++;\n         if(start == n) break;\n         if(end != 0) s[end++] = ' ';\n         int wordStart = end;\n         while(start < n && s[start] != ' ')\n              s[end++] = s[start++];\n         reverse(s.begin() + wordStart, s.begin() + end);\n     }\n     s.resize(end);\n     return s;\n}",
+        "python": "def reverseWords(s):\n     s = list(s[::-1])\n     n = len(s)\n     start = 0\n     end = 0\n     while start < n:\n         while start < n and s[start] == ' ':\n              start += 1\n         if start == n:\n              break\n         if end != 0:\n              s[end] = ' '\n              end += 1\n         wordStart = end\n         while start < n and s[start] != ' ':\n              s[end] = s[start]\n              start += 1\n              end += 1\n         s[wordStart:end] = s[wordStart:end][::-1]\n     return ''.join(s[:end])"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 18
+    },
+    {
+      "id": "capgemini:implement-strstr-find-needle-in-haystack",
+      "title": "Implement strStr (Find Needle in Haystack)",
+      "originalTitle": "Implement strStr (Find Needle in Haystack)",
+      "topic": "STRINGS",
+      "leetcodeNumber": null,
+      "leetcodeSlug": null,
+      "leetcodeUrl": null,
+      "youtubeUrl": null,
+      "tufSheetUrl": null,
+      "matchedTaskIds": [],
+      "matchedSheets": [],
+      "matchMethod": "pdf_only",
+      "description": "You are given two strings haystack and needle. Find the first occurrence of needle in haystack.",
+      "explanation": "Checks each position in haystack for match with needle. Returns index of first\nmatch or -1. Time O(m*n), can optimize with KMP.",
+      "solutions": {
+        "cpp": "int strStr(string haystack, string needle) {\n     if(needle.empty()) return 0;\n     int m = haystack.length(), n = needle.length();\n     for(int i = 0; i <= m - n; i++) {\n         int j = 0;\n         while(j < n && haystack[i + j] == needle[j])\n              j++;\n\n         if(j == n) return i;\n     }\n     return -1;\n}",
+        "python": "def strStr(haystack, needle):\n     if not needle:\n         return 0\n     m = len(haystack)\n\n     n = len(needle)\n     for i in range(m - n + 1):\n         j = 0\n         while j < n and haystack[i + j] == needle[j]:\n              j += 1\n         if j == n:\n              return i\n     return -1"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 19
+    },
+    {
+      "id": "capgemini:longest-common-prefix",
+      "title": "Longest Common Prefix",
+      "originalTitle": "Longest Common Prefix",
+      "topic": "STRINGS",
+      "leetcodeNumber": null,
+      "leetcodeSlug": "longest-common-prefix",
+      "leetcodeUrl": "https://leetcode.com/problems/longest-common-prefix/",
+      "youtubeUrl": null,
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet",
+      "matchedTaskIds": [
+        38434282
+      ],
+      "matchedSheets": [
+        "striverA2Z"
+      ],
+      "matchMethod": "exact_title",
+      "description": "You are given an array of strings. Find the longest common prefix string.",
+      "explanation": "Takes first string as prefix and compares with each string. Shrinks prefix when\nmismatch found. Time O(S) where S is sum of all characters.",
+      "solutions": {
+        "cpp": "string longestCommonPrefix(vector<string>& strs) {\n     if(strs.empty()) return \"\";\n     string prefix = strs[0];\n     for(int i = 1; i < strs.size(); i++) {\n         int j = 0;\n         while(j < prefix.length() && j < strs[i].length() &&\n                prefix[j] == strs[i][j])\n              j++;\n         prefix = prefix.substr(0, j);\n         if(prefix.empty()) break;\n     }\n     return prefix;\n}",
+        "python": "def longestCommonPrefix(strs):\n     if not strs:\n         return \"\"\n     prefix = strs[0]\n     for i in range(1, len(strs)):\n         j = 0\n         while j < len(prefix) and j < len(strs[i]) and prefix[j] ==\nstrs[i][j]:\n              j += 1\n         prefix = prefix[:j]\n         if not prefix:\n              break\n     return prefix"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 20
+    },
+    {
+      "id": "capgemini:valid-parentheses",
+      "title": "Balanced Paranthesis",
+      "originalTitle": "Valid Parentheses",
+      "topic": "STACKS",
+      "leetcodeNumber": null,
+      "leetcodeSlug": "valid-parentheses",
+      "leetcodeUrl": "https://leetcode.com/problems/valid-parentheses/",
+      "youtubeUrl": "https://youtu.be/xwjS0iZhw4I?si=UoyKpFn4Q3nf5h2R",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet",
+      "matchedTaskIds": [
+        38434502
+      ],
+      "matchedSheets": [
+        "striverA2Z"
+      ],
+      "matchMethod": "alias_slug",
+      "description": "You are given a string containing brackets. Check if brackets are properly closed and nested.",
+      "explanation": "Uses stack to match opening and closing brackets. Pushes opening brackets and\npops when matching closing found. Time O(n), space O(n).",
+      "solutions": {
+        "cpp": "bool isValid(string s) {\n     stack<char> st;\n     unordered_map<char, char> pairs = {{')', '('}, {']', '['}, {'}',\n'{'}};\n     for(char c : s) {\n         if(pairs.find(c) != pairs.end()) {\n              if(st.empty() || st.top() != pairs[c]) return false;\n              st.pop();\n         } else {\n              st.push(c);\n         }\n     }\n     return st.empty();\n}",
+        "python": "def isValid(s):\n     st = []\n     pairs = {')': '(', ']': '[', '}': '{'}\n     for c in s:\n         if c in pairs:\n              if not st or st[-1] != pairs[c]:\n                  return False\n              st.pop()\n         else:\n              st.append(c)\n     return len(st) == 0"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 21
+    },
+    {
+      "id": "capgemini:min-stack",
+      "title": "Implement Min Stack",
+      "originalTitle": "Min Stack",
+      "topic": "STACKS",
+      "leetcodeNumber": null,
+      "leetcodeSlug": "min-stack",
+      "leetcodeUrl": "https://leetcode.com/problems/min-stack/",
+      "youtubeUrl": "https://youtu.be/NdDIaH91P0g?si=4_Jbsq5trFvfSdUY",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015096,
+        38434516
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "alias_slug",
+      "description": "You are required to design a stack that supports push, pop, top, and retrieving minimum\nelement in constant time.",
+      "explanation": "Uses two stacks, one for elements and one for tracking minimums. Min stack only\nstores values when new minimum is found. All operations O(1).",
+      "solutions": {
+        "cpp": "class MinStack {\n     stack<int> st, minSt;\npublic:\n     void push(int val) {\n         st.push(val);\n         if(minSt.empty() || val <= minSt.top())\n              minSt.push(val);\n     }\n     void pop() {\n         if(st.top() == minSt.top())\n              minSt.pop();\n         st.pop();\n     }\n     int top() { return st.top(); }\n     int getMin() { return minSt.top(); }\n};",
+        "python": "class MinStack:\n     def __init__(self):\n         self.st = []\n         self.minSt = []\n     def push(self, val):\n         self.st.append(val)\n         if not self.minSt or val <= self.minSt[-1]:\n              self.minSt.append(val)\n\n     def pop(self):\n         if self.st[-1] == self.minSt[-1]:\n              self.minSt.pop()\n         self.st.pop()\n     def top(self):\n         return self.st[-1]\n     def getMin(self):\n         return self.minSt[-1]"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 22
+    },
+    {
+      "id": "capgemini:evaluate-reverse-polish-notation",
+      "title": "Evaluate Reverse Polish Notation",
+      "originalTitle": "Evaluate Reverse Polish Notation",
+      "topic": "STACKS",
+      "leetcodeNumber": null,
+      "leetcodeSlug": null,
+      "leetcodeUrl": null,
+      "youtubeUrl": null,
+      "tufSheetUrl": null,
+      "matchedTaskIds": [],
+      "matchedSheets": [],
+      "matchMethod": "pdf_only",
+      "description": "You are given an array of strings representing arithmetic expression in Reverse Polish Notation.\nEvaluate it.",
+      "explanation": "Uses stack to store operands. When operator encountered, pops two operands\nand pushes result. Final stack top is answer. Time O(n).",
+      "solutions": {
+        "cpp": "int evalRPN(vector<string>& tokens) {\n     stack<int> st;\n     for(string& token : tokens) {\n         if(token == \"+\" || token == \"-\" || token == \"*\" || token ==\n\"/\") {\n              int b = st.top(); st.pop();\n              int a = st.top(); st.pop();\n              if(token == \"+\") st.push(a + b);\n              else if(token == \"-\") st.push(a - b);\n              else if(token == \"*\") st.push(a * b);\n              else st.push(a / b);\n         } else {\n              st.push(stoi(token));\n         }\n     }\n     return st.top();\n}",
+        "python": "def evalRPN(tokens):\n     st = []\n     for token in tokens:\n         if token in ['+', '-', '*', '/']:\n              b = st.pop()\n              a = st.pop()\n              if token == '+':\n                  st.append(a + b)\n              elif token == '-':\n                  st.append(a - b)\n              elif token == '*':\n                  st.append(a * b)\n              else:\n                  st.append(int(a / b))\n         else:\n              st.append(int(token))\n     return st[-1]"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 23
+    },
+    {
+      "id": "capgemini:daily-temperatures",
+      "title": "Daily Temperatures",
+      "originalTitle": "Daily Temperatures",
+      "topic": "STACKS",
+      "leetcodeNumber": null,
+      "leetcodeSlug": "daily-temperatures",
+      "leetcodeUrl": "https://leetcode.com/problems/daily-temperatures/",
+      "youtubeUrl": null,
+      "tufSheetUrl": null,
+      "matchedTaskIds": [],
+      "matchedSheets": [],
+      "matchMethod": "alias_lc_only",
+      "description": "You are given an array of temperatures. Return array where each element is number of days\nuntil warmer temperature.",
+      "explanation": "Uses monotonic stack storing indices. When higher temperature found, pops and\ncalculates days difference. Time O(n), space O(n).",
+      "solutions": {
+        "cpp": "vector<int> dailyTemperatures(vector<int>& temperatures) {\n\n     int n = temperatures.size();\n     vector<int> result(n, 0);\n     stack<int> st;\n     for(int i = 0; i < n; i++) {\n         while(!st.empty() && temperatures[i] >\ntemperatures[st.top()]) {\n              int idx = st.top(); st.pop();\n              result[idx] = i - idx;\n         }\n         st.push(i);\n     }\n     return result;\n}",
+        "python": "def dailyTemperatures(temperatures):\n     n = len(temperatures)\n     result = [0] * n\n     st = []\n     for i in range(n):\n         while st and temperatures[i] > temperatures[st[-1]]:\n              idx = st.pop()\n              result[idx] = i - idx\n         st.append(i)\n     return result"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 24
+    },
+    {
+      "id": "capgemini:next-greater-element-i",
+      "title": "Next Greater Element",
+      "originalTitle": "Next Greater Element",
+      "topic": "STACKS",
+      "leetcodeNumber": null,
+      "leetcodeSlug": "next-greater-element-i",
+      "leetcodeUrl": "https://leetcode.com/problems/next-greater-element-i/",
+      "youtubeUrl": "https://youtu.be/e7XQLtOQM3I?si=QdcHpTtx6gAHsext",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015087,
+        38434509
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "exact_title",
+      "description": "You are given an array. For each element, find the next greater element to its right.",
+      "explanation": "Traverses array twice (circular) from right using stack. Maintains decreasing\nmonotonic stack. Time O(n), space O(n).",
+      "solutions": {
+        "cpp": "vector<int> nextGreaterElements(vector<int>& nums) {\n    int n = nums.size();\n    vector<int> result(n, -1);\n    stack<int> st;\n    for(int i = 2 * n - 1; i >= 0; i--) {\n        while(!st.empty() && st.top() <= nums[i % n])\n            st.pop();\n        if(i < n && !st.empty())\n            result[i] = st.top();\n        st.push(nums[i % n]);\n    }\n    return result;",
+        "python": "def nextGreaterElements(nums):\n    n = len(nums)\n    result = [-1] * n\n    st = []\n    for i in range(2 * n - 1, -1, -1):\n        while st and st[-1] <= nums[i % n]:\n            st.pop()\n\n        if i < n and st:\n            result[i] = st[-1]\n        st.append(nums[i % n])\n    return result"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 25
+    },
+    {
+      "id": "capgemini:largest-rectangle-in-histogram",
+      "title": "Largest rectangle in a histogram",
+      "originalTitle": "Largest Rectangle in Histogram",
+      "topic": "STACKS",
+      "leetcodeNumber": null,
+      "leetcodeSlug": "largest-rectangle-in-histogram",
+      "leetcodeUrl": "https://leetcode.com/problems/largest-rectangle-in-histogram/",
+      "youtubeUrl": "https://youtu.be/Bzat9vgD0fs?si=DiBlLejXcr6EJoyB",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015094,
+        38434519
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "alias_slug",
+      "description": "You are given heights of bars in histogram. Find the largest rectangle area.",
+      "explanation": "Uses stack to track indices of increasing heights. Calculates area when smaller\nheight encountered. Time O(n), space O(n).",
+      "solutions": {
+        "cpp": "int largestRectangleArea(vector<int>& heights) {\n     stack<int> st;\n     int maxArea = 0, n = heights.size();\n     for(int i = 0; i <= n; i++) {\n         int h = (i == n) ? 0 : heights[i];\n         while(!st.empty() && h < heights[st.top()]) {\n              int height = heights[st.top()]; st.pop();\n              int width = st.empty() ? i : i - st.top() - 1;\n              maxArea = max(maxArea, height * width);\n         }\n         st.push(i);\n     }\n     return maxArea;\n}",
+        "python": "def largestRectangleArea(heights):\n     st = []\n     maxArea = 0\n     n = len(heights)\n     for i in range(n + 1):\n         h = 0 if i == n else heights[i]\n         while st and h < heights[st[-1]]:\n              height = heights[st.pop()]\n              width = i if not st else i - st[-1] - 1\n              maxArea = max(maxArea, height * width)\n         st.append(i)\n     return maxArea"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 26
+    },
+    {
+      "id": "capgemini:simplify-path",
+      "title": "Simplify Path",
+      "originalTitle": "Simplify Path",
+      "topic": "STACKS",
+      "leetcodeNumber": null,
+      "leetcodeSlug": null,
+      "leetcodeUrl": null,
+      "youtubeUrl": null,
+      "tufSheetUrl": null,
+      "matchedTaskIds": [],
+      "matchedSheets": [],
+      "matchMethod": "pdf_only",
+      "description": "You are given an absolute Unix-style file path. Simplify it to canonical path.",
+      "explanation": "Splits path by '/' and uses stack to handle directory navigation. Handles '..' by\npopping and ignores '.'. Time O(n), space O(n).",
+      "solutions": {
+        "cpp": "string simplifyPath(string path) {\n     stack<string> st;\n     stringstream ss(path);\n     string token;\n     while(getline(ss, token, '/')) {\n         if(token == \"\" || token == \".\") continue;\n         if(token == \"..\") {\n              if(!st.empty()) st.pop();\n         } else {\n              st.push(token);\n         }\n     }\n     string result = \"\";\n     while(!st.empty()) {\n         result = \"/\" + st.top() + result;\n         st.pop();\n     }\n     return result.empty() ? \"/\" : result;\n\n}",
+        "python": "def simplifyPath(path):\n     st = []\n     tokens = path.split('/')\n     for token in tokens:\n         if token == \"\" or token == \".\":\n              continue\n         if token == \"..\":\n              if st:\n                  st.pop()\n         else:\n              st.append(token)\n     return \"/\" + \"/\".join(st)"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 27
+    },
+    {
+      "id": "capgemini:decode-string",
+      "title": "Decode String",
+      "originalTitle": "Decode String",
+      "topic": "STACKS",
+      "leetcodeNumber": null,
+      "leetcodeSlug": null,
+      "leetcodeUrl": null,
+      "youtubeUrl": null,
+      "tufSheetUrl": null,
+      "matchedTaskIds": [],
+      "matchedSheets": [],
+      "matchMethod": "pdf_only",
+      "description": "You are given an encoded string with pattern k[encoded_string]. Decode and return the string.",
+      "explanation": "Uses two stacks for counts and strings. Builds string and expands when closing\nbracket encountered. Time O(n), space O(n).",
+      "solutions": {
+        "cpp": "string decodeString(string s) {\n     stack<int> countSt;\n     stack<string> strSt;\n     string current = \"\";\n     int k = 0;\n     for(char c : s) {\n         if(isdigit(c)) {\n              k = k * 10 + (c - '0');\n         } else if(c == '[') {\n              countSt.push(k);\n              strSt.push(current);\n              current = \"\";\n              k = 0;\n         } else if(c == ']') {\n              string temp = current;\n              current = strSt.top(); strSt.pop();\n              int count = countSt.top(); countSt.pop();\n              while(count--) current += temp;\n         } else {\n              current += c;\n         }\n     }\n     return current;\n}",
+        "python": "def decodeString(s):\n     countSt = []\n     strSt = []\n     current = \"\"\n     k = 0\n     for c in s:\n         if c.isdigit():\n              k = k * 10 + int(c)\n         elif c == '[':\n              countSt.append(k)\n              strSt.append(current)\n              current = \"\"\n              k = 0\n         elif c == ']':\n              temp = current\n              current = strSt.pop()\n\n              count = countSt.pop()\n              current += temp * count\n         else:\n              current += c\n     return current"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 28
+    },
+    {
+      "id": "capgemini:implement-queue-using-stacks",
+      "title": "Implement Queue using Stacks",
+      "originalTitle": "Implement Queue using Stacks",
+      "topic": "QUEUES",
+      "leetcodeNumber": null,
+      "leetcodeSlug": null,
+      "leetcodeUrl": null,
+      "youtubeUrl": null,
+      "tufSheetUrl": null,
+      "matchedTaskIds": [],
+      "matchedSheets": [],
+      "matchMethod": "pdf_only",
+      "description": "You are required to implement a queue using only two stacks.",
+      "explanation": "Uses input stack for enqueue and output stack for dequeue. Transfers elements\nwhen output stack empty. Amortized O(1) for all operations.",
+      "solutions": {
+        "cpp": "class MyQueue {\n     stack<int> s1, s2;\npublic:\n     void push(int x) { s1.push(x); }\n     int pop() {\n         if(s2.empty()) {\n              while(!s1.empty()) {\n                  s2.push(s1.top());\n                  s1.pop();\n              }\n         }\n         int val = s2.top();\n         s2.pop();\n         return val;\n     }\n     int peek() {\n         if(s2.empty()) {\n              while(!s1.empty()) {\n                  s2.push(s1.top());\n                  s1.pop();\n              }\n         }\n         return s2.top();\n     }\n     bool empty() { return s1.empty() && s2.empty(); }\n};",
+        "python": "class MyQueue:\n     def __init__(self):\n         self.s1 = []\n         self.s2 = []\n     def push(self, x):\n         self.s1.append(x)\n     def pop(self):\n         if not self.s2:\n              while self.s1:\n                  self.s2.append(self.s1.pop())\n         return self.s2.pop()\n     def peek(self):\n         if not self.s2:\n              while self.s1:\n                  self.s2.append(self.s1.pop())\n         return self.s2[-1]\n     def empty(self):\n         return len(self.s1) == 0 and len(self.s2) == 0"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 29
+    },
+    {
+      "id": "capgemini:sliding-window-maximum",
+      "title": "Sliding Window Maximum",
+      "originalTitle": "Sliding Window Maximum",
+      "topic": "QUEUES",
+      "leetcodeNumber": null,
+      "leetcodeSlug": "sliding-window-maximum",
+      "leetcodeUrl": "https://leetcode.com/problems/sliding-window-maximum/",
+      "youtubeUrl": "https://youtu.be/NwBvene4Imo?si=eU1PY-bcQfk5wdog",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015093,
+        38434517
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "exact_title",
+      "description": "You are given an array and window size k. Find maximum in each sliding window.",
+      "explanation": "Uses deque to maintain indices in decreasing order of values. Front always\ncontains maximum of current window. Time O(n), space O(k).",
+      "solutions": {
+        "cpp": "vector<int> maxSlidingWindow(vector<int>& nums, int k) {\n     deque<int> dq;\n     vector<int> result;\n     for(int i = 0; i < nums.size(); i++) {\n         while(!dq.empty() && dq.front() <= i - k)\n              dq.pop_front();\n         while(!dq.empty() && nums[dq.back()] < nums[i])\n              dq.pop_back();\n         dq.push_back(i);\n         if(i >= k - 1)\n              result.push_back(nums[dq.front()]);\n     }\n     return result;\n}",
+        "python": "from collections import deque\ndef maxSlidingWindow(nums, k):\n     dq = deque()\n     result = []\n     for i in range(len(nums)):\n         while dq and dq[0] <= i - k:\n              dq.popleft()\n         while dq and nums[dq[-1]] < nums[i]:\n              dq.pop()\n         dq.append(i)\n         if i >= k - 1:\n              result.append(nums[dq[0]])\n     return result"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 30
+    },
+    {
+      "id": "capgemini:design-circular-queue",
+      "title": "Design Circular Queue",
+      "originalTitle": "Design Circular Queue",
+      "topic": "QUEUES",
+      "leetcodeNumber": null,
+      "leetcodeSlug": null,
+      "leetcodeUrl": null,
+      "youtubeUrl": null,
+      "tufSheetUrl": null,
+      "matchedTaskIds": [],
+      "matchedSheets": [],
+      "matchMethod": "pdf_only",
+      "description": "You are required to implement a circular queue with fixed size.",
+      "explanation": "Uses array with front and rear pointers using modulo for circular behavior. Tracks\nsize separately for full/empty checks. All operations O(1).",
+      "solutions": {
+        "cpp": "class MyCircularQueue {\n     vector<int> data;\n     int front, rear, size, capacity;\npublic:\n     MyCircularQueue(int k) : data(k), front(0), rear(-1), size(0),\ncapacity(k) {}\n     bool enQueue(int value) {\n         if(isFull()) return false;\n         rear = (rear + 1) % capacity;\n         data[rear] = value;\n         size++;\n         return true;\n     }\n     bool deQueue() {\n         if(isEmpty()) return false;\n         front = (front + 1) % capacity;\n         size--;\n\n         return true;\n     }\n     int Front() { return isEmpty() ? -1 : data[front]; }\n     int Rear() { return isEmpty() ? -1 : data[rear]; }\n     bool isEmpty() { return size == 0; }\n     bool isFull() { return size == capacity; }\n};",
+        "python": "class MyCircularQueue:\n     def __init__(self, k):\n\n         self.data = [0] * k\n         self.front = 0\n         self.rear = -1\n         self.size = 0\n         self.capacity = k\n     def enQueue(self, value):\n         if self.isFull():\n              return False\n         self.rear = (self.rear + 1) % self.capacity\n         self.data[self.rear] = value\n         self.size += 1\n         return True\n     def deQueue(self):\n         if self.isEmpty():\n              return False\n         self.front = (self.front + 1) % self.capacity\n         self.size -= 1\n         return True\n     def Front(self):\n         return -1 if self.isEmpty() else self.data[self.front]\n     def Rear(self):\n         return -1 if self.isEmpty() else self.data[self.rear]\n     def isEmpty(self):\n         return self.size == 0\n     def isFull(self):\n         return self.size == self.capacity"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 31
+    },
+    {
+      "id": "capgemini:first-non-repeating-character-in-stream",
+      "title": "First Non-Repeating Character in Stream",
+      "originalTitle": "First Non-Repeating Character in Stream",
+      "topic": "QUEUES",
+      "leetcodeNumber": null,
+      "leetcodeSlug": null,
+      "leetcodeUrl": null,
+      "youtubeUrl": null,
+      "tufSheetUrl": null,
+      "matchedTaskIds": [],
+      "matchedSheets": [],
+      "matchMethod": "pdf_only",
+      "description": "You are given a stream of characters. Find first non-repeating character at each step.",
+      "explanation": "Uses queue to maintain order and map for frequency. Removes repeated\ncharacters from queue front. Time O(n), space O(n).",
+      "solutions": {
+        "cpp": "string firstNonRepeating(string s) {\n     unordered_map<char, int> freq;\n     queue<char> q;\n     string result = \"\";\n     for(char c : s) {\n         freq[c]++;\n         q.push(c);\n         while(!q.empty() && freq[q.front()] > 1)\n              q.pop();\n         result += q.empty() ? '#' : q.front();\n     }\n     return result;\n}",
+        "python": "from collections import deque\ndef firstNonRepeating(s):\n     freq = {}\n     q = deque()\n     result = \"\"\n     for c in s:\n         freq[c] = freq.get(c, 0) + 1\n         q.append(c)\n         while q and freq[q[0]] > 1:\n              q.popleft()\n         result += '#' if not q else q[0]\n     return result"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 32
+    },
+    {
+      "id": "capgemini:task-scheduler",
+      "title": "Task Scheduler",
+      "originalTitle": "Task Scheduler",
+      "topic": "QUEUES",
+      "leetcodeNumber": null,
+      "leetcodeSlug": "task-scheduler",
+      "leetcodeUrl": "https://leetcode.com/problems/task-scheduler/",
+      "youtubeUrl": null,
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet",
+      "matchedTaskIds": [
+        38434587
+      ],
+      "matchedSheets": [
+        "striverA2Z"
+      ],
+      "matchMethod": "exact_title",
+      "description": "You are given tasks and cooldown time n. Find minimum time to complete all tasks.",
+      "explanation": "Calculates minimum intervals based on most frequent task. Formula accounts for\ncooldown periods between same tasks. Time O(n), space O(1).",
+      "solutions": {
+        "cpp": "int leastInterval(vector<char>& tasks, int n) {\n     unordered_map<char, int> freq;\n     int maxFreq = 0;\n     for(char task : tasks) {\n         freq[task]++;\n         maxFreq = max(maxFreq, freq[task]);\n     }\n     int maxCount = 0;\n     for(auto& p : freq)\n         if(p.second == maxFreq) maxCount++;\n     int time = (maxFreq - 1) * (n + 1) + maxCount;\n     return max(time, (int)tasks.size());\n}",
+        "python": "def leastInterval(tasks, n):\n     freq = {}\n     maxFreq = 0\n     for task in tasks:\n         freq[task] = freq.get(task, 0) + 1\n         maxFreq = max(maxFreq, freq[task])\n     maxCount = sum(1 for f in freq.values() if f == maxFreq)\n     time = (maxFreq - 1) * (n + 1) + maxCount\n     return max(time, len(tasks))"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 33
+    },
+    {
+      "id": "capgemini:fibonacci-number",
+      "title": "Fibonacci Number",
+      "originalTitle": "Fibonacci Number",
+      "topic": "RECURSION",
+      "leetcodeNumber": null,
+      "leetcodeSlug": "fibonacci-number",
+      "leetcodeUrl": "https://leetcode.com/problems/fibonacci-number/",
+      "youtubeUrl": "https://www.youtube.com/watch?v=kvRjNm4rVBE&list=PLgUwDviBIf0rGlzIn_7rsaR2FQ5e6ZOL9&index=5",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet",
+      "matchedTaskIds": [
+        38434298
+      ],
+      "matchedSheets": [
+        "striverA2Z"
+      ],
+      "matchMethod": "exact_title",
+      "description": "You are given an integer n. Calculate the nth Fibonacci number using recursion.",
+      "explanation": "Uses memoization to store computed values avoiding recomputation. Base cases\nare 0 and 1. Time O(n) with memoization, space O(n).",
+      "solutions": {
+        "cpp": "int fib(int n, unordered_map<int, int>& memo) {\n     if(n <= 1) return n;\n     if(memo.find(n) != memo.end()) return memo[n];\n     return memo[n] = fib(n-1, memo) + fib(n-2, memo);\n}\nint fibonacci(int n) {\n     unordered_map<int, int> memo;\n     return fib(n, memo);\n}",
+        "python": "def fibonacci(n):\n     memo = {}\n     def fib(n):\n         if n <= 1:\n              return n\n         if n in memo:\n              return memo[n]\n         memo[n] = fib(n-1) + fib(n-2)\n         return memo[n]\n     return fib(n)"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 34
+    },
+    {
+      "id": "capgemini:power-function",
+      "title": "Power Function",
+      "originalTitle": "Power Function",
+      "topic": "RECURSION",
+      "leetcodeNumber": null,
+      "leetcodeSlug": null,
+      "leetcodeUrl": null,
+      "youtubeUrl": null,
+      "tufSheetUrl": null,
+      "matchedTaskIds": [],
+      "matchedSheets": [],
+      "matchMethod": "pdf_only",
+      "description": "You are given base x and exponent n. Calculate x^n using recursion efficiently.",
+      "explanation": "Uses binary exponentiation dividing problem in half each step. Handles negative\nexponents by inverting base. Time O(log n), space O(log n).",
+      "solutions": {
+        "cpp": "double myPow(double x, int n) {\n     if(n == 0) return 1.0;\n     if(n < 0) {\n         x = 1 / x;\n         n = -(n + 1);\n         return x * myPow(x, n);\n     }\n     double half = myPow(x, n / 2);\n     if(n % 2 == 0) return half * half;\n     return x * half * half;\n}",
+        "python": "def myPow(x, n):\n     if n == 0:\n         return 1.0\n     if n < 0:\n         x = 1 / x\n\n         n = -(n + 1)\n         return x * myPow(x, n)\n     half = myPow(x, n // 2)\n     if n % 2 == 0:\n         return half * half\n     return x * half * half"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 35
+    },
+    {
+      "id": "capgemini:generate-parentheses",
+      "title": "Generate Parentheses",
+      "originalTitle": "Generate Parentheses",
+      "topic": "RECURSION",
+      "leetcodeNumber": null,
+      "leetcodeSlug": "generate-parentheses",
+      "leetcodeUrl": "https://leetcode.com/problems/generate-parentheses/",
+      "youtubeUrl": null,
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015062,
+        38434383
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "exact_title",
+      "description": "You are given n pairs of parentheses. Generate all combinations of well-formed parentheses.",
+      "explanation": "Recursively adds opening brackets when available and closing when valid. Tracks\nremaining open and close brackets. Time O(4^n/√n), space O(n).",
+      "solutions": {
+        "cpp": "void generate(int open, int close, string current, vector<string>&\nresult) {\n     if(open == 0 && close == 0) {\n         result.push_back(current);\n         return;\n     }\n     if(open > 0)\n         generate(open - 1, close, current + \"(\", result);\n     if(close > open)\n         generate(open, close - 1, current + \")\", result);\n}\nvector<string> generateParenthesis(int n) {\n     vector<string> result;\n     generate(n, n, \"\", result);\n     return result;\n}",
+        "python": "def generateParenthesis(n):\n     result = []\n     def generate(open_count, close_count, current):\n         if open_count == 0 and close_count == 0:\n              result.append(current)\n              return\n         if open_count > 0:\n              generate(open_count - 1, close_count, current + \"(\")\n         if close_count > open_count:\n              generate(open_count, close_count - 1, current + \")\")\n     generate(n, n, \"\")\n     return result"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 36
+    },
+    {
+      "id": "capgemini:letter-combinations-of-phone-number",
+      "title": "Letter Combinations of Phone Number",
+      "originalTitle": "Letter Combinations of Phone Number",
+      "topic": "RECURSION",
+      "leetcodeNumber": null,
+      "leetcodeSlug": null,
+      "leetcodeUrl": null,
+      "youtubeUrl": null,
+      "tufSheetUrl": null,
+      "matchedTaskIds": [],
+      "matchedSheets": [],
+      "matchMethod": "pdf_only",
+      "description": "You are given a string containing digits 2-9. Return all possible letter combinations from phone\nkeypad.",
+      "explanation": "Uses backtracking to explore all combinations. Maps digits to letters and\nrecursively builds strings. Time O(4^n), space O(n).",
+      "solutions": {
+        "cpp": "void backtrack(string& digits, int idx, string current,\n                 vector<string>& result, vector<string>& mapping) {\n     if(idx == digits.length()) {\n         result.push_back(current);\n         return;\n     }\n     string letters = mapping[digits[idx] - '0'];\n     for(char c : letters)\n         backtrack(digits, idx + 1, current + c, result, mapping);\n}\nvector<string> letterCombinations(string digits) {\n     if(digits.empty()) return {};\n     vector<string> mapping = {\"\", \"\", \"abc\", \"def\", \"ghi\", \"jkl\",\n\"mno\", \"pqrs\", \"tuv\", \"wxyz\"};\n     vector<string> result;\n     backtrack(digits, 0, \"\", result, mapping);\n     return result;\n}",
+        "python": "def letterCombinations(digits):\n     if not digits:\n         return []\n     mapping = [\"\", \"\", \"abc\", \"def\", \"ghi\", \"jkl\", \"mno\", \"pqrs\",\n\"tuv\", \"wxyz\"]\n     result = []\n     def backtrack(idx, current):\n         if idx == len(digits):\n              result.append(current)\n              return\n         letters = mapping[int(digits[idx])]\n         for c in letters:\n              backtrack(idx + 1, current + c)\n     backtrack(0, \"\")\n     return result"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 37
+    },
+    {
+      "id": "capgemini:permutations",
+      "title": "Permutations",
+      "originalTitle": "Permutations",
+      "topic": "RECURSION",
+      "leetcodeNumber": null,
+      "leetcodeSlug": "permutations",
+      "leetcodeUrl": "https://leetcode.com/problems/permutations/",
+      "youtubeUrl": null,
+      "tufSheetUrl": null,
+      "matchedTaskIds": [],
+      "matchedSheets": [],
+      "matchMethod": "alias_lc_only",
+      "description": "You are given an array of distinct integers. Return all possible permutations.",
+      "explanation": "Swaps elements to generate permutations recursively. Backtracks by swapping\nback to original state. Time O(n!*n), space O(n).",
+      "solutions": {
+        "cpp": "void backtrack(vector<int>& nums, int start, vector<vector<int>>&\nresult) {\n     if(start == nums.size()) {\n\n         result.push_back(nums);\n         return;\n     }\n     for(int i = start; i < nums.size(); i++) {\n         swap(nums[start], nums[i]);\n         backtrack(nums, start + 1, result);\n         swap(nums[start], nums[i]);\n     }\n}\nvector<vector<int>> permute(vector<int>& nums) {\n     vector<vector<int>> result;\n     backtrack(nums, 0, result);\n     return result;\n}",
+        "python": "def permute(nums):\n     result = []\n     def backtrack(start):\n         if start == len(nums):\n              result.append(nums[:])\n              return\n\n         for i in range(start, len(nums)):\n              nums[start], nums[i] = nums[i], nums[start]\n              backtrack(start + 1)\n              nums[start], nums[i] = nums[i], nums[start]\n     backtrack(0)\n     return result"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 38
+    },
+    {
+      "id": "capgemini:subsets",
+      "title": "Power Set",
+      "originalTitle": "Subsets",
+      "topic": "RECURSION",
+      "leetcodeNumber": null,
+      "leetcodeSlug": "subsets",
+      "leetcodeUrl": "https://leetcode.com/problems/subsets/",
+      "youtubeUrl": "https://www.youtube.com/watch?v=b7AYbpM5YrE&list=PLgUwDviBIf0p4ozDR_kJJkONnb1wdx2Ma&index=67",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015061,
+        35015196,
+        38434384,
+        38434394,
+        38434466
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "alias_slug",
+      "description": "You are given an array of unique integers. Return all possible subsets (power set).",
+      "explanation": "Generates subsets by including or excluding each element. Explores all\ncombinations recursively. Time O(2^n), space O(n).",
+      "solutions": {
+        "cpp": "void backtrack(vector<int>& nums, int start, vector<int>& current,\n                 vector<vector<int>>& result) {\n     result.push_back(current);\n     for(int i = start; i < nums.size(); i++) {\n         current.push_back(nums[i]);\n         backtrack(nums, i + 1, current, result);\n         current.pop_back();\n     }\n}\nvector<vector<int>> subsets(vector<int>& nums) {\n     vector<vector<int>> result;\n     vector<int> current;\n     backtrack(nums, 0, current, result);\n     return result;\n}",
+        "python": "def subsets(nums):\n     result = []\n     def backtrack(start, current):\n         result.append(current[:])\n         for i in range(start, len(nums)):\n              current.append(nums[i])\n              backtrack(i + 1, current)\n              current.pop()\n     backtrack(0, [])\n     return result"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 39
+    },
+    {
+      "id": "capgemini:combination-sum",
+      "title": "Combination Sum",
+      "originalTitle": "Combination Sum",
+      "topic": "RECURSION",
+      "leetcodeNumber": null,
+      "leetcodeSlug": "combination-sum",
+      "leetcodeUrl": "https://leetcode.com/problems/combination-sum/",
+      "youtubeUrl": "https://www.youtube.com/watch?v=OyZFFqQtu98&list=PLgUwDviBIf0p4ozDR_kJJkONnb1wdx2Ma&index=49",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015064,
+        38434392
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "exact_title",
+      "description": "You are given array of candidates and target. Find all unique combinations that sum to target.",
+      "explanation": "Uses backtracking allowing same element multiple times. Prunes when target\nbecomes negative. Time O(n^(t/m)), space O(t/m).",
+      "solutions": {
+        "cpp": "void backtrack(vector<int>& candidates, int target, int start,\n                 vector<int>& current, vector<vector<int>>& result) {\n     if(target == 0) {\n         result.push_back(current);\n         return;\n     }\n     if(target < 0) return;\n     for(int i = start; i < candidates.size(); i++) {\n         current.push_back(candidates[i]);\n         backtrack(candidates, target - candidates[i], i, current,\nresult);\n         current.pop_back();\n     }\n}\nvector<vector<int>> combinationSum(vector<int>& candidates, int\ntarget) {\n     vector<vector<int>> result;\n     vector<int> current;\n     backtrack(candidates, target, 0, current, result);\n     return result;\n}",
+        "python": "def combinationSum(candidates, target):\n     result = []\n     def backtrack(start, current, target):\n         if target == 0:\n              result.append(current[:])\n              return\n         if target < 0:\n              return\n         for i in range(start, len(candidates)):\n              current.append(candidates[i])\n             backtrack(i, current, target - candidates[i])\n              current.pop()\n     backtrack(0, [], target)\n     return result"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 40
+    },
+    {
+      "id": "capgemini:word-search",
+      "title": "Word Search",
+      "originalTitle": "Word Search",
+      "topic": "RECURSION",
+      "leetcodeNumber": null,
+      "leetcodeSlug": "word-search",
+      "leetcodeUrl": "https://leetcode.com/problems/word-search/",
+      "youtubeUrl": null,
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015068,
+        38434399
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "exact_title",
+      "description": "You are given a 2D board and a word. Check if word exists in the grid.",
+      "explanation": "Uses DFS with backtracking to explore all paths. Marks visited cells temporarily to\navoid reuse. Time O(mn4^L), space O(L).",
+      "solutions": {
+        "cpp": "bool dfs(vector<vector<char>>& board, string& word, int i, int j, int\nidx) {\n     if(idx == word.length()) return true;\n     if(i < 0 || i >= board.size() || j < 0 || j >= board[0].size() ||\n\n        board[i][j] != word[idx]) return false;\n     char temp = board[i][j];\n     board[i][j] = '#';\n     bool found = dfs(board, word, i+1, j, idx+1) ||\n                   dfs(board, word, i-1, j, idx+1) ||\n                   dfs(board, word, i, j+1, idx+1) ||\n                   dfs(board, word, i, j-1, idx+1);\n     board[i][j] = temp;\n     return found;\n}\nbool exist(vector<vector<char>>& board, string word) {\n     for(int i = 0; i < board.size(); i++)\n         for(int j = 0; j < board[0].size(); j++)\n              if(dfs(board, word, i, j, 0)) return true;\n     return false;\n}",
+        "python": "def exist(board, word):\n     def dfs(i, j, idx):\n         if idx == len(word):\n              return True\n         if i < 0 or i >= len(board) or j < 0 or j >= len(board[0]) or\nboard[i][j] != word[idx]:\n              return False\n\n         temp = board[i][j]\n         board[i][j] = '#'\n         found = (dfs(i+1, j, idx+1) or\n                   dfs(i-1, j, idx+1) or\n                   dfs(i, j+1, idx+1) or\n                   dfs(i, j-1, idx+1))\n         board[i][j] = temp\n         return found\n     for i in range(len(board)):\n         for j in range(len(board[0])):\n              if dfs(i, j, 0):\n                  return True\n     return False"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 41
+    },
+    {
+      "id": "capgemini:validate-binary-search-tree",
+      "title": "Check if a tree is a BST or not",
+      "originalTitle": "Validate Binary Search Tree",
+      "topic": "BINARY SEARCH TREES",
+      "leetcodeNumber": null,
+      "leetcodeSlug": "validate-binary-search-tree",
+      "leetcodeUrl": "https://leetcode.com/problems/validate-binary-search-tree/",
+      "youtubeUrl": "https://youtu.be/f-sj7I5oXEI",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015134,
+        38434565
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "alias_slug",
+      "description": "You are given root of binary tree. Check if it is a valid BST.",
+      "explanation": "Recursively checks if each node value is within valid range. Left subtree must\nhave values less than node, right greater. Time O(n), space O(h).",
+      "solutions": {
+        "cpp": "bool isValidBST(TreeNode* root, long minVal = LONG_MIN, long maxVal =\nLONG_MAX) {\n     if(!root) return true;\n     if(root->val <= minVal || root->val >= maxVal) return false;\n     return isValidBST(root->left, minVal, root->val) &&\n            isValidBST(root->right, root->val, maxVal);\n}",
+        "python": "def isValidBST(root, minVal=float('-inf'), maxVal=float('inf')):\n     if not root:\n         return True\n     if root.val <= minVal or root.val >= maxVal:\n         return False\n     return (isValidBST(root.left, minVal, root.val) and\n              isValidBST(root.right, root.val, maxVal))"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 42
+    },
+    {
+      "id": "capgemini:lowest-common-ancestor-of-a-binary-search-tree",
+      "title": "LCA in BST",
+      "originalTitle": "Lowest Common Ancestor of BST",
+      "topic": "BINARY SEARCH TREES",
+      "leetcodeNumber": null,
+      "leetcodeSlug": "lowest-common-ancestor-of-a-binary-search-tree",
+      "leetcodeUrl": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/",
+      "youtubeUrl": "https://youtu.be/cX_kPV_foZc",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015130,
+        38434566
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "alias_slug",
+      "description": "You are given BST and two nodes. Find their lowest common ancestor.",
+      "explanation": "Uses BST property to navigate. LCA is node where paths to p and q diverge.\nTime O(h), space O(h).",
+      "solutions": {
+        "cpp": "TreeNode* lowestCommonAncestor(TreeNode* root, TreeNode* p, TreeNode*\nq) {\n     if(!root) return nullptr;\n     if(root->val > p->val && root->val > q->val)\n         return lowestCommonAncestor(root->left, p, q);\n     if(root->val < p->val && root->val < q->val)\n         return lowestCommonAncestor(root->right, p, q);\n     return root;\n}",
+        "python": "def lowestCommonAncestor(root, p, q):\n     if not root:\n         return None\n     if root.val > p.val and root.val > q.val:\n         return lowestCommonAncestor(root.left, p, q)\n     if root.val < p.val and root.val < q.val:\n         return lowestCommonAncestor(root.right, p, q)\n     return root"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 43
+    },
+    {
+      "id": "capgemini:kth-smallest-element-in-bst",
+      "title": "Kth Smallest Element in BST",
+      "originalTitle": "Kth Smallest Element in BST",
+      "topic": "BINARY SEARCH TREES",
+      "leetcodeNumber": null,
+      "leetcodeSlug": null,
+      "leetcodeUrl": null,
+      "youtubeUrl": null,
+      "tufSheetUrl": null,
+      "matchedTaskIds": [],
+      "matchedSheets": [],
+      "matchMethod": "pdf_only",
+      "description": "You are given root of BST and integer k. Find the kth smallest element.",
+      "explanation": "Performs inorder traversal which visits nodes in sorted order. Decrements k and\nreturns when k becomes 0. Time O(h+k), space O(h).",
+      "solutions": {
+        "cpp": "void inorder(TreeNode* root, int& k, int& result) {\n     if(!root) return;\n     inorder(root->left, k, result);\n     k--;\n     if(k == 0) {\n         result = root->val;\n         return;\n     }\n     inorder(root->right, k, result);\n}\nint kthSmallest(TreeNode* root, int k) {\n     int result = -1;\n     inorder(root, k, result);\n     return result;\n}",
+        "python": "def kthSmallest(root, k):\n     result = [-1]\n     count = [k]\n     def inorder(node):\n         if not node:\n              return\n         inorder(node.left)\n         count[0] -= 1\n         if count[0] == 0:\n              result[0] = node.val\n\n              return\n         inorder(node.right)\n     inorder(root)\n     return result[0]"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 44
+    },
+    {
+      "id": "capgemini:delete-node-in-bst",
+      "title": "Delete Node in BST",
+      "originalTitle": "Delete Node in BST",
+      "topic": "BINARY SEARCH TREES",
+      "leetcodeNumber": null,
+      "leetcodeSlug": null,
+      "leetcodeUrl": null,
+      "youtubeUrl": null,
+      "tufSheetUrl": null,
+      "matchedTaskIds": [],
+      "matchedSheets": [],
+      "matchMethod": "pdf_only",
+      "description": "You are given root of BST and key. Delete node with given key.",
+      "explanation": "Finds node to delete, replaces with inorder successor if has two children. Handles\ncases of 0, 1, or 2 children. Time O(h), space O(h).",
+      "solutions": {
+        "cpp": "TreeNode* deleteNode(TreeNode* root, int key) {\n     if(!root) return nullptr;\n     if(key < root->val) {\n         root->left = deleteNode(root->left, key);\n     } else if(key > root->val) {\n         root->right = deleteNode(root->right, key);\n     } else {\n         if(!root->left) return root->right;\n         if(!root->right) return root->left;\n         TreeNode* minNode = root->right;\n         while(minNode->left) minNode = minNode->left;\n         root->val = minNode->val;\n         root->right = deleteNode(root->right, minNode->val);\n     }\n     return root;\n}",
+        "python": "def deleteNode(root, key):\n     if not root:\n         return None\n     if key < root.val:\n         root.left = deleteNode(root.left, key)\n     elif key > root.val:\n         root.right = deleteNode(root.right, key)\n     else:\n         if not root.left:\n              return root.right\n         if not root.right:\n              return root.left\n         minNode = root.right\n         while minNode.left:\n              minNode = minNode.left\n         root.val = minNode.val\n         root.right = deleteNode(root.right, minNode.val)\n     return root"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 45
+    },
+    {
+      "id": "capgemini:convert-sorted-array-to-bst",
+      "title": "Convert Sorted Array to BST",
+      "originalTitle": "Convert Sorted Array to BST",
+      "topic": "BINARY SEARCH TREES",
+      "leetcodeNumber": null,
+      "leetcodeSlug": null,
+      "leetcodeUrl": null,
+      "youtubeUrl": null,
+      "tufSheetUrl": null,
+      "matchedTaskIds": [],
+      "matchedSheets": [],
+      "matchMethod": "pdf_only",
+      "description": "You are given sorted array. Convert it to height-balanced BST.",
+      "explanation": "Recursively picks middle element as root ensuring balance. Left half becomes left\nsubtree, right half becomes right subtree. Time O(n), space O(log n).",
+      "solutions": {
+        "cpp": "TreeNode* sortedArrayToBST(vector<int>& nums, int left, int right) {\n     if(left > right) return nullptr;\n     int mid = left + (right - left) / 2;\n     TreeNode* root = new TreeNode(nums[mid]);\n     root->left = sortedArrayToBST(nums, left, mid - 1);\n     root->right = sortedArrayToBST(nums, mid + 1, right);\n\n     return root;\n}\nTreeNode* sortedArrayToBST(vector<int>& nums) {\n     return sortedArrayToBST(nums, 0, nums.size() - 1);\n}",
+        "python": "def sortedArrayToBST(nums):\n     def helper(left, right):\n         if left > right:\n              return None\n         mid = left + (right - left) // 2\n         root = TreeNode(nums[mid])\n         root.left = helper(left, mid - 1)\n         root.right = helper(mid + 1, right)\n         return root\n     return helper(0, len(nums) - 1)"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 46
+    },
+    {
+      "id": "capgemini:range-sum-of-bst",
+      "title": "Range Sum of BST",
+      "originalTitle": "Range Sum of BST",
+      "topic": "BINARY SEARCH TREES",
+      "leetcodeNumber": null,
+      "leetcodeSlug": null,
+      "leetcodeUrl": null,
+      "youtubeUrl": null,
+      "tufSheetUrl": null,
+      "matchedTaskIds": [],
+      "matchedSheets": [],
+      "matchMethod": "pdf_only",
+      "description": "You are given BST root and range [low, high]. Find sum of values in range.",
+      "explanation": "Uses BST property to prune search space. Only explores subtrees that can\ncontain values in range. Time O(n), space O(h).",
+      "solutions": {
+        "cpp": "int rangeSumBST(TreeNode* root, int low, int high) {\n     if(!root) return 0;\n     int sum = 0;\n     if(root->val >= low && root->val <= high)\n         sum += root->val;\n     if(root->val > low)\n         sum += rangeSumBST(root->left, low, high);\n     if(root->val < high)\n         sum += rangeSumBST(root->right, low, high);\n     return sum;\n}",
+        "python": "def rangeSumBST(root, low, high):\n     if not root:\n         return 0\n     total = 0\n     if root.val >= low and root.val <= high:\n         total += root.val\n\n     if root.val > low:\n         total += rangeSumBST(root.left, low, high)\n     if root.val < high:\n         total += rangeSumBST(root.right, low, high)\n     return total"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 47
+    },
+    {
+      "id": "capgemini:insert-into-bst",
+      "title": "Insert into BST",
+      "originalTitle": "Insert into BST",
+      "topic": "BINARY SEARCH TREES",
+      "leetcodeNumber": null,
+      "leetcodeSlug": null,
+      "leetcodeUrl": null,
+      "youtubeUrl": null,
+      "tufSheetUrl": null,
+      "matchedTaskIds": [],
+      "matchedSheets": [],
+      "matchMethod": "pdf_only",
+      "description": "You are given root of BST and value to insert. Insert and return modified tree.",
+      "explanation": "Recursively finds correct position using BST property. Creates new node when\nnullptr reached. Time O(h), space O(h).",
+      "solutions": {
+        "cpp": "TreeNode* insertIntoBST(TreeNode* root, int val) {\n     if(!root) return new TreeNode(val);\n     if(val < root->val)\n         root->left = insertIntoBST(root->left, val);\n\n     else\n         root->right = insertIntoBST(root->right, val);\n     return root;\n}",
+        "python": "def insertIntoBST(root, val):\n     if not root:\n         return TreeNode(val)\n     if val < root.val:\n         root.left = insertIntoBST(root.left, val)\n     else:\n         root.right = insertIntoBST(root.right, val)\n     return root"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 48
+    },
+    {
+      "id": "capgemini:maximum-depth-of-binary-tree",
+      "title": "Maximum Depth in BT",
+      "originalTitle": "Maximum Depth of Binary Tree",
+      "topic": "TREES",
+      "leetcodeNumber": null,
+      "leetcodeSlug": "maximum-depth-of-binary-tree",
+      "leetcodeUrl": "https://leetcode.com/problems/maximum-depth-of-binary-tree/",
+      "youtubeUrl": "https://youtu.be/eD3tmO66aBA",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet",
+      "matchedTaskIds": [
+        38434532
+      ],
+      "matchedSheets": [
+        "striverA2Z"
+      ],
+      "matchMethod": "alias_slug",
+      "description": "You are given root of binary tree. Find its maximum depth.",
+      "explanation": "Recursively calculates depth of left and right subtrees. Returns maximum plus\none for current node. Time O(n), space O(h).",
+      "solutions": {
+        "cpp": "int maxDepth(TreeNode* root) {\n     if(!root) return 0;\n     return 1 + max(maxDepth(root->left), maxDepth(root->right));\n}",
+        "python": "def maxDepth(root):\n     if not root:\n         return 0\n     return 1 + max(maxDepth(root.left), maxDepth(root.right))"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 49
+    },
+    {
+      "id": "capgemini:symmetric-tree",
+      "title": "Check for symmetrical BTs",
+      "originalTitle": "Symmetric Tree",
+      "topic": "TREES",
+      "leetcodeNumber": null,
+      "leetcodeSlug": "symmetric-tree",
+      "leetcodeUrl": "https://leetcode.com/problems/symmetric-tree/",
+      "youtubeUrl": "https://www.youtube.com/watch?v=nKggNAiEpBE",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet",
+      "matchedTaskIds": [
+        38434537
+      ],
+      "matchedSheets": [
+        "striverA2Z"
+      ],
+      "matchMethod": "alias_slug",
+      "description": "You are given root of binary tree. Check if it is symmetric around its center.",
+      "explanation": "Compares left and right subtrees recursively checking mirror property. Left's left\nmust match right's right. Time O(n), space O(h).",
+      "solutions": {
+        "cpp": "bool isMirror(TreeNode* left, TreeNode* right) {\n     if(!left && !right) return true;\n     if(!left || !right) return false;\n     return left->val == right->val &&\n            isMirror(left->left, right->right) &&\n            isMirror(left->right, right->left);\n}\nbool isSymmetric(TreeNode* root) {\n     return !root || isMirror(root->left, root->right);\n\n}",
+        "python": "def isSymmetric(root):\n     def isMirror(left, right):\n         if not left and not right:\n              return True\n         if not left or not right:\n              return False\n         return (left.val == right.val and\n                  isMirror(left.left, right.right) and\n                  isMirror(left.right, right.left))\n     return not root or isMirror(root.left, root.right)"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 50
+    },
+    {
+      "id": "capgemini:binary-tree-level-order-traversal",
+      "title": "Level Order Traversal",
+      "originalTitle": "Level Order Traversal",
+      "topic": "TREES",
+      "leetcodeNumber": null,
+      "leetcodeSlug": "binary-tree-level-order-traversal",
+      "leetcodeUrl": "https://leetcode.com/problems/binary-tree-level-order-traversal/",
+      "youtubeUrl": "https://youtu.be/EoAsWbO7sqg",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015114,
+        38434530
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "exact_title",
+      "description": "You are given root of binary tree. Return level order traversal of node values.",
+      "explanation": "Uses BFS with queue processing nodes level by level. Tracks level size to group\nnodes. Time O(n), space O(n).",
+      "solutions": {
+        "cpp": "vector<vector<int>> levelOrder(TreeNode* root) {\n     if(!root) return {};\n     vector<vector<int>> result;\n     queue<TreeNode*> q;\n     q.push(root);\n     while(!q.empty()) {\n         int size = q.size();\n         vector<int> level;\n         for(int i = 0; i < size; i++) {\n              TreeNode* node = q.front(); q.pop();\n              level.push_back(node->val);\n              if(node->left) q.push(node->left);\n              if(node->right) q.push(node->right);\n         }\n         result.push_back(level);\n     }\n     return result;\n}",
+        "python": "from collections import deque\n\ndef levelOrder(root):\n     if not root:\n         return []\n     result = []\n     q = deque([root])\n     while q:\n         size = len(q)\n         level = []\n         for i in range(size):\n              node = q.popleft()\n              level.append(node.val)\n              if node.left:\n                  q.append(node.left)\n              if node.right:\n                  q.append(node.right)\n         result.append(level)\n     return result"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 51
+    },
+    {
+      "id": "capgemini:diameter-of-binary-tree",
+      "title": "Diameter of Binary Tree",
+      "originalTitle": "Diameter of Binary Tree",
+      "topic": "TREES",
+      "leetcodeNumber": null,
+      "leetcodeSlug": "diameter-of-binary-tree",
+      "leetcodeUrl": "https://leetcode.com/problems/diameter-of-binary-tree/",
+      "youtubeUrl": "https://youtu.be/Rezetez59Nk",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015122,
+        38434535
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "exact_title",
+      "description": "You are given root of binary tree. Find length of longest path between any two nodes.",
+      "explanation": "Calculates height while tracking maximum path length through each node.\nDiameter is sum of left and right heights. Time O(n), space O(h).",
+      "solutions": {
+        "cpp": "int diameter = 0;\n\nint height(TreeNode* root) {\n     if(!root) return 0;\n     int left = height(root->left);\n     int right = height(root->right);\n     diameter = max(diameter, left + right);\n     return 1 + max(left, right);\n}\nint diameterOfBinaryTree(TreeNode* root) {\n     diameter = 0;\n     height(root);\n     return diameter;\n}",
+        "python": "def diameterOfBinaryTree(root):\n     diameter = [0]\n     def height(node):\n         if not node:\n              return 0\n         left = height(node.left)\n         right = height(node.right)\n\n         diameter[0] = max(diameter[0], left + right)\n         return 1 + max(left, right)\n     height(root)\n     return diameter[0]"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 52
+    },
+    {
+      "id": "capgemini:invert-binary-tree",
+      "title": "Invert Binary Tree",
+      "originalTitle": "Invert Binary Tree",
+      "topic": "TREES",
+      "leetcodeNumber": null,
+      "leetcodeSlug": "invert-binary-tree",
+      "leetcodeUrl": "https://leetcode.com/problems/invert-binary-tree/",
+      "youtubeUrl": null,
+      "tufSheetUrl": null,
+      "matchedTaskIds": [],
+      "matchedSheets": [],
+      "matchMethod": "alias_lc_only",
+      "description": "You are given root of binary tree. Invert it (mirror reflection).",
+      "explanation": "Recursively swaps left and right children at each node. Base case returns nullptr\nfor leaf children. Time O(n), space O(h).",
+      "solutions": {
+        "cpp": "TreeNode* invertTree(TreeNode* root) {\n     if(!root) return nullptr;\n     TreeNode* temp = root->left;\n     root->left = invertTree(root->right);\n     root->right = invertTree(temp);\n     return root;\n}",
+        "python": "def invertTree(root):\n     if not root:\n         return None\n     temp = root.left\n     root.left = invertTree(root.right)\n     root.right = invertTree(temp)\n     return root"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 53
+    },
+    {
+      "id": "capgemini:path-sum",
+      "title": "Path Sum",
+      "originalTitle": "Path Sum",
+      "topic": "TREES",
+      "leetcodeNumber": null,
+      "leetcodeSlug": null,
+      "leetcodeUrl": null,
+      "youtubeUrl": null,
+      "tufSheetUrl": null,
+      "matchedTaskIds": [],
+      "matchedSheets": [],
+      "matchMethod": "pdf_only",
+      "description": "You are given root and target sum. Check if there's root-to-leaf path summing to target.",
+      "explanation": "Recursively subtracts node values from target. Returns true when leaf reached\nwith remaining sum equal to leaf value. Time O(n), space O(h).",
+      "solutions": {
+        "cpp": "bool hasPathSum(TreeNode* root, int targetSum) {\n\n     if(!root) return false;\n     if(!root->left && !root->right)\n         return root->val == targetSum;\n     return hasPathSum(root->left, targetSum - root->val) ||\n            hasPathSum(root->right, targetSum - root->val);\n}",
+        "python": "def hasPathSum(root, targetSum):\n     if not root:\n         return False\n     if not root.left and not root.right:\n\n         return root.val == targetSum\n     return (hasPathSum(root.left, targetSum - root.val) or\n              hasPathSum(root.right, targetSum - root.val))"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 54
+    },
+    {
+      "id": "capgemini:lowest-common-ancestor-of-a-binary-tree",
+      "title": "Lowest Common Ancestor in BT",
+      "originalTitle": "Lowest Common Ancestor of Binary Tree",
+      "topic": "TREES",
+      "leetcodeNumber": null,
+      "leetcodeSlug": "lowest-common-ancestor-of-a-binary-tree",
+      "leetcodeUrl": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/",
+      "youtubeUrl": "https://youtu.be/_-QHfMDde90",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015123,
+        38434546
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "alias_slug",
+      "description": "You are given binary tree and two nodes. Find their lowest common ancestor.",
+      "explanation": "Recursively searches for nodes in left and right subtrees. If found in both, current\nnode is LCA. Time O(n), space O(h).",
+      "solutions": {
+        "cpp": "TreeNode* lowestCommonAncestor(TreeNode* root, TreeNode* p, TreeNode*\nq) {\n     if(!root || root == p || root == q) return root;\n     TreeNode* left = lowestCommonAncestor(root->left, p, q);\n     TreeNode* right = lowestCommonAncestor(root->right, p, q);\n     if(left && right) return root;\n     return left ? left : right;\n}",
+        "python": "def lowestCommonAncestor(root, p, q):\n     if not root or root == p or root == q:\n         return root\n     left = lowestCommonAncestor(root.left, p, q)\n     right = lowestCommonAncestor(root.right, p, q)\n     if left and right:\n         return root\n     return left if left else right"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 55
+    },
+    {
+      "id": "capgemini:binary-tree-right-side-view",
+      "title": "Binary Tree Right Side View",
+      "originalTitle": "Binary Tree Right Side View",
+      "topic": "TREES",
+      "leetcodeNumber": null,
+      "leetcodeSlug": null,
+      "leetcodeUrl": null,
+      "youtubeUrl": null,
+      "tufSheetUrl": null,
+      "matchedTaskIds": [],
+      "matchedSheets": [],
+      "matchMethod": "pdf_only",
+      "description": "You are given root of binary tree. Return values visible from right side.",
+      "explanation": "Performs level order traversal and picks last node of each level. Uses BFS with\nqueue. Time O(n), space O(n).",
+      "solutions": {
+        "cpp": "vector<int> rightSideView(TreeNode* root) {\n     vector<int> result;\n     if(!root) return result;\n     queue<TreeNode*> q;\n     q.push(root);\n     while(!q.empty()) {\n\n         int size = q.size();\n         for(int i = 0; i < size; i++) {\n              TreeNode* node = q.front(); q.pop();\n              if(i == size - 1) result.push_back(node->val);\n              if(node->left) q.push(node->left);\n              if(node->right) q.push(node->right);\n         }\n     }\n     return result;\n}",
+        "python": "from collections import deque\ndef rightSideView(root):\n     if not root:\n\n         return []\n     result = []\n     q = deque([root])\n     while q:\n         size = len(q)\n         for i in range(size):\n              node = q.popleft()\n              if i == size - 1:\n                  result.append(node.val)\n              if node.left:\n                  q.append(node.left)\n              if node.right:\n                  q.append(node.right)\n     return result"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 56
+    },
+    {
+      "id": "capgemini:serialize-and-deserialize-binary-tree",
+      "title": "Serialize and Deserialize Binary Tree",
+      "originalTitle": "Serialize and Deserialize Binary Tree",
+      "topic": "TREES",
+      "leetcodeNumber": null,
+      "leetcodeSlug": null,
+      "leetcodeUrl": null,
+      "youtubeUrl": null,
+      "tufSheetUrl": null,
+      "matchedTaskIds": [],
+      "matchedSheets": [],
+      "matchMethod": "pdf_only",
+      "description": "You are required to design algorithm to serialize and deserialize binary tree.",
+      "explanation": "Uses preorder traversal for serialization with null markers. Deserializes by parsing\nstring recursively. Time O(n), space O(n).",
+      "solutions": {
+        "cpp": "string serialize(TreeNode* root) {\n     if(!root) return \"null,\";\n     return to_string(root->val) + \",\" + serialize(root->left) +\nserialize(root->right);\n}\nTreeNode* deserialize(string& data, int& idx) {\n     if(idx >= data.length()) return nullptr;\n     string val = \"\";\n     while(data[idx] != ',') val += data[idx++];\n     idx++;\n     if(val == \"null\") return nullptr;\n     TreeNode* root = new TreeNode(stoi(val));\n     root->left = deserialize(data, idx);\n     root->right = deserialize(data, idx);\n     return root;\n}\nTreeNode* deserialize(string data) {\n     int idx = 0;\n     return deserialize(data, idx);\n}",
+        "python": "class Codec:\n     def serialize(self, root):\n         if not root:\n              return \"null,\"\n         return str(root.val) + \",\" + self.serialize(root.left) +\nself.serialize(root.right)\n     def deserialize(self, data):\n         def helper(data_list):\n              val = data_list.pop(0)\n\n              if val == \"null\":\n                  return None\n              root = TreeNode(int(val))\n              root.left = helper(data_list)\n              root.right = helper(data_list)\n              return root\n         data_list = data.split(',')\n         return helper(data_list)"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 57
+    },
+    {
+      "id": "capgemini:number-of-islands",
+      "title": "Number of islands",
+      "originalTitle": "Number of Islands",
+      "topic": "GRAPHS",
+      "leetcodeNumber": null,
+      "leetcodeSlug": "number-of-islands",
+      "leetcodeUrl": "https://leetcode.com/problems/number-of-islands/",
+      "youtubeUrl": "https://www.youtube.com/watch?v=muncqlKJrH0&list=PLgUwDviBIf0oE3gA41TKO2H5bHpPd7fzn&index=8",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015140,
+        38434598
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "exact_title",
+      "description": "You are given 2D grid of '1's (land) and '0's (water). Count number of islands.",
+      "explanation": "Uses DFS to mark all connected land cells. Each DFS call represents one island\ndiscovery. Time O(mn), space O(mn).",
+      "solutions": {
+        "cpp": "void dfs(vector<vector<char>>& grid, int i, int j) {\n     if(i < 0 || i >= grid.size() || j < 0 || j >= grid[0].size() ||\n        grid[i][j] == '0') return;\n     grid[i][j] = '0';\n     dfs(grid, i+1, j);\n     dfs(grid, i-1, j);\n     dfs(grid, i, j+1);\n     dfs(grid, i, j-1);\n}\nint numIslands(vector<vector<char>>& grid) {\n     int count = 0;\n     for(int i = 0; i < grid.size(); i++) {\n         for(int j = 0; j < grid[0].size(); j++) {\n              if(grid[i][j] == '1') {\n                  count++;\n                  dfs(grid, i, j);\n              }\n         }\n     }\n     return count;\n}",
+        "python": "def numIslands(grid):\n     def dfs(i, j):\n         if i < 0 or i >= len(grid) or j < 0 or j >= len(grid[0]) or\ngrid[i][j] == '0':\n              return\n         grid[i][j] = '0'\n         dfs(i+1, j)\n         dfs(i-1, j)\n         dfs(i, j+1)\n         dfs(i, j-1)\n     count = 0\n     for i in range(len(grid)):\n         for j in range(len(grid[0])):\n              if grid[i][j] == '1':\n                  count += 1\n                  dfs(i, j)\n\n     return count"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 58
+    },
+    {
+      "id": "capgemini:clone-graph",
+      "title": "Clone Graph",
+      "originalTitle": "Clone Graph",
+      "topic": "GRAPHS",
+      "leetcodeNumber": null,
+      "leetcodeSlug": "clone-graph",
+      "leetcodeUrl": "https://leetcode.com/problems/clone-graph/",
+      "youtubeUrl": null,
+      "tufSheetUrl": null,
+      "matchedTaskIds": [],
+      "matchedSheets": [],
+      "matchMethod": "alias_lc_only",
+      "description": "You are given reference of node in connected undirected graph. Return deep copy.",
+      "explanation": "Uses DFS with hash map to track cloned nodes. Creates copy and recursively\nclones neighbors. Time O(n+e), space O(n).",
+      "solutions": {
+        "cpp": "Node* cloneGraph(Node* node, unordered_map<Node*, Node*>& visited) {\n     if(!node) return nullptr;\n     if(visited.find(node) != visited.end()) return visited[node];\n     Node* clone = new Node(node->val);\n     visited[node] = clone;\n     for(Node* neighbor : node->neighbors)\n         clone->neighbors.push_back(cloneGraph(neighbor, visited));\n     return clone;\n}\nNode* cloneGraph(Node* node) {\n     unordered_map<Node*, Node*> visited;\n     return cloneGraph(node, visited);\n}",
+        "python": "def cloneGraph(node):\n     if not node:\n         return None\n     visited = {}\n     def clone(node):\n         if node in visited:\n              return visited[node]\n         copy = Node(node.val)\n         visited[node] = copy\n         for neighbor in node.neighbors:\n              copy.neighbors.append(clone(neighbor))\n         return copy\n     return clone(node)"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 59
+    },
+    {
+      "id": "capgemini:course-schedule",
+      "title": "Detect a cycle in an undirected graph",
+      "originalTitle": "Course Schedule (Cycle Detection)",
+      "topic": "GRAPHS",
+      "leetcodeNumber": null,
+      "leetcodeSlug": "course-schedule",
+      "leetcodeUrl": "https://leetcode.com/problems/course-schedule/",
+      "youtubeUrl": "https://youtu.be/zQ3zgFypzX4",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015145,
+        35015147,
+        38434605,
+        38434608,
+        38434610
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "alias_slug",
+      "description": "You are given number of courses and prerequisites. Check if you can finish all courses.",
+      "explanation": "Uses Kahn's algorithm (topological sort) to detect cycles. If all courses processed,\nno cycle exists. Time O(v+e), space O(v+e).",
+      "solutions": {
+        "cpp": "bool canFinish(int numCourses, vector<vector<int>>& prerequisites) {\n     vector<vector<int>> graph(numCourses);\n     vector<int> indegree(numCourses, 0);\n     for(auto& pre : prerequisites) {\n         graph[pre[1]].push_back(pre[0]);\n         indegree[pre[0]]++;\n     }\n     queue<int> q;\n     for(int i = 0; i < numCourses; i++)\n         if(indegree[i] == 0) q.push(i);\n     int count = 0;\n     while(!q.empty()) {\n         int course = q.front(); q.pop();\n         count++;\n         for(int next : graph[course]) {\n              if(--indegree[next] == 0)\n                  q.push(next);\n         }\n\n     }\n     return count == numCourses;\n}",
+        "python": "from collections import deque\ndef canFinish(numCourses, prerequisites):\n     graph = [[] for _ in range(numCourses)]\n     indegree = [0] * numCourses\n     for pre in prerequisites:\n         graph[pre[1]].append(pre[0])\n         indegree[pre[0]] += 1\n     q = deque()\n     for i in range(numCourses):\n         if indegree[i] == 0:\n              q.append(i)\n     count = 0\n     while q:\n         course = q.popleft()\n         count += 1\n         for next_course in graph[course]:\n              indegree[next_course] -= 1\n              if indegree[next_course] == 0:\n                  q.append(next_course)\n     return count == numCourses"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 60
+    },
+    {
+      "id": "capgemini:pacific-atlantic-water-flow",
+      "title": "Pacific Atlantic Water Flow",
+      "originalTitle": "Pacific Atlantic Water Flow",
+      "topic": "GRAPHS",
+      "leetcodeNumber": null,
+      "leetcodeSlug": null,
+      "leetcodeUrl": null,
+      "youtubeUrl": null,
+      "tufSheetUrl": null,
+      "matchedTaskIds": [],
+      "matchedSheets": [],
+      "matchMethod": "pdf_only",
+      "description": "You are given m x n matrix representing heights. Find cells where water can flow to both\noceans.",
+      "explanation": "DFS from ocean edges inward checking reachability. Cells reachable from both\noceans are added to result. Time O(mn), space O(mn).",
+      "solutions": {
+        "cpp": "void dfs(vector<vector<int>>& heights, vector<vector<bool>>& visited,\nint i, int j, int prev) {\n     if(i < 0 || i >= heights.size() || j < 0 || j >=\nheights[0].size() ||\n        visited[i][j] || heights[i][j] < prev) return;\n     visited[i][j] = true;\n     dfs(heights, visited, i+1, j, heights[i][j]);\n     dfs(heights, visited, i-1, j, heights[i][j]);\n     dfs(heights, visited, i, j+1, heights[i][j]);\n     dfs(heights, visited, i, j-1, heights[i][j]);\n}\nvector<vector<int>> pacificAtlantic(vector<vector<int>>& heights) {\n     int m = heights.size(), n = heights[0].size();\n     vector<vector<bool>> pacific(m, vector<bool>(n)), atlantic(m,\nvector<bool>(n));\n     for(int i = 0; i < m; i++) {\n         dfs(heights, pacific, i, 0, -1);\n         dfs(heights, atlantic, i, n-1, -1);\n     }\n     for(int j = 0; j < n; j++) {\n         dfs(heights, pacific, 0, j, -1);\n         dfs(heights, atlantic, m-1, j, -1);\n     }\n     vector<vector<int>> result;\n     for(int i = 0; i < m; i++)\n         for(int j = 0; j < n; j++)\n              if(pacific[i][j] && atlantic[i][j])\n                  result.push_back({i, j});\n\n     return result;\n}",
+        "python": "def pacificAtlantic(heights):\n     if not heights:\n         return []\n     m, n = len(heights), len(heights[0])\n\n     pacific = [[False] * n for _ in range(m)]\n     atlantic = [[False] * n for _ in range(m)]\n     def dfs(i, j, visited, prev):\n         if (i < 0 or i >= m or j < 0 or j >= n or\n              visited[i][j] or heights[i][j] < prev):\n              return\n         visited[i][j] = True\n         dfs(i+1, j, visited, heights[i][j])\n         dfs(i-1, j, visited, heights[i][j])\n         dfs(i, j+1, visited, heights[i][j])\n         dfs(i, j-1, visited, heights[i][j])\n     for i in range(m):\n         dfs(i, 0, pacific, -1)\n         dfs(i, n-1, atlantic, -1)\n     for j in range(n):\n         dfs(0, j, pacific, -1)\n         dfs(m-1, j, atlantic, -1)\n     result = []\n     for i in range(m):\n         for j in range(n):\n              if pacific[i][j] and atlantic[i][j]:\n                  result.append([i, j])\n     return result"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 61
+    },
+    {
+      "id": "capgemini:shortest-path-in-binary-matrix",
+      "title": "Shortest Path in Binary Matrix",
+      "originalTitle": "Shortest Path in Binary Matrix",
+      "topic": "GRAPHS",
+      "leetcodeNumber": null,
+      "leetcodeSlug": null,
+      "leetcodeUrl": null,
+      "youtubeUrl": null,
+      "tufSheetUrl": null,
+      "matchedTaskIds": [],
+      "matchedSheets": [],
+      "matchMethod": "pdf_only",
+      "description": "You are given n x n binary matrix. Find shortest clear path from top-left to bottom-right.",
+      "explanation": "Uses BFS to find shortest path considering 8 directions. Marks visited cells to\navoid revisiting. Time O(n²), space O(n²).",
+      "solutions": {
+        "cpp": "int shortestPathBinaryMatrix(vector<vector<int>>& grid) {\n     if(grid[0][0] == 1) return -1;\n     int n = grid.size();\n     vector<vector<int>> dirs =\n{{-1,-1},{-1,0},{-1,1},{0,-1},{0,1},{1,-1},{1,0},{1,1}};\n     queue<pair<int,int>> q;\n     q.push({0, 0});\n     grid[0][0] = 1;\n     int steps = 1;\n     while(!q.empty()) {\n         int size = q.size();\n         for(int i = 0; i < size; i++) {\n              auto [x, y] = q.front(); q.pop();\n              if(x == n-1 && y == n-1) return steps;\n              for(auto& dir : dirs) {\n                  int nx = x + dir[0], ny = y + dir[1];\n                  if(nx >= 0 && nx < n && ny >= 0 && ny < n &&\ngrid[nx][ny] == 0) {\n                    grid[nx][ny] = 1;\n                    q.push({nx, ny});\n                  }\n              }\n         }\n         steps++;\n     }\n     return -1;\n}",
+        "python": "from collections import deque\ndef shortestPathBinaryMatrix(grid):\n\n     if grid[0][0] == 1:\n         return -1\n     n = len(grid)\n     dirs = [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]]\n     q = deque([(0, 0)])\n     grid[0][0] = 1\n     steps = 1\n     while q:\n         size = len(q)\n         for _ in range(size):\n              x, y = q.popleft()\n              if x == n-1 and y == n-1:\n                  return steps\n              for dx, dy in dirs:\n                  nx, ny = x + dx, y + dy\n                  if 0 <= nx < n and 0 <= ny < n and grid[nx][ny] == 0:\n                    grid[nx][ny] = 1\n                    q.append((nx, ny))\n         steps += 1\n     return -1"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 62
+    },
+    {
+      "id": "capgemini:rotting-oranges",
+      "title": "Rotten Oranges",
+      "originalTitle": "Rotting Oranges",
+      "topic": "GRAPHS",
+      "leetcodeNumber": null,
+      "leetcodeSlug": "rotting-oranges",
+      "leetcodeUrl": "https://leetcode.com/problems/rotting-oranges/",
+      "youtubeUrl": "https://www.youtube.com/watch?v=yf3oUhkvqA0",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015141,
+        38434601
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "alias_slug",
+      "description": "You are given grid with fresh and rotten oranges. Find minimum time for all oranges to rot.",
+      "explanation": "Uses multi-source BFS starting from all rotten oranges. Spreads rot level by level\ntracking time. Time O(mn), space O(mn).",
+      "solutions": {
+        "cpp": "int orangesRotting(vector<vector<int>>& grid) {\n     int m = grid.size(), n = grid[0].size();\n     queue<pair<int,int>> q;\n     int fresh = 0;\n     for(int i = 0; i < m; i++) {\n         for(int j = 0; j < n; j++) {\n              if(grid[i][j] == 2) q.push({i, j});\n              if(grid[i][j] == 1) fresh++;\n         }\n     }\n     if(fresh == 0) return 0;\n     int minutes = 0;\n     vector<vector<int>> dirs = {{-1,0},{1,0},{0,-1},{0,1}};\n     while(!q.empty()) {\n         int size = q.size();\n         for(int i = 0; i < size; i++) {\n              auto [x, y] = q.front(); q.pop();\n              for(auto& dir : dirs) {\n                  int nx = x + dir[0], ny = y + dir[1];\n                  if(nx >= 0 && nx < m && ny >= 0 && ny < n &&\ngrid[nx][ny] == 1) {\n                    grid[nx][ny] = 2;\n                    fresh--;\n                    q.push({nx, ny});\n                  }\n              }\n         }\n         minutes++;\n     }\n     return fresh == 0 ? minutes - 1 : -1;\n}",
+        "python": "from collections import deque\ndef orangesRotting(grid):\n     m, n = len(grid), len(grid[0])\n     q = deque()\n     fresh = 0\n\n     for i in range(m):\n         for j in range(n):\n              if grid[i][j] == 2:\n                  q.append((i, j))\n              if grid[i][j] == 1:\n                  fresh += 1\n     if fresh == 0:\n         return 0\n     minutes = 0\n     dirs = [[-1,0],[1,0],[0,-1],[0,1]]\n     while q:\n         size = len(q)\n         for _ in range(size):\n              x, y = q.popleft()\n              for dx, dy in dirs:\n                  nx, ny = x + dx, y + dy\n                  if 0 <= nx < m and 0 <= ny < n and grid[nx][ny] == 1:\n                    grid[nx][ny] = 2\n                    fresh -= 1\n                    q.append((nx, ny))\n         minutes += 1\n     return minutes - 1 if fresh == 0 else -1"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 63
+    },
+    {
+      "id": "capgemini:word-ladder",
+      "title": "Word ladder I",
+      "originalTitle": "Word Ladder",
+      "topic": "GRAPHS",
+      "leetcodeNumber": null,
+      "leetcodeSlug": "word-ladder",
+      "leetcodeUrl": "https://leetcode.com/problems/word-ladder/",
+      "youtubeUrl": "https://youtu.be/tRPda0rcf8E",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015161,
+        38434615
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "alias_slug",
+      "description": "You are given beginWord, endWord and wordList. Find shortest transformation sequence\nlength.",
+      "explanation": "Uses BFS trying all one-letter transformations at each level. Erases used words to\navoid cycles. Time O(m²n), space O(mn).",
+      "solutions": {
+        "cpp": "int ladderLength(string beginWord, string endWord, vector<string>&\nwordList) {\n     unordered_set<string> dict(wordList.begin(), wordList.end());\n     if(dict.find(endWord) == dict.end()) return 0;\n     queue<string> q;\n     q.push(beginWord);\n     int level = 1;\n     while(!q.empty()) {\n         int size = q.size();\n         for(int i = 0; i < size; i++) {\n              string word = q.front(); q.pop();\n              if(word == endWord) return level;\n              for(int j = 0; j < word.length(); j++) {\n                  char original = word[j];\n                  for(char c = 'a'; c <= 'z'; c++) {\n                    word[j] = c;\n                    if(dict.find(word) != dict.end()) {\n                    q.push(word);\n                    dict.erase(word);\n                    }\n                  }\n                  word[j] = original;\n              }\n         }\n         level++;\n     }\n     return 0;\n}",
+        "python": "from collections import deque\n\ndef ladderLength(beginWord, endWord, wordList):\n     word_set = set(wordList)\n     if endWord not in word_set:\n         return 0\n     q = deque([beginWord])\n     level = 1\n     while q:\n         size = len(q)\n         for _ in range(size):\n              word = q.popleft()\n              if word == endWord:\n                  return level\n              for i in range(len(word)):\n                  original = word[i]\n                  for c in 'abcdefghijklmnopqrstuvwxyz':\n                    word_list = list(word)\n                    word_list[i] = c\n                    new_word = ''.join(word_list)\n                    if new_word in word_set:\n                    q.append(new_word)\n                    word_set.remove(new_word)\n         level += 1\n     return 0"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 64
+    },
+    {
+      "id": "capgemini:graph-valid-tree",
+      "title": "Graph Valid Tree",
+      "originalTitle": "Graph Valid Tree",
+      "topic": "GRAPHS",
+      "leetcodeNumber": null,
+      "leetcodeSlug": null,
+      "leetcodeUrl": null,
+      "youtubeUrl": null,
+      "tufSheetUrl": null,
+      "matchedTaskIds": [],
+      "matchedSheets": [],
+      "matchMethod": "pdf_only",
+      "description": "You are given n nodes and edges list. Check if edges form valid tree.",
+      "explanation": "Uses union-find to detect cycles. Valid tree has n-1 edges and no cycles. Time\nO(n*α(n)), space O(n).",
+      "solutions": {
+        "cpp": "bool validTree(int n, vector<vector<int>>& edges) {\n     if(edges.size() != n - 1) return false;\n     vector<int> parent(n);\n     iota(parent.begin(), parent.end(), 0);\n     function<int(int)> find = [&](int x) {\n         return parent[x] == x ? x : parent[x] = find(parent[x]);\n     };\n     for(auto& edge : edges) {\n         int p1 = find(edge[0]), p2 = find(edge[1]);\n         if(p1 == p2) return false;\n         parent[p1] = p2;\n     }\n     return true;\n}",
+        "python": "def validTree(n, edges):\n     if len(edges) != n - 1:\n\n         return False\n     parent = list(range(n))\n     def find(x):\n         if parent[x] != x:\n              parent[x] = find(parent[x])\n         return parent[x]\n     for edge in edges:\n         p1 = find(edge[0])\n         p2 = find(edge[1])\n         if p1 == p2:\n              return False\n         parent[p1] = p2\n     return True"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 65
+    },
+    {
+      "id": "capgemini:climbing-stairs",
+      "title": "Climbing stairs",
+      "originalTitle": "Climbing Stairs",
+      "topic": "DYNAMIC PROGRAMMING",
+      "leetcodeNumber": null,
+      "leetcodeSlug": "climbing-stairs",
+      "leetcodeUrl": "https://leetcode.com/problems/climbing-stairs/",
+      "youtubeUrl": "https://youtu.be/mLfjzJsN8us",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet",
+      "matchedTaskIds": [
+        38434641
+      ],
+      "matchedSheets": [
+        "striverA2Z"
+      ],
+      "matchMethod": "exact_title",
+      "description": "You are given n steps. Find number of ways to climb using 1 or 2 steps at a time.",
+      "explanation": "Uses DP similar to Fibonacci. Ways to reach step i is sum of ways to reach i-1\nand i-2. Time O(n), space O(1).",
+      "solutions": {
+        "cpp": "int climbStairs(int n) {\n     if(n <= 2) return n;\n     int prev2 = 1, prev1 = 2;\n     for(int i = 3; i <= n; i++) {\n         int current = prev1 + prev2;\n         prev2 = prev1;\n         prev1 = current;\n     }\n     return prev1;\n}",
+        "python": "def climbStairs(n):\n     if n <= 2:\n         return n\n     prev2 = 1\n     prev1 = 2\n     for i in range(3, n + 1):\n         current = prev1 + prev2\n         prev2 = prev1\n         prev1 = current\n\n     return prev1"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 66
+    },
+    {
+      "id": "capgemini:house-robber",
+      "title": "House robber",
+      "originalTitle": "House Robber",
+      "topic": "DYNAMIC PROGRAMMING",
+      "leetcodeNumber": null,
+      "leetcodeSlug": "house-robber",
+      "leetcodeUrl": "https://leetcode.com/problems/house-robber/",
+      "youtubeUrl": "https://www.youtube.com/watch?v=3WaxQMELSkw",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015169,
+        38434645
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "exact_title",
+      "description": "You are given array of house values. Find maximum money you can rob without robbing\nadjacent houses.",
+      "explanation": "At each house, chooses max between robbing current house plus i-2 or skipping\nit. Uses two variables for optimization. Time O(n), space O(1).",
+      "solutions": {
+        "cpp": "int rob(vector<int>& nums) {\n     if(nums.empty()) return 0;\n     int prev2 = 0, prev1 = 0;\n     for(int num : nums) {\n         int current = max(prev1, prev2 + num);\n         prev2 = prev1;\n         prev1 = current;\n     }\n     return prev1;\n}",
+        "python": "def rob(nums):\n     if not nums:\n         return 0\n     prev2 = 0\n     prev1 = 0\n     for num in nums:\n         current = max(prev1, prev2 + num)\n         prev2 = prev1\n         prev1 = current\n     return prev1\n}"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 67
+    },
+    {
+      "id": "capgemini:coin-change",
+      "title": "Minimum coins",
+      "originalTitle": "Coin Change",
+      "topic": "DYNAMIC PROGRAMMING",
+      "leetcodeNumber": null,
+      "leetcodeSlug": "coin-change",
+      "leetcodeUrl": "https://leetcode.com/problems/coin-change/",
+      "youtubeUrl": "https://www.youtube.com/watch?v=myPeWb3Y68A",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet",
+      "matchedTaskIds": [
+        38434665
+      ],
+      "matchedSheets": [
+        "striverA2Z"
+      ],
+      "matchMethod": "alias_slug",
+      "description": "You are given coins array and amount. Find minimum coins needed to make amount.",
+      "explanation": "Builds up solutions from 0 to amount. For each amount, tries all coins and picks\nminimum. Time O(amount*coins), space O(amount).",
+      "solutions": {
+        "cpp": "int coinChange(vector<int>& coins, int amount) {\n     vector<int> dp(amount + 1, amount + 1);\n     dp[0] = 0;\n     for(int i = 1; i <= amount; i++) {\n         for(int coin : coins) {\n              if(i >= coin)\n                  dp[i] = min(dp[i], dp[i - coin] + 1);\n         }\n     }\n     return dp[amount] > amount ? -1 : dp[amount];\n}",
+        "python": "def coinChange(coins, amount):\n     dp = [amount + 1] * (amount + 1)\n     dp[0] = 0\n\n     for i in range(1, amount + 1):\n         for coin in coins:\n              if i >= coin:\n                  dp[i] = min(dp[i], dp[i - coin] + 1)\n     return dp[amount] if dp[amount] <= amount else -1"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 68
+    },
+    {
+      "id": "capgemini:longest-increasing-subsequence",
+      "title": "Longest Increasing Subsequence",
+      "originalTitle": "Longest Increasing Subsequence",
+      "topic": "DYNAMIC PROGRAMMING",
+      "leetcodeNumber": null,
+      "leetcodeSlug": "longest-increasing-subsequence",
+      "leetcodeUrl": "https://leetcode.com/problems/longest-increasing-subsequence/",
+      "youtubeUrl": "https://youtu.be/on2hvxBXJH4",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015181,
+        38434670
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "exact_title",
+      "description": "You are given array of integers. Find length of longest strictly increasing subsequence.",
+      "explanation": "Uses binary search with patience sorting approach. Maintains array of smallest\ntail elements for each length. Time O(n log n), space O(n).",
+      "solutions": {
+        "cpp": "int lengthOfLIS(vector<int>& nums) {\n     vector<int> dp;\n     for(int num : nums) {\n         auto it = lower_bound(dp.begin(), dp.end(), num);\n         if(it == dp.end())\n              dp.push_back(num);\n         else\n              *it = num;\n     }\n     return dp.size();\n}",
+        "python": "from bisect import bisect_left\ndef lengthOfLIS(nums):\n     dp = []\n     for num in nums:\n         pos = bisect_left(dp, num)\n         if pos == len(dp):\n              dp.append(num)\n         else:\n              dp[pos] = num\n     return len(dp)"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 69
+    },
+    {
+      "id": "capgemini:unique-paths",
+      "title": "Grid unique paths",
+      "originalTitle": "Unique Paths",
+      "topic": "DYNAMIC PROGRAMMING",
+      "leetcodeNumber": null,
+      "leetcodeSlug": "unique-paths",
+      "leetcodeUrl": "https://leetcode.com/problems/unique-paths/",
+      "youtubeUrl": "https://www.youtube.com/watch?v=sdE0A2Oxofw",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet",
+      "matchedTaskIds": [
+        38434647
+      ],
+      "matchedSheets": [
+        "striverA2Z"
+      ],
+      "matchMethod": "alias_slug",
+      "description": "You are given m x n grid. Find number of unique paths from top-left to bottom-right.",
+      "explanation": "Uses 1D DP array where each cell is sum of paths from left and top. Space\noptimized from 2D to 1D. Time O(m*n), space O(n).",
+      "solutions": {
+        "cpp": "int uniquePaths(int m, int n) {\n     vector<int> dp(n, 1);\n     for(int i = 1; i < m; i++) {\n         for(int j = 1; j < n; j++) {\n              dp[j] += dp[j-1];\n         }\n     }\n     return dp[n-1];\n}",
+        "python": "from bisect import bisect_left\ndef lengthOfLIS(nums):\n     dp = []\n     for num in nums:\n         pos = bisect_left(dp, num)\n         if pos == len(dp):\n              dp.append(num)\n         else:\n              dp[pos] = num\n     return len(dp)"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 70
+    },
+    {
+      "id": "capgemini:single-number",
+      "title": "Single Number - I",
+      "originalTitle": "Single Number",
+      "topic": "BIT MANIPULATION",
+      "leetcodeNumber": null,
+      "leetcodeSlug": "single-number",
+      "leetcodeUrl": "https://leetcode.com/problems/single-number/",
+      "youtubeUrl": "https://youtu.be/bYWLJb3vCWY?t=1369",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet",
+      "matchedTaskIds": [
+        38434462
+      ],
+      "matchedSheets": [
+        "striverA2Z"
+      ],
+      "matchMethod": "alias_slug",
+      "description": "You are given array where every element appears twice except one. Find the single element.",
+      "explanation": "XOR of two same numbers is 0, and XOR of any number with 0 is number itself.\nAll pairs cancel out. Time O(n), space O(1).",
+      "solutions": {
+        "cpp": "int singleNumber(vector<int>& nums) {\n     int result = 0;\n     for(int num : nums) {\n         result ^= num;\n     }\n     return result;\n}",
+        "python": "def singleNumber(nums):\n     result = 0\n     for num in nums:\n         result ^= num\n     return result"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 71
+    },
+    {
+      "id": "capgemini:number-of-1-bits",
+      "title": "Count the Number of Set Bits",
+      "originalTitle": "Number of 1 Bits (Hamming Weight)",
+      "topic": "BIT MANIPULATION",
+      "leetcodeNumber": null,
+      "leetcodeSlug": "number-of-1-bits",
+      "leetcodeUrl": "https://leetcode.com/problems/number-of-1-bits/",
+      "youtubeUrl": "https://youtu.be/nttpF8kwgd4?si=x9o8PsYaA2XVZ9rV",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet",
+      "matchedTaskIds": [
+        38434458
+      ],
+      "matchedSheets": [
+        "striverA2Z"
+      ],
+      "matchMethod": "alias_slug",
+      "description": "You are given unsigned integer. Count number of '1' bits.",
+      "explanation": "Brian Kernighan's algorithm flips rightmost set bit to 0 each iteration. Counts\niterations until n becomes 0. Time O(log n), space O(1).",
+      "solutions": {
+        "cpp": "int hammingWeight(uint32_t n) {\n     int count = 0;\n     while(n) {\n         count++;\n         n &= (n - 1);\n     }\n     return count;\n}",
+        "python": "def hammingWeight(n):\n     count = 0\n     while n:\n         count += 1\n         n &= (n - 1)\n     return count"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 72
+    },
+    {
+      "id": "capgemini:reverse-bits",
+      "title": "Reverse Bits",
+      "originalTitle": "Reverse Bits",
+      "topic": "BIT MANIPULATION",
+      "leetcodeNumber": null,
+      "leetcodeSlug": null,
+      "leetcodeUrl": null,
+      "youtubeUrl": null,
+      "tufSheetUrl": null,
+      "matchedTaskIds": [],
+      "matchedSheets": [],
+      "matchMethod": "pdf_only",
+      "description": "You are given 32-bit unsigned integer. Reverse its bits.",
+      "explanation": "Extracts least significant bit of n and adds to result. Shifts result left and n right 32\ntimes. Time O(1), space O(1).",
+      "solutions": {
+        "cpp": "uint32_t reverseBits(uint32_t n) {\n     uint32_t result = 0;\n     for(int i = 0; i < 32; i++) {\n         result <<= 1;\n         result |= (n & 1);\n         n >>= 1;\n     }\n     return result;\n}",
+        "python": "def reverseBits(n):\n     result = 0\n     for i in range(32):\n         result <<= 1\n         result |= (n & 1)\n         n >>= 1\n     return result"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 73
+    },
+    {
+      "id": "capgemini:power-of-two",
+      "title": "Check if a Number is Power of 2 or Not",
+      "originalTitle": "Power of Two",
+      "topic": "BIT MANIPULATION",
+      "leetcodeNumber": null,
+      "leetcodeSlug": "power-of-two",
+      "leetcodeUrl": "https://leetcode.com/problems/power-of-two/",
+      "youtubeUrl": "https://youtu.be/nttpF8kwgd4?si=x9o8PsYaA2XVZ9rV",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet",
+      "matchedTaskIds": [
+        38434457
+      ],
+      "matchedSheets": [
+        "striverA2Z"
+      ],
+      "matchMethod": "alias_slug",
+      "description": "You are given integer n. Check if it is a power of two.",
+      "explanation": "Power of 2 has only one bit set. n & (n-1) removes rightmost bit, result is 0 for\npowers of 2. Time O(1), space O(1).",
+      "solutions": {
+        "cpp": "bool isPowerOfTwo(int n) {\n     return n > 0 && (n & (n - 1)) == 0;\n}",
+        "python": "def isPowerOfTwo(n):\n     return n > 0 and (n & (n - 1)) == 0"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 74
+    }
+  ]
+}

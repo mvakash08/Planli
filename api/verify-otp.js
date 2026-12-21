@@ -1,4 +1,4 @@
-// Vercel Serverless Function: Verify Mobile OTP via Fast2SMS
+﻿// Vercel Serverless Function: Verify Mobile OTP via Fast2SMS
 const FAST2SMS_API_KEY = process.env.FAST2SMS_API_KEY || "99Sf6HoQlZhY9a6l2gEAd4EF1hER3pTS3AqepBRVOq6MLL9jMIwOLDU3yG9VpkJ0hPcaGil0Sot6M1Eh";
 
 export default async function handler(req, res) {

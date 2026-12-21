@@ -1,0 +1,2308 @@
+{
+  "generatedAt": "2026-12-21T12:36:44.338Z",
+  "note": "Derived from user-supplied PYQ PDF guides (6 unique companies; merged language variants).",
+  "companies": [
+    {
+      "id": "google",
+      "name": "Google",
+      "short": "G",
+      "color": "#4285F4",
+      "accentBg": "rgba(66, 133, 244, 0.16)",
+      "tagline": "Python DSA Guide",
+      "totalQuestions": 65,
+      "inStriverCount": 43,
+      "leetcodeCount": 50,
+      "pdfOnlyCount": 22,
+      "withCodeCount": 64,
+      "striver180MatchedTaskIds": [
+        35015034,
+        35015023,
+        35015052,
+        35015194,
+        35015057,
+        35015078,
+        35015079,
+        35015074,
+        35015075,
+        35015072,
+        35015073,
+        35015081,
+        35015084,
+        35015093,
+        35015140,
+        35015166,
+        35015134,
+        35015130,
+        35015114,
+        35015128,
+        35015127,
+        35015125,
+        35015133,
+        35015129,
+        35015145,
+        35015147,
+        35015149,
+        35015161,
+        35015064
+      ],
+      "striverA2ZMatchedTaskIds": [
+        38434326,
+        38434653,
+        38434477,
+        38434312,
+        38434330,
+        38434325,
+        38434310,
+        38434311,
+        38434593,
+        38434484,
+        38434285,
+        38434706,
+        38434380,
+        38434702,
+        38434502,
+        38434489,
+        38434431,
+        38434436,
+        38434447,
+        38434442,
+        38434435,
+        38434441,
+        38434440,
+        38434432,
+        38434450,
+        38434499,
+        38434517,
+        38434598,
+        38434619,
+        38434634,
+        38434565,
+        38434566,
+        38434530,
+        38434555,
+        38434536,
+        38434553,
+        38434537,
+        38434564,
+        38434562,
+        38434605,
+        38434608,
+        38434610,
+        38434611,
+        38434615,
+        38434641,
+        38434685,
+        38434392
+      ]
+    },
+    {
+      "id": "accenture",
+      "name": "Accenture",
+      "short": "A",
+      "color": "#A855F7",
+      "accentBg": "rgba(168, 85, 247, 0.16)",
+      "tagline": "C++ · Java · Python Guides",
+      "totalQuestions": 133,
+      "inStriverCount": 88,
+      "leetcodeCount": 105,
+      "pdfOnlyCount": 45,
+      "withCodeCount": 133,
+      "striver180MatchedTaskIds": [
+        35015034,
+        35015022,
+        35015023,
+        35015025,
+        35015105,
+        35015037,
+        35015052,
+        35015078,
+        35015079,
+        35015075,
+        35015074,
+        35015072,
+        35015076,
+        35015073,
+        35015096,
+        35015130,
+        35015134,
+        35015126,
+        35015114,
+        35015086,
+        35015064,
+        35015068,
+        35015067,
+        35015181,
+        35015180,
+        35015183,
+        35015070,
+        35015082,
+        35015087,
+        35015088,
+        35015093,
+        35015133,
+        35015040,
+        35015030,
+        35015112,
+        35015057,
+        35015069,
+        35015071,
+        35015081,
+        35015084,
+        35015140,
+        35015145,
+        35015147,
+        35015161,
+        35015166,
+        35015149,
+        35015143,
+        35015123,
+        35015125,
+        35015128,
+        35015127,
+        35015122
+      ],
+      "striverA2ZMatchedTaskIds": [
+        38434326,
+        38434653,
+        38434317,
+        38434330,
+        38434336,
+        38434477,
+        38434476,
+        38434325,
+        38434320,
+        38434324,
+        38434321,
+        38434323,
+        38434341,
+        38434314,
+        38434285,
+        38434280,
+        38434293,
+        38434380,
+        38434282,
+        38434702,
+        38434378,
+        38434502,
+        38434484,
+        38434431,
+        38434436,
+        38434447,
+        38434435,
+        38434442,
+        38434441,
+        38434443,
+        38434440,
+        38434516,
+        38434593,
+        38434532,
+        38434537,
+        38434566,
+        38434565,
+        38434527,
+        38434556,
+        38434530,
+        38434448,
+        38434585,
+        38434587,
+        38434392,
+        38434399,
+        38434398,
+        38434641,
+        38434670,
+        38434665,
+        38434678,
+        38434683,
+        38434685,
+        38434688,
+        38434403,
+        38434313,
+        38434446,
+        38434433,
+        38434499,
+        38434498,
+        38434509,
+        38434510,
+        38434517,
+        38434528,
+        38434557,
+        38434529,
+        38434534,
+        38434564,
+        38434343,
+        38434346,
+        38434351,
+        38434349,
+        38434348,
+        38434337,
+        38434581,
+        38434298,
+        38434489,
+        38434400,
+        38434312,
+        38434438,
+        38434432,
+        38434409,
+        38434450,
+        38434598,
+        38434597,
+        38434605,
+        38434608,
+        38434610,
+        38434615,
+        38434634,
+        38434611,
+        38434603,
+        38434546,
+        38434553,
+        38434555,
+        38434536,
+        38434535
+      ]
+    },
+    {
+      "id": "deloitte",
+      "name": "Deloitte",
+      "short": "D",
+      "color": "#22C55E",
+      "accentBg": "rgba(34, 197, 94, 0.16)",
+      "tagline": "Java DSA Guide",
+      "totalQuestions": 72,
+      "inStriverCount": 56,
+      "leetcodeCount": 66,
+      "pdfOnlyCount": 16,
+      "withCodeCount": 72,
+      "striver180MatchedTaskIds": [
+        35015034,
+        35015079,
+        35015023,
+        35015030,
+        35015194,
+        35015078,
+        35015039,
+        35015068,
+        35015062,
+        35015076,
+        35015085,
+        35015081,
+        35015075,
+        35015072,
+        35015096,
+        35015169,
+        35015112,
+        35015149,
+        35015086,
+        35015128,
+        35015125,
+        35015130,
+        35015123,
+        35015127,
+        35015161,
+        35015057,
+        35015094,
+        35015031,
+        35015025
+      ],
+      "striverA2ZMatchedTaskIds": [
+        38434326,
+        38434653,
+        38434312,
+        38434279,
+        38434292,
+        38434280,
+        38434293,
+        38434447,
+        38434532,
+        38434298,
+        38434462,
+        38434330,
+        38434313,
+        38434641,
+        38434262,
+        38434502,
+        38434337,
+        38434346,
+        38434706,
+        38434314,
+        38434457,
+        38434431,
+        38434436,
+        38434349,
+        38434371,
+        38434365,
+        38434324,
+        38434325,
+        38434320,
+        38434310,
+        38434311,
+        38434399,
+        38434383,
+        38434443,
+        38434445,
+        38434432,
+        38434435,
+        38434441,
+        38434499,
+        38434498,
+        38434516,
+        38434644,
+        38434645,
+        38434382,
+        38434581,
+        38434593,
+        38434611,
+        38434448,
+        38434585,
+        38434569,
+        38434539,
+        38434555,
+        38434553,
+        38434554,
+        38434566,
+        38434546,
+        38434536,
+        38434615,
+        38434489,
+        38434519,
+        38434518,
+        38434336
+      ]
+    },
+    {
+      "id": "infosys",
+      "name": "Infosys",
+      "short": "I",
+      "color": "#06B6D4",
+      "accentBg": "rgba(6, 182, 212, 0.16)",
+      "tagline": "C++ · Java Guides",
+      "totalQuestions": 100,
+      "inStriverCount": 61,
+      "leetcodeCount": 71,
+      "pdfOnlyCount": 39,
+      "withCodeCount": 99,
+      "striver180MatchedTaskIds": [
+        35015022,
+        35015023,
+        35015034,
+        35015027,
+        35015037,
+        35015194,
+        35015184,
+        35015078,
+        35015074,
+        35015079,
+        35015075,
+        35015071,
+        35015072,
+        35015073,
+        35015081,
+        35015083,
+        35015096,
+        35015088,
+        35015093,
+        35015134,
+        35015123,
+        35015129,
+        35015131,
+        35015128,
+        35015145,
+        35015147,
+        35015140,
+        35015052,
+        35015076,
+        35015085,
+        35015126,
+        35015169,
+        35015112
+      ],
+      "striverA2ZMatchedTaskIds": [
+        38434310,
+        38434311,
+        38434312,
+        38434317,
+        38434330,
+        38434326,
+        38434327,
+        38434341,
+        38434653,
+        38434279,
+        38434292,
+        38434280,
+        38434293,
+        38434706,
+        38434702,
+        38434282,
+        38434285,
+        38434378,
+        38434380,
+        38434700,
+        38434283,
+        38434684,
+        38434431,
+        38434436,
+        38434442,
+        38434447,
+        38434435,
+        38434438,
+        38434441,
+        38434440,
+        38434432,
+        38434449,
+        38434502,
+        38434516,
+        38434498,
+        38434499,
+        38434510,
+        38434517,
+        38434532,
+        38434537,
+        38434565,
+        38434546,
+        38434559,
+        38434562,
+        38434563,
+        38434555,
+        38434605,
+        38434608,
+        38434610,
+        38434694,
+        38434685,
+        38434598,
+        38434477,
+        38434324,
+        38434484,
+        38434377,
+        38434443,
+        38434409,
+        38434445,
+        38434593,
+        38434527,
+        38434556,
+        38434533,
+        38434534,
+        38434551,
+        38434644,
+        38434645,
+        38434581,
+        38434633
+      ]
+    },
+    {
+      "id": "capgemini",
+      "name": "Capgemini",
+      "short": "C",
+      "color": "#38BDF8",
+      "accentBg": "rgba(56, 189, 248, 0.16)",
+      "tagline": "C++ · Python Guides",
+      "totalQuestions": 74,
+      "inStriverCount": 45,
+      "leetcodeCount": 52,
+      "pdfOnlyCount": 29,
+      "withCodeCount": 74,
+      "striver180MatchedTaskIds": [
+        35015034,
+        35015023,
+        35015030,
+        35015025,
+        35015052,
+        35015096,
+        35015087,
+        35015094,
+        35015093,
+        35015062,
+        35015061,
+        35015196,
+        35015064,
+        35015068,
+        35015134,
+        35015130,
+        35015114,
+        35015122,
+        35015123,
+        35015140,
+        35015145,
+        35015147,
+        35015141,
+        35015161,
+        35015169,
+        35015181
+      ],
+      "striverA2ZMatchedTaskIds": [
+        38434326,
+        38434330,
+        38434310,
+        38434311,
+        38434337,
+        38434653,
+        38434312,
+        38434314,
+        38434336,
+        38434280,
+        38434293,
+        38434484,
+        38434285,
+        38434380,
+        38434378,
+        38434702,
+        38434282,
+        38434502,
+        38434516,
+        38434509,
+        38434519,
+        38434517,
+        38434587,
+        38434298,
+        38434383,
+        38434384,
+        38434394,
+        38434466,
+        38434392,
+        38434399,
+        38434565,
+        38434566,
+        38434532,
+        38434537,
+        38434530,
+        38434535,
+        38434546,
+        38434598,
+        38434605,
+        38434608,
+        38434610,
+        38434601,
+        38434615,
+        38434641,
+        38434645,
+        38434665,
+        38434670,
+        38434647,
+        38434462,
+        38434458,
+        38434457
+      ]
+    },
+    {
+      "id": "tcs",
+      "name": "TCS",
+      "short": "T",
+      "color": "#F59E0B",
+      "accentBg": "rgba(245, 158, 11, 0.16)",
+      "tagline": "C++ Guide (Code images in PDF)",
+      "totalQuestions": 65,
+      "inStriverCount": 32,
+      "leetcodeCount": 34,
+      "pdfOnlyCount": 33,
+      "withCodeCount": 0,
+      "striver180MatchedTaskIds": [
+        35015023,
+        35015030,
+        35015094,
+        35015051,
+        35015087,
+        35015096,
+        35015031,
+        35015093,
+        35015078,
+        35015074,
+        35015079,
+        35015061,
+        35015196,
+        35015139,
+        35015130,
+        35015122,
+        35015114,
+        35015181,
+        35015183
+      ],
+      "striverA2ZMatchedTaskIds": [
+        38434330,
+        38434337,
+        38434310,
+        38434311,
+        38434477,
+        38434519,
+        38434366,
+        38434314,
+        38434279,
+        38434292,
+        38434380,
+        38434685,
+        38434498,
+        38434509,
+        38434516,
+        38434502,
+        38434518,
+        38434517,
+        38434431,
+        38434436,
+        38434442,
+        38434447,
+        38434298,
+        38434384,
+        38434394,
+        38434466,
+        38434599,
+        38434566,
+        38434535,
+        38434532,
+        38434530,
+        38434665,
+        38434670,
+        38434683,
+        38434462,
+        38434458,
+        38434457
+      ]
+    }
+  ],
+  "byTaskId": {
+    "35015022": [
+      "accenture",
+      "infosys"
+    ],
+    "35015023": [
+      "google",
+      "accenture",
+      "deloitte",
+      "infosys",
+      "capgemini",
+      "tcs"
+    ],
+    "35015025": [
+      "accenture",
+      "deloitte",
+      "capgemini"
+    ],
+    "35015027": [
+      "infosys"
+    ],
+    "35015030": [
+      "accenture",
+      "deloitte",
+      "capgemini",
+      "tcs"
+    ],
+    "35015031": [
+      "deloitte",
+      "tcs"
+    ],
+    "35015034": [
+      "google",
+      "accenture",
+      "deloitte",
+      "infosys",
+      "capgemini"
+    ],
+    "35015037": [
+      "accenture",
+      "infosys"
+    ],
+    "35015039": [
+      "deloitte"
+    ],
+    "35015040": [
+      "accenture"
+    ],
+    "35015051": [
+      "tcs"
+    ],
+    "35015052": [
+      "google",
+      "accenture",
+      "infosys",
+      "capgemini"
+    ],
+    "35015057": [
+      "google",
+      "accenture",
+      "deloitte"
+    ],
+    "35015061": [
+      "capgemini",
+      "tcs"
+    ],
+    "35015062": [
+      "deloitte",
+      "capgemini"
+    ],
+    "35015064": [
+      "google",
+      "accenture",
+      "capgemini"
+    ],
+    "35015067": [
+      "accenture"
+    ],
+    "35015068": [
+      "accenture",
+      "deloitte",
+      "capgemini"
+    ],
+    "35015069": [
+      "accenture"
+    ],
+    "35015070": [
+      "accenture"
+    ],
+    "35015071": [
+      "accenture",
+      "infosys"
+    ],
+    "35015072": [
+      "google",
+      "accenture",
+      "deloitte",
+      "infosys"
+    ],
+    "35015073": [
+      "google",
+      "accenture",
+      "infosys"
+    ],
+    "35015074": [
+      "google",
+      "accenture",
+      "infosys",
+      "tcs"
+    ],
+    "35015075": [
+      "google",
+      "accenture",
+      "deloitte",
+      "infosys"
+    ],
+    "35015076": [
+      "accenture",
+      "deloitte",
+      "infosys"
+    ],
+    "35015078": [
+      "google",
+      "accenture",
+      "deloitte",
+      "infosys",
+      "tcs"
+    ],
+    "35015079": [
+      "google",
+      "accenture",
+      "deloitte",
+      "infosys",
+      "tcs"
+    ],
+    "35015081": [
+      "google",
+      "accenture",
+      "deloitte",
+      "infosys"
+    ],
+    "35015082": [
+      "accenture"
+    ],
+    "35015083": [
+      "infosys"
+    ],
+    "35015084": [
+      "google",
+      "accenture"
+    ],
+    "35015085": [
+      "deloitte",
+      "infosys"
+    ],
+    "35015086": [
+      "accenture",
+      "deloitte"
+    ],
+    "35015087": [
+      "accenture",
+      "capgemini",
+      "tcs"
+    ],
+    "35015088": [
+      "accenture",
+      "infosys"
+    ],
+    "35015093": [
+      "google",
+      "accenture",
+      "infosys",
+      "capgemini",
+      "tcs"
+    ],
+    "35015094": [
+      "deloitte",
+      "capgemini",
+      "tcs"
+    ],
+    "35015096": [
+      "accenture",
+      "deloitte",
+      "infosys",
+      "capgemini",
+      "tcs"
+    ],
+    "35015105": [
+      "accenture"
+    ],
+    "35015112": [
+      "accenture",
+      "deloitte",
+      "infosys"
+    ],
+    "35015114": [
+      "google",
+      "accenture",
+      "capgemini",
+      "tcs"
+    ],
+    "35015122": [
+      "accenture",
+      "capgemini",
+      "tcs"
+    ],
+    "35015123": [
+      "accenture",
+      "deloitte",
+      "infosys",
+      "capgemini"
+    ],
+    "35015125": [
+      "google",
+      "accenture",
+      "deloitte"
+    ],
+    "35015126": [
+      "accenture",
+      "infosys"
+    ],
+    "35015127": [
+      "google",
+      "accenture",
+      "deloitte"
+    ],
+    "35015128": [
+      "google",
+      "accenture",
+      "deloitte",
+      "infosys"
+    ],
+    "35015129": [
+      "google",
+      "infosys"
+    ],
+    "35015130": [
+      "google",
+      "accenture",
+      "deloitte",
+      "capgemini",
+      "tcs"
+    ],
+    "35015131": [
+      "infosys"
+    ],
+    "35015133": [
+      "google",
+      "accenture"
+    ],
+    "35015134": [
+      "google",
+      "accenture",
+      "infosys",
+      "capgemini"
+    ],
+    "35015139": [
+      "tcs"
+    ],
+    "35015140": [
+      "google",
+      "accenture",
+      "infosys",
+      "capgemini"
+    ],
+    "35015141": [
+      "capgemini"
+    ],
+    "35015143": [
+      "accenture"
+    ],
+    "35015145": [
+      "google",
+      "accenture",
+      "infosys",
+      "capgemini"
+    ],
+    "35015147": [
+      "google",
+      "accenture",
+      "infosys",
+      "capgemini"
+    ],
+    "35015149": [
+      "google",
+      "accenture",
+      "deloitte"
+    ],
+    "35015161": [
+      "google",
+      "accenture",
+      "deloitte",
+      "capgemini"
+    ],
+    "35015166": [
+      "google",
+      "accenture"
+    ],
+    "35015169": [
+      "deloitte",
+      "infosys",
+      "capgemini"
+    ],
+    "35015180": [
+      "accenture"
+    ],
+    "35015181": [
+      "accenture",
+      "capgemini",
+      "tcs"
+    ],
+    "35015183": [
+      "accenture",
+      "tcs"
+    ],
+    "35015184": [
+      "infosys"
+    ],
+    "35015194": [
+      "google",
+      "deloitte",
+      "infosys"
+    ],
+    "35015196": [
+      "capgemini",
+      "tcs"
+    ],
+    "38434262": [
+      "deloitte"
+    ],
+    "38434279": [
+      "deloitte",
+      "infosys",
+      "tcs"
+    ],
+    "38434280": [
+      "accenture",
+      "deloitte",
+      "infosys",
+      "capgemini"
+    ],
+    "38434282": [
+      "accenture",
+      "infosys",
+      "capgemini"
+    ],
+    "38434283": [
+      "infosys"
+    ],
+    "38434285": [
+      "google",
+      "accenture",
+      "infosys",
+      "capgemini"
+    ],
+    "38434292": [
+      "deloitte",
+      "infosys",
+      "tcs"
+    ],
+    "38434293": [
+      "accenture",
+      "deloitte",
+      "infosys",
+      "capgemini"
+    ],
+    "38434298": [
+      "accenture",
+      "deloitte",
+      "capgemini",
+      "tcs"
+    ],
+    "38434310": [
+      "google",
+      "deloitte",
+      "infosys",
+      "capgemini",
+      "tcs"
+    ],
+    "38434311": [
+      "google",
+      "deloitte",
+      "infosys",
+      "capgemini",
+      "tcs"
+    ],
+    "38434312": [
+      "google",
+      "accenture",
+      "deloitte",
+      "infosys",
+      "capgemini"
+    ],
+    "38434313": [
+      "accenture",
+      "deloitte"
+    ],
+    "38434314": [
+      "accenture",
+      "deloitte",
+      "capgemini",
+      "tcs"
+    ],
+    "38434317": [
+      "accenture",
+      "infosys"
+    ],
+    "38434320": [
+      "accenture",
+      "deloitte"
+    ],
+    "38434321": [
+      "accenture"
+    ],
+    "38434323": [
+      "accenture"
+    ],
+    "38434324": [
+      "accenture",
+      "deloitte",
+      "infosys"
+    ],
+    "38434325": [
+      "google",
+      "accenture",
+      "deloitte"
+    ],
+    "38434326": [
+      "google",
+      "accenture",
+      "deloitte",
+      "infosys",
+      "capgemini"
+    ],
+    "38434327": [
+      "infosys"
+    ],
+    "38434330": [
+      "google",
+      "accenture",
+      "deloitte",
+      "infosys",
+      "capgemini",
+      "tcs"
+    ],
+    "38434336": [
+      "accenture",
+      "deloitte",
+      "capgemini"
+    ],
+    "38434337": [
+      "accenture",
+      "deloitte",
+      "capgemini",
+      "tcs"
+    ],
+    "38434341": [
+      "accenture",
+      "infosys"
+    ],
+    "38434343": [
+      "accenture"
+    ],
+    "38434346": [
+      "accenture",
+      "deloitte"
+    ],
+    "38434348": [
+      "accenture"
+    ],
+    "38434349": [
+      "accenture",
+      "deloitte"
+    ],
+    "38434351": [
+      "accenture"
+    ],
+    "38434365": [
+      "deloitte"
+    ],
+    "38434366": [
+      "tcs"
+    ],
+    "38434371": [
+      "deloitte"
+    ],
+    "38434377": [
+      "infosys"
+    ],
+    "38434378": [
+      "accenture",
+      "infosys",
+      "capgemini"
+    ],
+    "38434380": [
+      "google",
+      "accenture",
+      "infosys",
+      "capgemini",
+      "tcs"
+    ],
+    "38434382": [
+      "deloitte"
+    ],
+    "38434383": [
+      "deloitte",
+      "capgemini"
+    ],
+    "38434384": [
+      "capgemini",
+      "tcs"
+    ],
+    "38434392": [
+      "google",
+      "accenture",
+      "capgemini"
+    ],
+    "38434394": [
+      "capgemini",
+      "tcs"
+    ],
+    "38434398": [
+      "accenture"
+    ],
+    "38434399": [
+      "accenture",
+      "deloitte",
+      "capgemini"
+    ],
+    "38434400": [
+      "accenture"
+    ],
+    "38434403": [
+      "accenture"
+    ],
+    "38434409": [
+      "accenture",
+      "infosys"
+    ],
+    "38434431": [
+      "google",
+      "accenture",
+      "deloitte",
+      "infosys",
+      "tcs"
+    ],
+    "38434432": [
+      "google",
+      "accenture",
+      "deloitte",
+      "infosys"
+    ],
+    "38434433": [
+      "accenture"
+    ],
+    "38434435": [
+      "google",
+      "accenture",
+      "deloitte",
+      "infosys"
+    ],
+    "38434436": [
+      "google",
+      "accenture",
+      "deloitte",
+      "infosys",
+      "tcs"
+    ],
+    "38434438": [
+      "accenture",
+      "infosys"
+    ],
+    "38434440": [
+      "google",
+      "accenture",
+      "infosys"
+    ],
+    "38434441": [
+      "google",
+      "accenture",
+      "deloitte",
+      "infosys"
+    ],
+    "38434442": [
+      "google",
+      "accenture",
+      "infosys",
+      "tcs"
+    ],
+    "38434443": [
+      "accenture",
+      "deloitte",
+      "infosys"
+    ],
+    "38434445": [
+      "deloitte",
+      "infosys"
+    ],
+    "38434446": [
+      "accenture"
+    ],
+    "38434447": [
+      "google",
+      "accenture",
+      "deloitte",
+      "infosys",
+      "tcs"
+    ],
+    "38434448": [
+      "accenture",
+      "deloitte"
+    ],
+    "38434449": [
+      "infosys"
+    ],
+    "38434450": [
+      "google",
+      "accenture"
+    ],
+    "38434457": [
+      "deloitte",
+      "capgemini",
+      "tcs"
+    ],
+    "38434458": [
+      "capgemini",
+      "tcs"
+    ],
+    "38434462": [
+      "deloitte",
+      "capgemini",
+      "tcs"
+    ],
+    "38434466": [
+      "capgemini",
+      "tcs"
+    ],
+    "38434476": [
+      "accenture"
+    ],
+    "38434477": [
+      "google",
+      "accenture",
+      "infosys",
+      "tcs"
+    ],
+    "38434484": [
+      "google",
+      "accenture",
+      "infosys",
+      "capgemini"
+    ],
+    "38434489": [
+      "google",
+      "accenture",
+      "deloitte"
+    ],
+    "38434498": [
+      "accenture",
+      "deloitte",
+      "infosys",
+      "tcs"
+    ],
+    "38434499": [
+      "google",
+      "accenture",
+      "deloitte",
+      "infosys"
+    ],
+    "38434502": [
+      "google",
+      "accenture",
+      "deloitte",
+      "infosys",
+      "capgemini",
+      "tcs"
+    ],
+    "38434509": [
+      "accenture",
+      "capgemini",
+      "tcs"
+    ],
+    "38434510": [
+      "accenture",
+      "infosys"
+    ],
+    "38434516": [
+      "accenture",
+      "deloitte",
+      "infosys",
+      "capgemini",
+      "tcs"
+    ],
+    "38434517": [
+      "google",
+      "accenture",
+      "infosys",
+      "capgemini",
+      "tcs"
+    ],
+    "38434518": [
+      "deloitte",
+      "tcs"
+    ],
+    "38434519": [
+      "deloitte",
+      "capgemini",
+      "tcs"
+    ],
+    "38434527": [
+      "accenture",
+      "infosys"
+    ],
+    "38434528": [
+      "accenture"
+    ],
+    "38434529": [
+      "accenture"
+    ],
+    "38434530": [
+      "google",
+      "accenture",
+      "capgemini",
+      "tcs"
+    ],
+    "38434532": [
+      "accenture",
+      "deloitte",
+      "infosys",
+      "capgemini",
+      "tcs"
+    ],
+    "38434533": [
+      "infosys"
+    ],
+    "38434534": [
+      "accenture",
+      "infosys"
+    ],
+    "38434535": [
+      "accenture",
+      "capgemini",
+      "tcs"
+    ],
+    "38434536": [
+      "google",
+      "accenture",
+      "deloitte"
+    ],
+    "38434537": [
+      "google",
+      "accenture",
+      "infosys",
+      "capgemini"
+    ],
+    "38434539": [
+      "deloitte"
+    ],
+    "38434546": [
+      "accenture",
+      "deloitte",
+      "infosys",
+      "capgemini"
+    ],
+    "38434551": [
+      "infosys"
+    ],
+    "38434553": [
+      "google",
+      "accenture",
+      "deloitte"
+    ],
+    "38434554": [
+      "deloitte"
+    ],
+    "38434555": [
+      "google",
+      "accenture",
+      "deloitte",
+      "infosys"
+    ],
+    "38434556": [
+      "accenture",
+      "infosys"
+    ],
+    "38434557": [
+      "accenture"
+    ],
+    "38434559": [
+      "infosys"
+    ],
+    "38434562": [
+      "google",
+      "infosys"
+    ],
+    "38434563": [
+      "infosys"
+    ],
+    "38434564": [
+      "google",
+      "accenture"
+    ],
+    "38434565": [
+      "google",
+      "accenture",
+      "infosys",
+      "capgemini"
+    ],
+    "38434566": [
+      "google",
+      "accenture",
+      "deloitte",
+      "capgemini",
+      "tcs"
+    ],
+    "38434569": [
+      "deloitte"
+    ],
+    "38434581": [
+      "accenture",
+      "deloitte",
+      "infosys"
+    ],
+    "38434585": [
+      "accenture",
+      "deloitte"
+    ],
+    "38434587": [
+      "accenture",
+      "capgemini"
+    ],
+    "38434593": [
+      "google",
+      "accenture",
+      "deloitte",
+      "infosys"
+    ],
+    "38434597": [
+      "accenture"
+    ],
+    "38434598": [
+      "google",
+      "accenture",
+      "infosys",
+      "capgemini"
+    ],
+    "38434599": [
+      "tcs"
+    ],
+    "38434601": [
+      "capgemini"
+    ],
+    "38434603": [
+      "accenture"
+    ],
+    "38434605": [
+      "google",
+      "accenture",
+      "infosys",
+      "capgemini"
+    ],
+    "38434608": [
+      "google",
+      "accenture",
+      "infosys",
+      "capgemini"
+    ],
+    "38434610": [
+      "google",
+      "accenture",
+      "infosys",
+      "capgemini"
+    ],
+    "38434611": [
+      "google",
+      "accenture",
+      "deloitte"
+    ],
+    "38434615": [
+      "google",
+      "accenture",
+      "deloitte",
+      "capgemini"
+    ],
+    "38434619": [
+      "google"
+    ],
+    "38434633": [
+      "infosys"
+    ],
+    "38434634": [
+      "google",
+      "accenture"
+    ],
+    "38434641": [
+      "google",
+      "accenture",
+      "deloitte",
+      "capgemini"
+    ],
+    "38434644": [
+      "deloitte",
+      "infosys"
+    ],
+    "38434645": [
+      "deloitte",
+      "infosys",
+      "capgemini"
+    ],
+    "38434647": [
+      "capgemini"
+    ],
+    "38434653": [
+      "google",
+      "accenture",
+      "deloitte",
+      "infosys",
+      "capgemini"
+    ],
+    "38434665": [
+      "accenture",
+      "capgemini",
+      "tcs"
+    ],
+    "38434670": [
+      "accenture",
+      "capgemini",
+      "tcs"
+    ],
+    "38434678": [
+      "accenture"
+    ],
+    "38434683": [
+      "accenture",
+      "tcs"
+    ],
+    "38434684": [
+      "infosys"
+    ],
+    "38434685": [
+      "google",
+      "accenture",
+      "infosys",
+      "tcs"
+    ],
+    "38434688": [
+      "accenture"
+    ],
+    "38434694": [
+      "infosys"
+    ],
+    "38434700": [
+      "infosys"
+    ],
+    "38434702": [
+      "google",
+      "accenture",
+      "infosys",
+      "capgemini"
+    ],
+    "38434706": [
+      "google",
+      "deloitte",
+      "infosys"
+    ]
+  },
+  "byLeetCodeSlug": {
+    "two-sum": [
+      "google",
+      "accenture",
+      "deloitte",
+      "infosys",
+      "capgemini"
+    ],
+    "best-time-to-buy-and-sell-stock": [
+      "google",
+      "accenture",
+      "deloitte",
+      "infosys",
+      "capgemini"
+    ],
+    "merge-intervals": [
+      "google",
+      "accenture",
+      "infosys",
+      "tcs"
+    ],
+    "product-of-array-except-self": [
+      "google",
+      "accenture",
+      "infosys",
+      "capgemini"
+    ],
+    "move-zeroes": [
+      "google",
+      "accenture",
+      "deloitte",
+      "infosys",
+      "capgemini"
+    ],
+    "contains-duplicate": [
+      "google",
+      "accenture",
+      "deloitte",
+      "infosys"
+    ],
+    "find-the-duplicate-number": [
+      "google",
+      "capgemini",
+      "tcs"
+    ],
+    "maximum-subarray": [
+      "google",
+      "accenture",
+      "deloitte",
+      "infosys",
+      "capgemini",
+      "tcs"
+    ],
+    "set-matrix-zeroes": [
+      "google",
+      "accenture",
+      "deloitte"
+    ],
+    "rotate-array": [
+      "google",
+      "deloitte",
+      "infosys",
+      "capgemini",
+      "tcs"
+    ],
+    "top-k-frequent-elements": [
+      "google",
+      "accenture",
+      "deloitte",
+      "infosys"
+    ],
+    "longest-substring-without-repeating-characters": [
+      "google",
+      "accenture",
+      "infosys",
+      "capgemini"
+    ],
+    "valid-anagram": [
+      "google",
+      "accenture",
+      "infosys",
+      "capgemini"
+    ],
+    "group-anagrams": [
+      "google",
+      "accenture",
+      "capgemini"
+    ],
+    "find-the-index-of-the-first-occurrence-in-a-string": [
+      "google",
+      "deloitte",
+      "infosys"
+    ],
+    "longest-palindromic-substring": [
+      "google",
+      "accenture",
+      "infosys",
+      "capgemini",
+      "tcs"
+    ],
+    "count-and-say": [
+      "google",
+      "accenture",
+      "infosys",
+      "capgemini"
+    ],
+    "valid-parentheses": [
+      "google",
+      "accenture",
+      "deloitte",
+      "infosys",
+      "capgemini",
+      "tcs"
+    ],
+    "permutations": [
+      "google",
+      "accenture",
+      "deloitte",
+      "capgemini"
+    ],
+    "minimum-window-substring": [
+      "google",
+      "accenture",
+      "deloitte"
+    ],
+    "reverse-linked-list": [
+      "google",
+      "accenture",
+      "deloitte",
+      "infosys",
+      "tcs"
+    ],
+    "merge-two-sorted-lists": [
+      "google",
+      "accenture",
+      "deloitte",
+      "infosys",
+      "tcs"
+    ],
+    "linked-list-cycle": [
+      "google",
+      "accenture",
+      "infosys",
+      "tcs"
+    ],
+    "remove-nth-node-from-end-of-list": [
+      "google",
+      "accenture",
+      "deloitte",
+      "infosys"
+    ],
+    "intersection-of-two-linked-lists": [
+      "google",
+      "accenture",
+      "deloitte",
+      "infosys"
+    ],
+    "palindrome-linked-list": [
+      "google",
+      "accenture",
+      "infosys"
+    ],
+    "add-two-numbers": [
+      "google",
+      "accenture",
+      "deloitte",
+      "infosys"
+    ],
+    "copy-list-with-random-pointer": [
+      "google",
+      "accenture"
+    ],
+    "implement-queue-using-stacks": [
+      "google",
+      "accenture",
+      "deloitte",
+      "infosys"
+    ],
+    "sliding-window-maximum": [
+      "google",
+      "accenture",
+      "infosys",
+      "capgemini",
+      "tcs"
+    ],
+    "number-of-islands": [
+      "google",
+      "accenture",
+      "infosys",
+      "capgemini"
+    ],
+    "shortest-path-in-binary-matrix": [
+      "google"
+    ],
+    "validate-binary-search-tree": [
+      "google",
+      "accenture",
+      "infosys",
+      "capgemini"
+    ],
+    "lowest-common-ancestor-of-a-binary-search-tree": [
+      "google",
+      "accenture",
+      "deloitte",
+      "capgemini",
+      "tcs"
+    ],
+    "binary-tree-level-order-traversal": [
+      "google",
+      "accenture",
+      "capgemini",
+      "tcs"
+    ],
+    "serialize-and-deserialize-binary-tree": [
+      "google",
+      "accenture",
+      "deloitte",
+      "infosys"
+    ],
+    "binary-tree-maximum-path-sum": [
+      "google",
+      "accenture",
+      "deloitte"
+    ],
+    "invert-binary-tree": [
+      "google",
+      "accenture",
+      "capgemini"
+    ],
+    "construct-binary-tree-from-preorder-and-inorder-traversal": [
+      "google",
+      "accenture",
+      "deloitte"
+    ],
+    "symmetric-tree": [
+      "google",
+      "accenture",
+      "infosys",
+      "capgemini"
+    ],
+    "kth-smallest-element-in-a-bst": [
+      "google",
+      "accenture"
+    ],
+    "insert-into-a-binary-search-tree": [
+      "google",
+      "infosys"
+    ],
+    "clone-graph": [
+      "google",
+      "accenture",
+      "capgemini"
+    ],
+    "course-schedule": [
+      "google",
+      "accenture",
+      "infosys",
+      "capgemini"
+    ],
+    "course-schedule-ii": [
+      "google",
+      "accenture",
+      "deloitte"
+    ],
+    "word-ladder": [
+      "google",
+      "accenture",
+      "deloitte",
+      "capgemini"
+    ],
+    "reconstruct-itinerary": [
+      "google"
+    ],
+    "climbing-stairs": [
+      "google",
+      "accenture",
+      "deloitte",
+      "capgemini"
+    ],
+    "word-break": [
+      "google",
+      "accenture",
+      "infosys",
+      "tcs"
+    ],
+    "combination-sum": [
+      "google",
+      "accenture",
+      "capgemini"
+    ],
+    "majority-element": [
+      "accenture",
+      "infosys"
+    ],
+    "maximum-product-subarray": [
+      "accenture",
+      "deloitte",
+      "capgemini"
+    ],
+    "insert-interval": [
+      "accenture"
+    ],
+    "spiral-matrix": [
+      "accenture",
+      "deloitte"
+    ],
+    "rotate-image": [
+      "accenture",
+      "deloitte",
+      "infosys"
+    ],
+    "pascals-triangle": [
+      "accenture"
+    ],
+    "subarray-sum-equals-k": [
+      "accenture",
+      "infosys"
+    ],
+    "missing-number": [
+      "accenture",
+      "deloitte",
+      "capgemini",
+      "tcs"
+    ],
+    "valid-palindrome": [
+      "accenture",
+      "deloitte",
+      "infosys",
+      "capgemini"
+    ],
+    "longest-common-prefix": [
+      "accenture",
+      "infosys",
+      "capgemini"
+    ],
+    "string-to-integer-atoi": [
+      "accenture",
+      "infosys",
+      "capgemini"
+    ],
+    "linked-list-cycle-ii": [
+      "accenture",
+      "deloitte",
+      "infosys"
+    ],
+    "reorder-list": [
+      "accenture"
+    ],
+    "min-stack": [
+      "accenture",
+      "deloitte",
+      "infosys",
+      "capgemini",
+      "tcs"
+    ],
+    "daily-temperatures": [
+      "accenture",
+      "capgemini"
+    ],
+    "maximum-depth-of-binary-tree": [
+      "accenture",
+      "deloitte",
+      "infosys",
+      "capgemini",
+      "tcs"
+    ],
+    "binary-tree-inorder-traversal": [
+      "accenture",
+      "infosys"
+    ],
+    "merge-k-sorted-lists": [
+      "accenture",
+      "deloitte"
+    ],
+    "task-scheduler": [
+      "accenture",
+      "capgemini"
+    ],
+    "word-search": [
+      "accenture",
+      "deloitte",
+      "capgemini"
+    ],
+    "palindrome-partitioning": [
+      "accenture"
+    ],
+    "word-search-ii": [
+      "accenture"
+    ],
+    "minimum-path-sum": [
+      "accenture",
+      "tcs"
+    ],
+    "longest-increasing-subsequence": [
+      "accenture",
+      "capgemini",
+      "tcs"
+    ],
+    "coin-change": [
+      "accenture",
+      "capgemini",
+      "tcs"
+    ],
+    "longest-palindromic-subsequence": [
+      "accenture"
+    ],
+    "edit-distance": [
+      "accenture",
+      "tcs"
+    ],
+    "decode-ways": [
+      "accenture"
+    ],
+    "longest-increasing-path-in-a-matrix": [
+      "accenture",
+      "infosys"
+    ],
+    "burst-balloons": [
+      "accenture"
+    ],
+    "sudoku-solver": [
+      "accenture"
+    ],
+    "remove-duplicates-from-sorted-array": [
+      "accenture",
+      "deloitte"
+    ],
+    "rotate-list": [
+      "accenture"
+    ],
+    "odd-even-linked-list": [
+      "accenture"
+    ],
+    "implement-stack-using-queues": [
+      "accenture",
+      "deloitte",
+      "infosys",
+      "tcs"
+    ],
+    "next-greater-element-i": [
+      "accenture",
+      "capgemini",
+      "tcs"
+    ],
+    "next-greater-element-ii": [
+      "accenture",
+      "infosys"
+    ],
+    "evaluate-reverse-polish-notation": [
+      "accenture",
+      "deloitte",
+      "infosys"
+    ],
+    "binary-tree-preorder-traversal": [
+      "accenture"
+    ],
+    "binary-tree-postorder-traversal": [
+      "accenture"
+    ],
+    "balanced-binary-tree": [
+      "accenture",
+      "infosys"
+    ],
+    "path-sum": [
+      "accenture",
+      "deloitte",
+      "infosys"
+    ],
+    "binary-search": [
+      "accenture"
+    ],
+    "search-insert-position": [
+      "accenture",
+      "deloitte"
+    ],
+    "find-minimum-in-rotated-sorted-array": [
+      "accenture"
+    ],
+    "search-in-rotated-sorted-array": [
+      "accenture",
+      "deloitte"
+    ],
+    "find-first-and-last-position-of-element-in-sorted-array": [
+      "accenture"
+    ],
+    "merge-sorted-array": [
+      "accenture",
+      "deloitte",
+      "capgemini",
+      "tcs"
+    ],
+    "kth-largest-element-in-an-array": [
+      "accenture",
+      "deloitte",
+      "infosys"
+    ],
+    "fibonacci-number": [
+      "accenture",
+      "deloitte",
+      "capgemini",
+      "tcs"
+    ],
+    "n-queens": [
+      "accenture"
+    ],
+    "contiguous-array": [
+      "accenture"
+    ],
+    "intersection-of-two-arrays": [
+      "accenture",
+      "deloitte"
+    ],
+    "first-unique-character-in-a-string": [
+      "accenture",
+      "infosys"
+    ],
+    "middle-of-the-linked-list": [
+      "accenture",
+      "infosys"
+    ],
+    "delete-node-in-a-linked-list": [
+      "accenture",
+      "infosys"
+    ],
+    "number-of-provinces": [
+      "accenture"
+    ],
+    "redundant-connection": [
+      "accenture"
+    ],
+    "surrounded-regions": [
+      "accenture"
+    ],
+    "lowest-common-ancestor-of-a-binary-tree": [
+      "accenture",
+      "deloitte",
+      "infosys",
+      "capgemini"
+    ],
+    "diameter-of-binary-tree": [
+      "accenture",
+      "capgemini",
+      "tcs"
+    ],
+    "reverse-string": [
+      "deloitte",
+      "infosys",
+      "tcs"
+    ],
+    "single-number": [
+      "deloitte",
+      "capgemini",
+      "tcs"
+    ],
+    "palindrome-number": [
+      "deloitte"
+    ],
+    "remove-element": [
+      "deloitte"
+    ],
+    "power-of-two": [
+      "deloitte",
+      "capgemini",
+      "tcs"
+    ],
+    "search-a-2d-matrix": [
+      "deloitte"
+    ],
+    "find-peak-element": [
+      "deloitte"
+    ],
+    "valid-sudoku": [
+      "deloitte",
+      "infosys"
+    ],
+    "generate-parentheses": [
+      "deloitte",
+      "capgemini"
+    ],
+    "reverse-nodes-in-k-group": [
+      "deloitte",
+      "infosys"
+    ],
+    "house-robber": [
+      "deloitte",
+      "infosys",
+      "capgemini"
+    ],
+    "house-robber-ii": [
+      "deloitte"
+    ],
+    "powx-n": [
+      "deloitte"
+    ],
+    "k-closest-points-to-origin": [
+      "deloitte"
+    ],
+    "binary-search-tree-iterator": [
+      "deloitte"
+    ],
+    "convert-sorted-array-to-binary-search-tree": [
+      "deloitte"
+    ],
+    "binary-tree-zigzag-level-order-traversal": [
+      "deloitte"
+    ],
+    "construct-binary-tree-from-inorder-and-postorder-traversal": [
+      "deloitte"
+    ],
+    "largest-rectangle-in-histogram": [
+      "deloitte",
+      "capgemini",
+      "tcs"
+    ],
+    "trapping-rain-water": [
+      "deloitte",
+      "tcs"
+    ],
+    "3sum": [
+      "infosys"
+    ],
+    "reverse-words-in-a-string": [
+      "infosys"
+    ],
+    "isomorphic-strings": [
+      "infosys"
+    ],
+    "decode-string": [
+      "infosys"
+    ],
+    "wildcard-matching": [
+      "infosys"
+    ],
+    "sort-list": [
+      "infosys"
+    ],
+    "search-in-a-binary-search-tree": [
+      "infosys"
+    ],
+    "delete-node-in-a-bst": [
+      "infosys"
+    ],
+    "implement-trie-prefix-tree": [
+      "infosys"
+    ],
+    "meeting-rooms-ii": [
+      "infosys"
+    ],
+    "intersection-of-two-arrays-ii": [
+      "infosys"
+    ],
+    "roman-to-integer": [
+      "infosys"
+    ],
+    "same-tree": [
+      "infosys"
+    ],
+    "flatten-binary-tree-to-linked-list": [
+      "infosys"
+    ],
+    "accounts-merge": [
+      "infosys"
+    ],
+    "subsets": [
+      "capgemini",
+      "tcs"
+    ],
+    "rotting-oranges": [
+      "capgemini"
+    ],
+    "unique-paths": [
+      "capgemini"
+    ],
+    "number-of-1-bits": [
+      "capgemini",
+      "tcs"
+    ],
+    "median-of-two-sorted-arrays": [
+      "tcs"
+    ],
+    "flood-fill": [
+      "tcs"
+    ]
+  }
+}

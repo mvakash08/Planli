@@ -1,0 +1,1958 @@
+{
+  "id": "deloitte",
+  "name": "Deloitte",
+  "short": "D",
+  "color": "#22C55E",
+  "accentBg": "rgba(34, 197, 94, 0.16)",
+  "tagline": "Java DSA Guide",
+  "totalQuestions": 72,
+  "inStriverCount": 56,
+  "leetcodeCount": 66,
+  "pdfOnlyCount": 16,
+  "questions": [
+    {
+      "id": "deloitte:two-sum",
+      "title": "Two Sum",
+      "originalTitle": "Two Sum",
+      "topic": "General",
+      "leetcodeNumber": 1,
+      "leetcodeSlug": "two-sum",
+      "leetcodeUrl": "https://leetcode.com/problems/two-sum/",
+      "youtubeUrl": "https://youtu.be/UXDSeD9mN-k",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015034,
+        38434326
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Find two numbers in an array that add up to a specific target. Return their indices.\nUse a hash map to store complements for faster lookup.",
+      "explanation": "",
+      "solutions": {
+        "java": "class TwoSum {\n    public int[] twoSum(int[] nums, int target) {\n        Map<Integer, Integer> map = new HashMap<>();\n        for (int i = 0; i < nums.length; i++) {\n            int diff = target - nums[i];\n            if (map.containsKey(diff))\n                return new int[]{map.get(diff), i};\n            map.put(nums[i], i);\n        }\n        return new int[]{};\n    }\n}"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(n)",
+      "spaceComplexity": "O(n)",
+      "sequence": 1
+    },
+    {
+      "id": "deloitte:best-time-to-buy-and-sell-stock",
+      "title": "Best time to buy and sell stock",
+      "originalTitle": "Best Time to Buy and Sell Stock",
+      "topic": "General",
+      "leetcodeNumber": 121,
+      "leetcodeSlug": "best-time-to-buy-and-sell-stock",
+      "leetcodeUrl": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",
+      "youtubeUrl": "https://youtu.be/excAOvwF_Wk",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet",
+      "matchedTaskIds": [
+        38434653
+      ],
+      "matchedSheets": [
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Find the maximum profit from a single buy and sell action.\nTrack the minimum price and compute profit differences.",
+      "explanation": "",
+      "solutions": {
+        "java": "class MaxProfit {\n    public int maxProfit(int[] prices) {\n        int min = prices[0], profit = 0;\n        for (int p : prices) {\n            min = Math.min(min, p);\n            profit = Math.max(profit, p - min);\n        }\n        return profit;\n    }\n}"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(n)",
+      "spaceComplexity": "O(1)",
+      "sequence": 2
+    },
+    {
+      "id": "deloitte:move-zeroes",
+      "title": "Move Zeros to End",
+      "originalTitle": "Move Zeroes",
+      "topic": "General",
+      "leetcodeNumber": 283,
+      "leetcodeSlug": "move-zeroes",
+      "leetcodeUrl": "https://leetcode.com/problems/move-zeroes/",
+      "youtubeUrl": "https://youtu.be/wvcQg43_V8U?t=1633",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet",
+      "matchedTaskIds": [
+        38434312
+      ],
+      "matchedSheets": [
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Move all zeros to the end while maintaining the order of non-zero elements.\nUse two-pointer approach for in-place swap.",
+      "explanation": "",
+      "solutions": {
+        "java": "class MoveZeroes {\n    public void moveZeroes(int[] nums) {\n        int j = 0;\n        for (int i = 0; i < nums.length; i++) {\n\n            if (nums[i] != 0) {\n                int temp = nums[i];\n                nums[i] = nums[j];\n                nums[j++] = temp;\n            }\n        }\n    }\n}"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(n)",
+      "spaceComplexity": "O(1)",
+      "sequence": 3
+    },
+    {
+      "id": "deloitte:reverse-string",
+      "title": "Reverse a String II",
+      "originalTitle": "Reverse String",
+      "topic": "General",
+      "leetcodeNumber": 344,
+      "leetcodeSlug": "reverse-string",
+      "leetcodeUrl": "https://leetcode.com/problems/reverse-string/",
+      "youtubeUrl": null,
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet",
+      "matchedTaskIds": [
+        38434279,
+        38434292
+      ],
+      "matchedSheets": [
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Reverse an array of characters in place using two pointers.\nSwap characters from both ends toward the center.",
+      "explanation": "",
+      "solutions": {
+        "java": "class ReverseString {\n    public void reverseString(char[] s) {\n        int l = 0, r = s.length - 1;\n        while (l < r) {\n            char temp = s[l];\n            s[l++] = s[r];\n            s[r--] = temp;\n        }\n    }\n}"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(n)",
+      "spaceComplexity": "O(1)",
+      "sequence": 4
+    },
+    {
+      "id": "deloitte:valid-palindrome",
+      "title": "Palindrome Check",
+      "originalTitle": "Valid Palindrome",
+      "topic": "General",
+      "leetcodeNumber": 125,
+      "leetcodeSlug": "valid-palindrome",
+      "leetcodeUrl": "https://leetcode.com/problems/valid-palindrome/",
+      "youtubeUrl": "https://www.youtube.com/watch?v=twuC1F6gLI8&list=PLgUwDviBIf0rGlzIn_7rsaR2FQ5e6ZOL9&index=4",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet",
+      "matchedTaskIds": [
+        38434280,
+        38434293
+      ],
+      "matchedSheets": [
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Check if a given string is a palindrome ignoring cases and non-alphanumeric characters.\nUse two pointers from both ends.",
+      "explanation": "",
+      "solutions": {
+        "java": "class ValidPalindrome {\n    public boolean isPalindrome(String s) {\n        s = s.replaceAll(\"[^A-Za-z0-9]\", \"\").toLowerCase();\n        int l = 0, r = s.length() - 1;\n        while (l < r)\n            if (s.charAt(l++) != s.charAt(r--)) return false;\n        return true;\n    }\n}"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(n)",
+      "spaceComplexity": "O(1)",
+      "sequence": 5
+    },
+    {
+      "id": "deloitte:merge-two-sorted-lists",
+      "title": "Merge two Sorted Lists ",
+      "originalTitle": "Merge Two Sorted Lists",
+      "topic": "General",
+      "leetcodeNumber": 21,
+      "leetcodeSlug": "merge-two-sorted-lists",
+      "leetcodeUrl": "https://leetcode.com/problems/merge-two-sorted-lists/",
+      "youtubeUrl": "https://www.youtube.com/watch?v=Xb4slcp1U38&list=PLgUwDviBIf0p4ozDR_kJJkONnb1wdx2Ma&index=29",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015079,
+        38434447
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Merge two sorted linked lists into a single sorted list.\nUse pointers to compare nodes one by one.",
+      "explanation": "",
+      "solutions": {
+        "java": "class MergeLists {\n    public ListNode mergeTwoLists(ListNode l1, ListNode l2) {\n        ListNode dummy = new ListNode(0), curr = dummy;\n        while (l1 != null && l2 != null) {\n            if (l1.val < l2.val) { curr.next = l1; l1 = l1.next; }\n            else { curr.next = l2; l2 = l2.next; }\n            curr = curr.next;\n        }\n        curr.next = (l1 != null) ? l1 : l2;\n        return dummy.next;\n    }\n}"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(m+n)",
+      "spaceComplexity": "O(1)",
+      "sequence": 6
+    },
+    {
+      "id": "deloitte:maximum-depth-of-binary-tree",
+      "title": "Maximum Depth in BT",
+      "originalTitle": "Maximum Depth of Binary Tree",
+      "topic": "General",
+      "leetcodeNumber": 104,
+      "leetcodeSlug": "maximum-depth-of-binary-tree",
+      "leetcodeUrl": "https://leetcode.com/problems/maximum-depth-of-binary-tree/",
+      "youtubeUrl": "https://youtu.be/eD3tmO66aBA",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet",
+      "matchedTaskIds": [
+        38434532
+      ],
+      "matchedSheets": [
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Find the height of a binary tree recursively using DFS.\nReturn 1 + max(left depth, right depth).",
+      "explanation": "",
+      "solutions": {
+        "java": "class MaxDepth {\n    public int maxDepth(TreeNode root) {\n        if (root == null) return 0;\n        return 1 + Math.max(maxDepth(root.left), maxDepth(root.right));\n    }\n}"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(n)",
+      "spaceComplexity": "O(h)",
+      "sequence": 7
+    },
+    {
+      "id": "deloitte:fibonacci-number",
+      "title": "Fibonacci Number",
+      "originalTitle": "Fibonacci Number",
+      "topic": "General",
+      "leetcodeNumber": 509,
+      "leetcodeSlug": "fibonacci-number",
+      "leetcodeUrl": "https://leetcode.com/problems/fibonacci-number/",
+      "youtubeUrl": "https://www.youtube.com/watch?v=kvRjNm4rVBE&list=PLgUwDviBIf0rGlzIn_7rsaR2FQ5e6ZOL9&index=5",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet",
+      "matchedTaskIds": [
+        38434298
+      ],
+      "matchedSheets": [
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Compute the Nth Fibonacci number using recursion or dynamic programming.\nAvoid recomputation using memoization or iteration.",
+      "explanation": "",
+      "solutions": {
+        "java": "class Fibonacci {\n    public int fib(int n) {\n        if (n <= 1) return n;\n        int a = 0, b = 1;\n        for (int i = 2; i <= n; i++) {\n            int c = a + b;\n            a = b; b = c;\n        }\n\n        return b;\n    }\n}"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(n)",
+      "spaceComplexity": "O(1)",
+      "sequence": 8
+    },
+    {
+      "id": "deloitte:contains-duplicate",
+      "title": "Contains Duplicate",
+      "originalTitle": "Contains Duplicate",
+      "topic": "General",
+      "leetcodeNumber": 217,
+      "leetcodeSlug": "contains-duplicate",
+      "leetcodeUrl": "https://leetcode.com/problems/contains-duplicate/",
+      "youtubeUrl": null,
+      "tufSheetUrl": null,
+      "matchedTaskIds": [],
+      "matchedSheets": [],
+      "matchMethod": "alias_lc_only",
+      "description": "Check if the array contains any duplicate element using a HashSet.\nIf element repeats, return true.",
+      "explanation": "",
+      "solutions": {
+        "java": "class ContainsDuplicate {\n    public boolean containsDuplicate(int[] nums) {\n        Set<Integer> set = new HashSet<>();\n        for (int n : nums)\n            if (!set.add(n)) return true;\n        return false;\n    }\n}"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(n)",
+      "spaceComplexity": "O(n)",
+      "sequence": 9
+    },
+    {
+      "id": "deloitte:intersection-of-two-arrays",
+      "title": "Intersection of Two Arrays",
+      "originalTitle": "Intersection of Two Arrays",
+      "topic": "General",
+      "leetcodeNumber": 349,
+      "leetcodeSlug": "intersection-of-two-arrays",
+      "leetcodeUrl": "https://leetcode.com/problems/intersection-of-two-arrays/",
+      "youtubeUrl": null,
+      "tufSheetUrl": null,
+      "matchedTaskIds": [],
+      "matchedSheets": [],
+      "matchMethod": "alias_lc_only",
+      "description": "Return intersection of two arrays as a unique set of elements.\nUse HashSets to store and check presence.",
+      "explanation": "",
+      "solutions": {
+        "java": "class Intersection {\n    public int[] intersection(int[] nums1, int[] nums2) {\n        Set<Integer> set1 = new HashSet<>(), set2 = new HashSet<>();\n        for (int n : nums1) set1.add(n);\n        for (int n : nums2) if (set1.contains(n)) set2.add(n);\n        return set2.stream().mapToInt(Integer::intValue).toArray();\n    }\n}"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(n+m)",
+      "spaceComplexity": "O(n)",
+      "sequence": 10
+    },
+    {
+      "id": "deloitte:single-number",
+      "title": "Single Number - I",
+      "originalTitle": "Single Number",
+      "topic": "General",
+      "leetcodeNumber": 136,
+      "leetcodeSlug": "single-number",
+      "leetcodeUrl": "https://leetcode.com/problems/single-number/",
+      "youtubeUrl": "https://youtu.be/bYWLJb3vCWY?t=1369",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet",
+      "matchedTaskIds": [
+        38434462
+      ],
+      "matchedSheets": [
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Find the element that appears only once where every other element appears twice.\nUse XOR property.",
+      "explanation": "",
+      "solutions": {
+        "java": "class SingleNumber {\n    public int singleNumber(int[] nums) {\n\n        int res = 0;\n        for (int n : nums) res ^= n;\n        return res;\n    }\n}"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(n)",
+      "spaceComplexity": "O(1)",
+      "sequence": 11
+    },
+    {
+      "id": "deloitte:plus-one",
+      "title": "Plus One",
+      "originalTitle": "Plus One",
+      "topic": "General",
+      "leetcodeNumber": 66,
+      "leetcodeSlug": null,
+      "leetcodeUrl": null,
+      "youtubeUrl": null,
+      "tufSheetUrl": null,
+      "matchedTaskIds": [],
+      "matchedSheets": [],
+      "matchMethod": "pdf_only",
+      "description": "Increment a number represented as an array of digits.\nHandle carry propagation from least significant digit.",
+      "explanation": "",
+      "solutions": {
+        "java": "class PlusOne {\n    public int[] plusOne(int[] digits) {\n        for (int i = digits.length - 1; i >= 0; i--) {\n            if (digits[i] < 9) { digits[i]++; return digits; }\n            digits[i] = 0;\n        }\n        int[] res = new int[digits.length + 1];\n        res[0] = 1;\n        return res;\n    }\n}"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(n)",
+      "spaceComplexity": "O(1)",
+      "sequence": 12
+    },
+    {
+      "id": "deloitte:maximum-subarray",
+      "title": "Kadane's Algorithm",
+      "originalTitle": "Maximum Subarray",
+      "topic": "General",
+      "leetcodeNumber": 53,
+      "leetcodeSlug": "maximum-subarray",
+      "leetcodeUrl": "https://leetcode.com/problems/maximum-subarray/",
+      "youtubeUrl": "https://youtu.be/AHZpyENo7k4",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015023,
+        38434330
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Find contiguous subarray with largest sum using Kadane’s algorithm.\nKeep track of running and max sum.",
+      "explanation": "",
+      "solutions": {
+        "java": "class MaxSubarray {\n    public int maxSubArray(int[] nums) {\n        int maxSoFar = nums[0], curr = nums[0];\n        for (int i = 1; i < nums.length; i++) {\n            curr = Math.max(nums[i], curr + nums[i]);\n            maxSoFar = Math.max(maxSoFar, curr);\n        }\n        return maxSoFar;\n    }\n}"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(n)",
+      "spaceComplexity": "O(1)",
+      "sequence": 13
+    },
+    {
+      "id": "deloitte:remove-duplicates-from-sorted-array",
+      "title": "Remove duplicates from sorted array",
+      "originalTitle": "Remove Duplicates from Sorted Array",
+      "topic": "General",
+      "leetcodeNumber": 26,
+      "leetcodeSlug": "remove-duplicates-from-sorted-array",
+      "leetcodeUrl": "https://leetcode.com/problems/remove-duplicates-from-sorted-array/",
+      "youtubeUrl": "https://youtu.be/37E9ckMDdTk?t=1887",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet",
+      "matchedTaskIds": [
+        38434313
+      ],
+      "matchedSheets": [
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Remove duplicates from a sorted array in place and return new length.\nUse slow-fast pointer approach.",
+      "explanation": "",
+      "solutions": {
+        "java": "class RemoveDuplicates {\n    public int removeDuplicates(int[] nums) {\n        int j = 1;\n        for (int i = 1; i < nums.length; i++)\n            if (nums[i] != nums[i-1])\n                nums[j++] = nums[i];\n        return j;\n    }\n}"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(n)",
+      "spaceComplexity": "O(1)",
+      "sequence": 14
+    },
+    {
+      "id": "deloitte:climbing-stairs",
+      "title": "Climbing stairs",
+      "originalTitle": "Climbing Stairs",
+      "topic": "General",
+      "leetcodeNumber": 70,
+      "leetcodeSlug": "climbing-stairs",
+      "leetcodeUrl": "https://leetcode.com/problems/climbing-stairs/",
+      "youtubeUrl": "https://youtu.be/mLfjzJsN8us",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet",
+      "matchedTaskIds": [
+        38434641
+      ],
+      "matchedSheets": [
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Count ways to reach the top of stairs taking 1 or 2 steps.\nUse Fibonacci-like DP approach.",
+      "explanation": "",
+      "solutions": {
+        "java": "class ClimbStairs {\n    public int climbStairs(int n) {\n        if (n <= 2) return n;\n        int a = 1, b = 2;\n        for (int i = 3; i <= n; i++) {\n            int c = a + b;\n            a = b; b = c;\n        }\n        return b;\n    }\n}"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(n)",
+      "spaceComplexity": "O(1)",
+      "sequence": 15
+    },
+    {
+      "id": "deloitte:palindrome-number",
+      "title": "Palindrome Number",
+      "originalTitle": "Palindrome Number",
+      "topic": "General",
+      "leetcodeNumber": 9,
+      "leetcodeSlug": "palindrome-number",
+      "leetcodeUrl": "https://leetcode.com/problems/palindrome-number/",
+      "youtubeUrl": "https://youtu.be/1xNbjMdbjug?t=1230",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet",
+      "matchedTaskIds": [
+        38434262
+      ],
+      "matchedSheets": [
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Check if a number reads the same backward and forward without converting to string.\nReverse half of the number.",
+      "explanation": "",
+      "solutions": {
+        "java": "class PalindromeNumber {\n    public boolean isPalindrome(int x) {\n        if (x < 0 || (x % 10 == 0 && x != 0)) return false;\n        int rev = 0;\n        while (x > rev) {\n            rev = rev * 10 + x % 10;\n\n            x /= 10;\n        }\n        return x == rev || x == rev / 10;\n    }\n}"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(log n)",
+      "spaceComplexity": "O(1)",
+      "sequence": 16
+    },
+    {
+      "id": "deloitte:valid-parentheses",
+      "title": "Balanced Paranthesis",
+      "originalTitle": "Valid Parentheses",
+      "topic": "General",
+      "leetcodeNumber": 20,
+      "leetcodeSlug": "valid-parentheses",
+      "leetcodeUrl": "https://leetcode.com/problems/valid-parentheses/",
+      "youtubeUrl": "https://youtu.be/xwjS0iZhw4I?si=UoyKpFn4Q3nf5h2R",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet",
+      "matchedTaskIds": [
+        38434502
+      ],
+      "matchedSheets": [
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Check if parentheses are balanced using a stack.\nPush open brackets, pop when matching close bracket found.",
+      "explanation": "",
+      "solutions": {
+        "java": "class ValidParentheses {\n    public boolean isValid(String s) {\n        Stack<Character> stack = new Stack<>();\n        for (char c : s.toCharArray()) {\n            if (c == '(' || c == '{' || c == '[') stack.push(c);\n            else if (stack.isEmpty() ||\n                    (c == ')' && stack.pop() != '(') ||\n                    (c == '}' && stack.pop() != '{') ||\n                    (c == ']' && stack.pop() != '['))\n                return false;\n        }\n        return stack.isEmpty();\n    }\n}"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(n)",
+      "spaceComplexity": "O(n)",
+      "sequence": 17
+    },
+    {
+      "id": "deloitte:merge-sorted-array",
+      "title": "Merge two sorted arrays without extra space",
+      "originalTitle": "Merge Sorted Array",
+      "topic": "General",
+      "leetcodeNumber": 88,
+      "leetcodeSlug": "merge-sorted-array",
+      "leetcodeUrl": "https://leetcode.com/problems/merge-sorted-array/",
+      "youtubeUrl": "https://youtu.be/n7uwj04E0I4",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015030,
+        38434337
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Merge two sorted arrays into the first array in place.\nStart from end to avoid overwriting.",
+      "explanation": "",
+      "solutions": {
+        "java": "class MergeSortedArray {\n    public void merge(int[] nums1, int m, int[] nums2, int n) {\n        int i = m-1, j = n-1, k = m+n-1;\n        while (j >= 0)\n            nums1[k--] = (i >= 0 && nums1[i] > nums2[j]) ? nums1[i--] :\nnums2[j--];\n    }\n}"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(m+n)",
+      "spaceComplexity": "O(1)",
+      "sequence": 18
+    },
+    {
+      "id": "deloitte:search-insert-position",
+      "title": "Search insert position",
+      "originalTitle": "Search Insert Position",
+      "topic": "General",
+      "leetcodeNumber": 35,
+      "leetcodeSlug": "search-insert-position",
+      "leetcodeUrl": "https://leetcode.com/problems/search-insert-position/",
+      "youtubeUrl": "https://youtu.be/6zhGS79oQ4k",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet",
+      "matchedTaskIds": [
+        38434346
+      ],
+      "matchedSheets": [
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Find index where target should be inserted in sorted array using binary search.",
+      "explanation": "",
+      "solutions": {
+        "java": "class SearchInsert {\n    public int searchInsert(int[] nums, int target) {\n        int l = 0, r = nums.length - 1;\n        while (l <= r) {\n            int mid = l + (r - l) / 2;\n            if (nums[mid] == target) return mid;\n            if (nums[mid] < target) l = mid + 1;\n            else r = mid - 1;\n        }\n        return l;\n    }\n}"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(log n)",
+      "spaceComplexity": "O(1)",
+      "sequence": 19
+    },
+    {
+      "id": "deloitte:find-the-index-of-the-first-occurrence-in-a-string",
+      "title": "KMP Algorithm or LPS array",
+      "originalTitle": "Implement strStr()",
+      "topic": "General",
+      "leetcodeNumber": 28,
+      "leetcodeSlug": "find-the-index-of-the-first-occurrence-in-a-string",
+      "leetcodeUrl": "https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/",
+      "youtubeUrl": null,
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015194,
+        38434706
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Return the index of first occurrence of substring in a string.\nUse sliding window check.",
+      "explanation": "",
+      "solutions": {
+        "java": "class StrStr {\n    public int strStr(String haystack, String needle) {\n        if (needle.isEmpty()) return 0;\n        for (int i = 0; i <= haystack.length() - needle.length(); i++)\n            if (haystack.substring(i, i + needle.length()).equals(needle))\n                return i;\n        return -1;\n    }\n}\n⏱ O((n-m+1) * m) | ⏱ O(1)"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 20
+    },
+    {
+      "id": "deloitte:remove-element",
+      "title": "Remove Element",
+      "originalTitle": "Remove Element",
+      "topic": "General",
+      "leetcodeNumber": 27,
+      "leetcodeSlug": "remove-element",
+      "leetcodeUrl": "https://leetcode.com/problems/remove-element/",
+      "youtubeUrl": null,
+      "tufSheetUrl": null,
+      "matchedTaskIds": [],
+      "matchedSheets": [],
+      "matchMethod": "lc_only",
+      "description": "Remove all occurrences of a given value in-place.\nReturn new length.",
+      "explanation": "",
+      "solutions": {
+        "java": "class RemoveElement {\n    public int removeElement(int[] nums, int val) {\n        int j = 0;\n        for (int n : nums)\n            if (n != val)\n                nums[j++] = n;\n        return j;\n\n    }\n}"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(n)",
+      "spaceComplexity": "O(1)",
+      "sequence": 21
+    },
+    {
+      "id": "deloitte:missing-number",
+      "title": "Find missing number",
+      "originalTitle": "Missing Number",
+      "topic": "General",
+      "leetcodeNumber": 268,
+      "leetcodeSlug": "missing-number",
+      "leetcodeUrl": "https://leetcode.com/problems/missing-number/",
+      "youtubeUrl": "https://www.youtube.com/watch?v=bYWLJb3vCWY",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet",
+      "matchedTaskIds": [
+        38434314
+      ],
+      "matchedSheets": [
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Find the missing number in range [0, n].\nUse XOR of indices and numbers.",
+      "explanation": "",
+      "solutions": {
+        "java": "class MissingNumber {\n    public int missingNumber(int[] nums) {\n        int xor = nums.length;\n        for (int i = 0; i < nums.length; i++)\n            xor ^= i ^ nums[i];\n        return xor;\n    }\n}"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(n)",
+      "spaceComplexity": "O(1)",
+      "sequence": 22
+    },
+    {
+      "id": "deloitte:power-of-two",
+      "title": "Check if a Number is Power of 2 or Not",
+      "originalTitle": "Power of Two",
+      "topic": "General",
+      "leetcodeNumber": 231,
+      "leetcodeSlug": "power-of-two",
+      "leetcodeUrl": "https://leetcode.com/problems/power-of-two/",
+      "youtubeUrl": "https://youtu.be/nttpF8kwgd4?si=x9o8PsYaA2XVZ9rV",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet",
+      "matchedTaskIds": [
+        38434457
+      ],
+      "matchedSheets": [
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Check if a number is power of two using bit manipulation.\nOnly one bit should be set in binary form.",
+      "explanation": "",
+      "solutions": {
+        "java": "class PowerOfTwo {\n    public boolean isPowerOfTwo(int n) {\n        return n > 0 && (n & (n - 1)) == 0;\n    }\n}"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "sequence": 23
+    },
+    {
+      "id": "deloitte:reverse-linked-list",
+      "title": "Reverse a LL",
+      "originalTitle": "Reverse Linked List",
+      "topic": "General",
+      "leetcodeNumber": 206,
+      "leetcodeSlug": "reverse-linked-list",
+      "leetcodeUrl": "https://leetcode.com/problems/reverse-linked-list/",
+      "youtubeUrl": "https://youtu.be/D2vI2DNJGd8?si=RCaLSx01qR21IBdh",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015078,
+        38434431,
+        38434436
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Reverse a singly linked list iteratively.\nRewire pointers to previous node.",
+      "explanation": "",
+      "solutions": {
+        "java": "class ReverseList {\n    public ListNode reverseList(ListNode head) {\n        ListNode prev = null;\n        while (head != null) {\n            ListNode next = head.next;\n            head.next = prev;\n\n            prev = head;\n            head = next;\n        }\n        return prev;\n    }\n}"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(n)",
+      "spaceComplexity": "O(1)",
+      "sequence": 24
+    },
+    {
+      "id": "deloitte:maximum-product-of-two-elements",
+      "title": "Maximum Product of Two Elements",
+      "originalTitle": "Maximum Product of Two Elements",
+      "topic": "General",
+      "leetcodeNumber": 1464,
+      "leetcodeSlug": null,
+      "leetcodeUrl": null,
+      "youtubeUrl": null,
+      "tufSheetUrl": null,
+      "matchedTaskIds": [],
+      "matchedSheets": [],
+      "matchMethod": "pdf_only",
+      "description": "Find the max product (nums[i]-1)*(nums[j]-1).\nSort array or find top two max values.",
+      "explanation": "",
+      "solutions": {
+        "java": "class MaxProduct {\n    public int maxProduct(int[] nums) {\n        int first = 0, second = 0;\n        for (int n : nums) {\n            if (n > first) { second = first; first = n; }\n            else if (n > second) second = n;\n        }\n        return (first - 1) * (second - 1);\n    }\n}"
+      },
+      "codeIsImage": false,
+      "timeComplexity": "O(n)",
+      "spaceComplexity": "O(1)",
+      "sequence": 25
+    },
+    {
+      "id": "deloitte:search-in-rotated-sorted-array",
+      "title": "Search in rotated sorted array-I",
+      "originalTitle": "Search in Rotated Sorted Array",
+      "topic": "General",
+      "leetcodeNumber": 33,
+      "leetcodeSlug": "search-in-rotated-sorted-array",
+      "leetcodeUrl": "https://leetcode.com/problems/search-in-rotated-sorted-array/",
+      "youtubeUrl": "https://www.youtube.com/watch?v=r3pMQ8-Ad5s&list=PLgUwDviBIf0p4ozDR_kJJkONnb1wdx2Ma&index=64",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet",
+      "matchedTaskIds": [
+        38434349
+      ],
+      "matchedSheets": [
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Find target in array rotated at unknown pivot using modified binary search:\ndetect sorted half each step.",
+      "explanation": "",
+      "solutions": {
+        "java": "class SearchRotatedArray {\n    public int search(int[] nums, int target) {\n        int l=0, r=nums.length-1;\n        while (l<=r) {\n            int mid = l + (r-l)/2;\n            if (nums[mid]==target) return mid;\n            if (nums[l] <= nums[mid]) {\n                if (target >= nums[l] && target < nums[mid]) r = mid-1;\n                else l = mid+1;\n            } else {\n                if (target > nums[mid] && target <= nums[r]) l = mid+1;\n                else r = mid-1;\n            }\n        }\n        return -1;\n    }\n}\nTime: O(log n) | Space: O(1)"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 26
+    },
+    {
+      "id": "deloitte:search-a-2d-matrix",
+      "title": "Search in a 2D Matrix",
+      "originalTitle": "Search a 2D Matrix",
+      "topic": "General",
+      "leetcodeNumber": 74,
+      "leetcodeSlug": "search-a-2d-matrix",
+      "leetcodeUrl": "https://leetcode.com/problems/search-a-2d-matrix/",
+      "youtubeUrl": "https://youtu.be/ZYpYur0znng",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet",
+      "matchedTaskIds": [
+        38434371
+      ],
+      "matchedSheets": [
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Matrix with rows/cols sorted; treat as flattened array and binary-search across\nvirtual indices.",
+      "explanation": "",
+      "solutions": {
+        "java": "class Search2DMatrix {\n    public boolean searchMatrix(int[][] matrix, int target) {\n        if (matrix.length==0) return false;\n        int m=matrix.length, n=matrix[0].length;\n\n        int l=0, r=m*n-1;\n        while (l<=r) {\n            int mid=(l+r)/2;\n            int val = matrix[mid/n][mid%n];\n            if (val==target) return true;\n            if (val < target) l = mid+1;\n            else r = mid-1;\n        }\n        return false;\n    }\n}\nTime: O(log(mn)) | Space: O(1)"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 27
+    },
+    {
+      "id": "deloitte:find-peak-element",
+      "title": "Find peak element",
+      "originalTitle": "Find Peak Element",
+      "topic": "General",
+      "leetcodeNumber": 162,
+      "leetcodeSlug": "find-peak-element",
+      "leetcodeUrl": "https://leetcode.com/problems/find-peak-element/",
+      "youtubeUrl": "https://youtu.be/cXxmbemS6XM",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015039,
+        38434365
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Element greater than neighbors; use binary search by comparing mid with\nmid+1 to go uphill.",
+      "explanation": "",
+      "solutions": {
+        "java": "class FindPeak {\n    public int findPeakElement(int[] nums) {\n        int l=0, r=nums.length-1;\n        while (l<r) {\n            int mid = (l+r)/2;\n            if (nums[mid] < nums[mid+1]) l = mid+1;\n            else r = mid;\n        }\n        return l;\n    }\n}\nTime: O(log n) | Space: O(1)"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 28
+    },
+    {
+      "id": "deloitte:rotate-image",
+      "title": "Rotate matrix by 90 degrees",
+      "originalTitle": "Rotate Image",
+      "topic": "General",
+      "leetcodeNumber": 48,
+      "leetcodeSlug": "rotate-image",
+      "leetcodeUrl": "https://leetcode.com/problems/rotate-image/",
+      "youtubeUrl": "https://youtu.be/Z0R2u6gd3GU",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet",
+      "matchedTaskIds": [
+        38434324
+      ],
+      "matchedSheets": [
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Rotate n×n matrix 90° clockwise in-place: transpose then reverse each row.",
+      "explanation": "",
+      "solutions": {
+        "java": "class RotateImage {\n    public void rotate(int[][] matrix) {\n        int n=matrix.length;\n        for (int i=0;i<n;i++)\n            for (int j=i;j<n;j++) {\n                int t = matrix[i][j]; matrix[i][j]=matrix[j][i];\nmatrix[j][i]=t;\n            }\n        for (int i=0;i<n;i++){\n            for (int j=0;j<n/2;j++){\n                int t = matrix[i][j]; matrix[i][j]=matrix[i][n-1-j];\nmatrix[i][n-1-j]=t;\n            }\n        }\n    }\n}\n\nTime: O(n²) | Space: O(1)"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 29
+    },
+    {
+      "id": "deloitte:set-matrix-zeroes",
+      "title": "Set Matrix Zeroes",
+      "originalTitle": "Set Matrix Zeroes",
+      "topic": "General",
+      "leetcodeNumber": 73,
+      "leetcodeSlug": "set-matrix-zeroes",
+      "leetcodeUrl": "https://leetcode.com/problems/set-matrix-zeroes/",
+      "youtubeUrl": "https://youtu.be/N0MgLvceX7M",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet",
+      "matchedTaskIds": [
+        38434325
+      ],
+      "matchedSheets": [
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "If an element is 0, set entire row and column to 0. Use first row/col as markers to\nachieve O(1) extra space.",
+      "explanation": "",
+      "solutions": {
+        "java": "class SetMatrixZeroes {\n    public void setZeroes(int[][] matrix) {\n        int m=matrix.length, n=matrix[0].length;\n        boolean firstCol=false;\n        for (int i=0;i<m;i++) {\n            if (matrix[i][0]==0) firstCol=true;\n            for (int j=1;j<n;j++) if (matrix[i][j]==0) {\n                matrix[i][0]=0; matrix[0][j]=0;\n            }\n        }\n        for (int i=m-1;i>=0;i--) {\n            for (int j=n-1;j>=1;j--) if (matrix[i][0]==0 ||\nmatrix[0][j]==0) matrix[i][j]=0;\n            if (firstCol) matrix[i][0]=0;\n        }\n    }\n}\nTime: O(mn) | Space: O(1)"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 30
+    },
+    {
+      "id": "deloitte:spiral-matrix",
+      "title": "Print the matrix in spiral manner",
+      "originalTitle": "Spiral Matrix",
+      "topic": "General",
+      "leetcodeNumber": 54,
+      "leetcodeSlug": "spiral-matrix",
+      "leetcodeUrl": "https://leetcode.com/problems/spiral-matrix/",
+      "youtubeUrl": "https://youtu.be/3Zv-s9UUrFM",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet",
+      "matchedTaskIds": [
+        38434320
+      ],
+      "matchedSheets": [
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Traverse matrix in spiral order, shrinking boundaries (top, bottom, left, right)\neach loop.",
+      "explanation": "",
+      "solutions": {
+        "java": "import java.util.*;\nclass SpiralMatrix {\n    public List<Integer> spiralOrder(int[][] matrix) {\n        List<Integer> res = new ArrayList<>();\n        if (matrix.length==0) return res;\n        int top=0, bottom=matrix.length-1, left=0, right=matrix[0].length-\n1;\n        while (top<=bottom && left<=right) {\n            for (int j=left;j<=right;j++) res.add(matrix[top][j]);\n            top++;\n            for (int i=top;i<=bottom;i++) res.add(matrix[i][right]);\n            right--;\n            if (top<=bottom) for (int j=right;j>=left;j--)\nres.add(matrix[bottom][j]);\n            bottom--;\n            if (left<=right) for (int i=bottom;i>=top;i--)\nres.add(matrix[i][left]);\n            left++;\n        }\n        return res;\n    }\n\n}\nTime: O(mn) | Space: O(1) extra (output not counted)"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 31
+    },
+    {
+      "id": "deloitte:rotate-array",
+      "title": "Left Rotate Array by One",
+      "originalTitle": "Rotate Array",
+      "topic": "General",
+      "leetcodeNumber": 189,
+      "leetcodeSlug": "rotate-array",
+      "leetcodeUrl": "https://leetcode.com/problems/rotate-array/",
+      "youtubeUrl": "https://youtu.be/wvcQg43_V8U?t=61",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet",
+      "matchedTaskIds": [
+        38434310,
+        38434311
+      ],
+      "matchedSheets": [
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Rotate array to the right by k steps; reverse whole array, then reverse first k and\nlast n-k segments.",
+      "explanation": "",
+      "solutions": {
+        "java": "class RotateArray {\n    public void rotate(int[] nums, int k) {\n        int n=nums.length; k%=n;\n        reverse(nums,0,n-1); reverse(nums,0,k-1); reverse(nums,k,n-1);\n    }\n    private void reverse(int[] a,int l,int r){ while(l<r){int\nt=a[l];a[l]=a[r];a[r]=t;l++;r--;}}\n}\nTime: O(n) | Space: O(1)"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 32
+    },
+    {
+      "id": "deloitte:valid-sudoku",
+      "title": "Valid Sudoku",
+      "originalTitle": "Valid Sudoku",
+      "topic": "General",
+      "leetcodeNumber": 36,
+      "leetcodeSlug": "valid-sudoku",
+      "leetcodeUrl": "https://leetcode.com/problems/valid-sudoku/",
+      "youtubeUrl": null,
+      "tufSheetUrl": null,
+      "matchedTaskIds": [],
+      "matchedSheets": [],
+      "matchMethod": "lc_only",
+      "description": "Check rows, columns, and 3×3 boxes for duplicates using boolean markers or\nsets.",
+      "explanation": "",
+      "solutions": {
+        "java": "class ValidSudoku {\n    public boolean isValidSudoku(char[][] board) {\n        boolean[][] row = new boolean[9][9], col = new boolean[9][9], box =\nnew boolean[9][9];\n        for (int i=0;i<9;i++) for (int j=0;j<9;j++) {\n            if (board[i][j]=='.') continue;\n            int num = board[i][j]-'1', b = (i/3)*3 + j/3;\n            if (row[i][num] || col[j][num] || box[b][num]) return false;\n            row[i][num]=col[j][num]=box[b][num]=true;\n        }\n        return true;\n    }\n}\nTime: O(1) (81 cells) | Space: O(1)"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 33
+    },
+    {
+      "id": "deloitte:word-search",
+      "title": "Word Search",
+      "originalTitle": "Word Search",
+      "topic": "General",
+      "leetcodeNumber": 79,
+      "leetcodeSlug": "word-search",
+      "leetcodeUrl": "https://leetcode.com/problems/word-search/",
+      "youtubeUrl": null,
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015068,
+        38434399
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Determine whether a word exists in grid moving horizontally/vertically without\nreusing a cell — backtracking/DFS.",
+      "explanation": "",
+      "solutions": {
+        "java": "class WordSearch {\n    public boolean exist(char[][] board, String word) {\n\n        int m=board.length, n=board[0].length;\n        for (int i=0;i<m;i++) for (int j=0;j<n;j++) if (dfs(board, word, 0,\ni, j)) return true;\n        return false;\n    }\n    private boolean dfs(char[][] b, String w, int idx, int i, int j) {\n        if (idx==w.length()) return true;\n        if (i<0||j<0||i>=b.length||j>=b[0].length||b[i][j]!=w.charAt(idx))\nreturn false;\n        char t=b[i][j]; b[i][j]='#';\n        boolean found = dfs(b,w,idx+1,i+1,j)||dfs(b,w,idx+1,i-\n1,j)||dfs(b,w,idx+1,i,j+1)||dfs(b,w,idx+1,i,j-1);\n        b[i][j]=t; return found;\n    }\n}\nTime: O(mn * 4^L) worst (L=word length) | Space: O(L) recursion"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 34
+    },
+    {
+      "id": "deloitte:permutations",
+      "title": "Permutation (all permutations)",
+      "originalTitle": "Permutation (all permutations)",
+      "topic": "General",
+      "leetcodeNumber": 46,
+      "leetcodeSlug": "permutations",
+      "leetcodeUrl": "https://leetcode.com/problems/permutations/",
+      "youtubeUrl": null,
+      "tufSheetUrl": null,
+      "matchedTaskIds": [],
+      "matchedSheets": [],
+      "matchMethod": "alias_lc_only",
+      "description": "Generate all permutations of distinct numbers via backtracking swapping or\nused[] flags.",
+      "explanation": "",
+      "solutions": {
+        "java": "import java.util.*;\nclass Permutations {\n    public List<List<Integer>> permute(int[] nums) {\n        List<List<Integer>> res = new ArrayList<>();\n        back(nums,0,res);\n        return res;\n    }\n    private void back(int[] a,int idx,List<List<Integer>> res){\n        if (idx==a.length) {\n            List<Integer> cur=new ArrayList<>();\n            for(int v:a) cur.add(v);\n            res.add(cur);\n            return;\n        }\n        for (int i=idx;i<a.length;i++){\n            swap(a,i,idx); back(a,idx+1,res); swap(a,i,idx);\n        }\n    }\n    private void swap(int[] a,int i,int j){int t=a[i];a[i]=a[j];a[j]=t;}\n}\nTime: O(n*n!) | Space: O(n) recursion + output"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 35
+    },
+    {
+      "id": "deloitte:permutations-2-with-duplicates",
+      "title": "Permutations II (with duplicates)",
+      "originalTitle": "Permutations II (with duplicates)",
+      "topic": "General",
+      "leetcodeNumber": 47,
+      "leetcodeSlug": null,
+      "leetcodeUrl": null,
+      "youtubeUrl": null,
+      "tufSheetUrl": null,
+      "matchedTaskIds": [],
+      "matchedSheets": [],
+      "matchMethod": "pdf_only",
+      "description": "Generate unique permutations for array with duplicates: sort then backtrack\nskipping used duplicate branches.",
+      "explanation": "",
+      "solutions": {
+        "java": "import java.util.*;\nclass Permutations2 {\n\n    public List<List<Integer>> permuteUnique(int[] nums) {\n        Arrays.sort(nums);\n        List<List<Integer>> res=new ArrayList<>();\n        boolean[] used=new boolean[nums.length];\n        back(nums,new ArrayList<>(),used,res);\n        return res;\n    }\n    private void back(int[] a,List<Integer> cur,boolean[]\nused,List<List<Integer>> res){\n        if (cur.size()==a.length){ res.add(new ArrayList<>(cur)); return; }\n        for (int i=0;i<a.length;i++){\n            if (used[i]) continue;\n            if (i>0 && a[i]==a[i-1] && !used[i-1]) continue;\n            used[i]=true; cur.add(a[i]);\n            back(a,cur,used,res);\n            used[i]=false; cur.remove(cur.size()-1);\n        }\n    }\n}\nTime: O(n*n!) | Space: O(n) recursion + output"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 36
+    },
+    {
+      "id": "deloitte:generate-parentheses",
+      "title": "Generate Parentheses",
+      "originalTitle": "Generate Parentheses",
+      "topic": "General",
+      "leetcodeNumber": 22,
+      "leetcodeSlug": "generate-parentheses",
+      "leetcodeUrl": "https://leetcode.com/problems/generate-parentheses/",
+      "youtubeUrl": null,
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015062,
+        38434383
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Produce all well-formed parentheses strings of n pairs — backtracking with\ncounts of open/close used.",
+      "explanation": "",
+      "solutions": {
+        "java": "import java.util.*;\nclass GenerateParentheses {\n    public List<String> generateParenthesis(int n) {\n        List<String> res=new ArrayList<>();\n        back(new StringBuilder(),0,0,n,res);\n        return res;\n    }\n    private void back(StringBuilder sb,int open,int close,int\nn,List<String> res){\n        if (sb.length()==2*n){ res.add(sb.toString()); return;}\n        if (open<n){ sb.append('('); back(sb,open+1,close,n,res);\nsb.deleteCharAt(sb.length()-1); }\n        if (close<open){ sb.append(')'); back(sb,open,close+1,n,res);\nsb.deleteCharAt(sb.length()-1); }\n    }\n}\nTime: Catalan number approx O(4^n / sqrt(n)) output bound | Space: O(n)"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 37
+    },
+    {
+      "id": "deloitte:combinations-n-choose-k",
+      "title": "Combinations (n choose k)",
+      "originalTitle": "Combinations (n choose k)",
+      "topic": "General",
+      "leetcodeNumber": 77,
+      "leetcodeSlug": null,
+      "leetcodeUrl": null,
+      "youtubeUrl": null,
+      "tufSheetUrl": null,
+      "matchedTaskIds": [],
+      "matchedSheets": [],
+      "matchMethod": "pdf_only",
+      "description": "Generate all k-sized combinations out of 1..n via backtracking with start index.",
+      "explanation": "",
+      "solutions": {
+        "java": "import java.util.*;\nclass Combinations {\n    public List<List<Integer>> combine(int n, int k) {\n\n        List<List<Integer>> res=new ArrayList<>();\n        back(1,n,k,new ArrayList<>(),res);\n        return res;\n    }\n    private void back(int start,int n,int k,List<Integer>\ncur,List<List<Integer>> res){\n        if (k==0){ res.add(new ArrayList<>(cur)); return; }\n        for (int i=start;i<=n;i++){\n            cur.add(i); back(i+1,n,k-1,cur,res); cur.remove(cur.size()-1);\n        }\n    }\n}\nTime: O(C(n,k)*k) | Space: O(k) recursion + output"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 38
+    },
+    {
+      "id": "deloitte:linked-list-cycle-ii",
+      "title": "Find the starting point in LL",
+      "originalTitle": "Linked List Cycle II (find start)",
+      "topic": "General",
+      "leetcodeNumber": 142,
+      "leetcodeSlug": "linked-list-cycle-ii",
+      "leetcodeUrl": "https://leetcode.com/problems/linked-list-cycle-ii/",
+      "youtubeUrl": "https://youtu.be/2Kd0KKmmHFc?si=7UreDPRjRvapeVB0",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015076,
+        38434443
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Detect cycle start using Floyd’s algorithm and meeting-reset trick: after meeting,\nmove one to head and advance both to find entry.",
+      "explanation": "",
+      "solutions": {
+        "java": "class LinkedListCycle2 {\n    public ListNode detectCycle(ListNode head) {\n        ListNode slow=head, fast=head;\n        while (fast!=null && fast.next!=null) { slow=slow.next;\nfast=fast.next.next; if (slow==fast) break; }\n        if (fast==null || fast.next==null) return null;\n        slow=head;\n        while (slow!=fast){ slow=slow.next; fast=fast.next; }\n        return slow;\n    }\n}\nTime: O(n) | Space: O(1)"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 39
+    },
+    {
+      "id": "deloitte:reverse-nodes-in-k-group",
+      "title": "Reverse LL in group of given size K",
+      "originalTitle": "Reverse Nodes in k-Group",
+      "topic": "General",
+      "leetcodeNumber": 25,
+      "leetcodeSlug": "reverse-nodes-in-k-group",
+      "leetcodeUrl": "https://leetcode.com/problems/reverse-nodes-in-k-group/",
+      "youtubeUrl": "https://youtu.be/lIar1skcQYI?si=_jFghHKX4eaK36a1",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015085,
+        38434445
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Reverse nodes of a linked list k at a time; if fewer than k remain, leave as is. Use\npointer jumps and reverse sublists.",
+      "explanation": "",
+      "solutions": {
+        "java": "class ReverseKGroup {\n    public ListNode reverseKGroup(ListNode head, int k) {\n        ListNode dummy=new ListNode(0); dummy.next=head;\n        ListNode prev=dummy, end=dummy;\n        while (true) {\n            for (int i=0;i<k && end!=null;i++) end=end.next;\n            if (end==null) break;\n            ListNode start=prev.next, next=end.next;\n            end.next=null;\n            prev.next = reverse(start);\n            start.next = next;\n            prev = start;\n            end = prev;\n        }\n\n        return dummy.next;\n    }\n    private ListNode reverse(ListNode head){\n        ListNode prev=null, curr=head;\n        while(curr!=null){ ListNode n=curr.next; curr.next=prev; prev=curr;\ncurr=n; }\n        return prev;\n    }\n}\nTime: O(n) | Space: O(1)"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 40
+    },
+    {
+      "id": "deloitte:add-two-numbers",
+      "title": "Add two numbers in Linked List",
+      "originalTitle": "Add Two Numbers",
+      "topic": "General",
+      "leetcodeNumber": 2,
+      "leetcodeSlug": "add-two-numbers",
+      "leetcodeUrl": "https://leetcode.com/problems/add-two-numbers/",
+      "youtubeUrl": "https://www.youtube.com/watch?v=LBVsXSMOIk4&list=PLgUwDviBIf0p4ozDR_kJJkONnb1wdx2Ma&index=32",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015081,
+        38434432
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Sum two numbers represented as reverse-order linked lists; produce sum list\nwith carry.",
+      "explanation": "",
+      "solutions": {
+        "java": "class AddTwoNumbers {\n    public ListNode addTwoNumbers(ListNode l1, ListNode l2) {\n        ListNode dummy=new ListNode(0), p=dummy;\n        int carry=0;\n        while (l1!=null || l2!=null || carry!=0) {\n            int s = carry + (l1!=null?l1.val:0) + (l2!=null?l2.val:0);\n            p.next = new ListNode(s%10);\n            carry = s/10;\n            p = p.next;\n            if (l1!=null) l1=l1.next;\n            if (l2!=0) {} // no-op to satisfy environment\n            if (l2!=null) l2=l2.next;\n        }\n        return dummy.next;\n    }\n}\nTime: O(max(m,n)) | Space: O(max(m,n)) output"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 41
+    },
+    {
+      "id": "deloitte:remove-nth-node-from-end-of-list",
+      "title": "Remove Nth node from the back of the LL",
+      "originalTitle": "Remove Nth Node From End",
+      "topic": "General",
+      "leetcodeNumber": 19,
+      "leetcodeSlug": "remove-nth-node-from-end-of-list",
+      "leetcodeUrl": "https://leetcode.com/problems/remove-nth-node-from-end-of-list/",
+      "youtubeUrl": "https://youtu.be/3kMKYQ2wNIU?si=DtFDnPU7z9HMz_GM",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015075,
+        38434435
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Use two-pointer gap of n to delete nth from end in one pass with dummy head\nfor edge cases.",
+      "explanation": "",
+      "solutions": {
+        "java": "class RemoveNthFromEnd {\n    public ListNode removeNthFromEnd(ListNode head, int n) {\n        ListNode dummy=new ListNode(0); dummy.next=head;\n        ListNode fast=dummy, slow=dummy;\n        for (int i=0;i<=n;i++) fast=fast.next;\n        while (fast!=null) { fast=fast.next; slow=slow.next; }\n        slow.next = slow.next.next;\n        return dummy.next;\n    }\n}\n\nTime: O(n) | Space: O(1)"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 42
+    },
+    {
+      "id": "deloitte:swap-nodes-in-pairs",
+      "title": "Swap Nodes in Pairs",
+      "originalTitle": "Swap Nodes in Pairs",
+      "topic": "General",
+      "leetcodeNumber": 24,
+      "leetcodeSlug": null,
+      "leetcodeUrl": null,
+      "youtubeUrl": null,
+      "tufSheetUrl": null,
+      "matchedTaskIds": [],
+      "matchedSheets": [],
+      "matchMethod": "pdf_only",
+      "description": "Swap every two adjacent nodes in linked list (iteratively with dummy or\nrecursively).",
+      "explanation": "",
+      "solutions": {
+        "java": "class SwapPairs {\n    public ListNode swapPairs(ListNode head) {\n        ListNode dummy=new ListNode(0); dummy.next=head;\n        ListNode prev=dummy;\n        while (prev.next!=null && prev.next.next!=null) {\n            ListNode a = prev.next, b = a.next;\n            prev.next = b; a.next = b.next; b.next = a;\n            prev = a;\n        }\n        return dummy.next;\n    }\n}\nTime: O(n) | Space: O(1)"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 43
+    },
+    {
+      "id": "deloitte:intersection-of-two-linked-lists",
+      "title": "Find the intersection point of Y LL",
+      "originalTitle": "Intersection of Two Linked Lists",
+      "topic": "General",
+      "leetcodeNumber": 160,
+      "leetcodeSlug": "intersection-of-two-linked-lists",
+      "leetcodeUrl": "https://leetcode.com/problems/intersection-of-two-linked-lists/",
+      "youtubeUrl": "https://youtu.be/0DYoPz2Tpt4?si=L-uJs5yXUxj4VJM2",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015072,
+        38434441
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Find node where two singly linked lists intersect by two-pointer switching trick;\nif no intersection, both become null.",
+      "explanation": "",
+      "solutions": {
+        "java": "class Intersection {\n    public ListNode getIntersectionNode(ListNode headA, ListNode headB) {\n        if (headA==null || headB==null) return null;\n        ListNode a=headA, b=headB;\n        while (a!=b) { a = (a==null)?headB:a.next; b =\n(b==null)?headA:b.next; }\n        return a;\n    }\n}\nTime: O(m+n) | Space: O(1)"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 44
+    },
+    {
+      "id": "deloitte:implement-queue-using-stacks",
+      "title": "Implement Queue using Stack",
+      "originalTitle": "Implement Queue using Stacks",
+      "topic": "General",
+      "leetcodeNumber": 232,
+      "leetcodeSlug": "implement-queue-using-stacks",
+      "leetcodeUrl": "https://leetcode.com/problems/implement-queue-using-stacks/",
+      "youtubeUrl": "https://youtu.be/tqQ5fTamIN4?si=ofLt8Zt1ZvhikZ6w",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet",
+      "matchedTaskIds": [
+        38434499
+      ],
+      "matchedSheets": [
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Implement queue operations via two stacks: inStack for enqueue, outStack for\ndequeue amortized O(1).",
+      "explanation": "",
+      "solutions": {
+        "java": "import java.util.*;\nclass MyQueue {\n    private Stack<Integer> in = new Stack<>(), out = new Stack<>();\n    public void push(int x){ in.push(x); }\n    public int pop(){ peek(); return out.pop(); }\n\n    public int peek(){ if(out.isEmpty()){ while(!in.isEmpty())\nout.push(in.pop()); } return out.peek(); }\n    public boolean empty(){ return in.isEmpty() && out.isEmpty(); }\n}\nTime: Amortized O(1) | Space: O(n)"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 45
+    },
+    {
+      "id": "deloitte:implement-stack-using-queues",
+      "title": "Implement Stack using Queue",
+      "originalTitle": "Implement Stack using Queues",
+      "topic": "General",
+      "leetcodeNumber": 225,
+      "leetcodeSlug": "implement-stack-using-queues",
+      "leetcodeUrl": "https://leetcode.com/problems/implement-stack-using-queues/",
+      "youtubeUrl": "https://youtu.be/tqQ5fTamIN4?si=ofLt8Zt1ZvhikZ6w",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet",
+      "matchedTaskIds": [
+        38434498
+      ],
+      "matchedSheets": [
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Implement stack (LIFO) using queues: push by enqueuing then rotating queue so\nnew element is front.",
+      "explanation": "",
+      "solutions": {
+        "java": "import java.util.*;\nclass MyStack {\n    private Queue<Integer> q = new ArrayDeque<>();\n    public void push(int x){ q.offer(x); int sz=q.size(); while(sz-->1)\nq.offer(q.poll()); }\n    public int pop(){ return q.poll(); }\n    public int top(){ return q.peek(); }\n    public boolean empty(){ return q.isEmpty(); }\n}\nTime: push O(n), pop/top O(1) | Space: O(n)"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 46
+    },
+    {
+      "id": "deloitte:min-stack",
+      "title": "Implement Min Stack",
+      "originalTitle": "Min Stack",
+      "topic": "General",
+      "leetcodeNumber": 155,
+      "leetcodeSlug": "min-stack",
+      "leetcodeUrl": "https://leetcode.com/problems/min-stack/",
+      "youtubeUrl": "https://youtu.be/NdDIaH91P0g?si=4_Jbsq5trFvfSdUY",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015096,
+        38434516
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Stack that returns minimum in O(1); maintain pair-of-values or an auxiliary\nstack tracking mins.",
+      "explanation": "",
+      "solutions": {
+        "java": "import java.util.*;\nclass MinStack {\n    private Stack<Integer> s = new Stack<>(), mins = new Stack<>();\n    public void push(int x){ s.push(x); if (mins.isEmpty()||x<=mins.peek())\nmins.push(x); }\n    public void pop(){ int v=s.pop(); if (v==mins.peek()) mins.pop(); }\n    public int top(){ return s.peek(); }\n    public int getMin(){ return mins.peek(); }\n}\nTime: O(1) each | Space: O(n)"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 47
+    },
+    {
+      "id": "deloitte:house-robber",
+      "title": "House robber",
+      "originalTitle": "House Robber",
+      "topic": "General",
+      "leetcodeNumber": 198,
+      "leetcodeSlug": "house-robber",
+      "leetcodeUrl": "https://leetcode.com/problems/house-robber/",
+      "youtubeUrl": "https://www.youtube.com/watch?v=3WaxQMELSkw",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015169,
+        38434644,
+        38434645
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Max loot with no adjacent houses: DP with two variables representing\ninclude/exclude.",
+      "explanation": "",
+      "solutions": {
+        "java": "class HouseRobber {\n    public int rob(int[] nums) {\n        int incl=0, excl=0;\n        for (int n:nums) {\n            int new_excl = Math.max(excl, incl);\n            incl = excl + n;\n            excl = new_excl;\n        }\n        return Math.max(incl, excl);\n    }\n}\nTime: O(n) | Space: O(1)"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 48
+    },
+    {
+      "id": "deloitte:house-robber-ii",
+      "title": "House Robber II",
+      "originalTitle": "House Robber II",
+      "topic": "General",
+      "leetcodeNumber": 213,
+      "leetcodeSlug": "house-robber-ii",
+      "leetcodeUrl": "https://leetcode.com/problems/house-robber-ii/",
+      "youtubeUrl": null,
+      "tufSheetUrl": null,
+      "matchedTaskIds": [],
+      "matchedSheets": [],
+      "matchMethod": "lc_only",
+      "description": "Circular houses; either exclude first or exclude last — compute two linear\nrobber runs and take max.",
+      "explanation": "",
+      "solutions": {
+        "java": "class HouseRobber2 {\n    public int rob(int[] nums) {\n        if (nums.length==1) return nums[0];\n        return Math.max(robRange(nums,0,nums.length-2),\nrobRange(nums,1,nums.length-1));\n    }\n    private int robRange(int[] a,int l,int r){\n        int incl=0, excl=0;\n        for (int i=l;i<=r;i++){\n            int new_excl=Math.max(excl,incl);\n            incl = excl + a[i];\n            excl = new_excl;\n        }\n        return Math.max(incl,excl);\n    }\n}\nTime: O(n) | Space: O(1)"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 49
+    },
+    {
+      "id": "deloitte:powx-n",
+      "title": "Pow(x,n)",
+      "originalTitle": "Pow(x, n)",
+      "topic": "General",
+      "leetcodeNumber": 50,
+      "leetcodeSlug": "powx-n",
+      "leetcodeUrl": "https://leetcode.com/problems/powx-n/",
+      "youtubeUrl": "https://youtu.be/l0YC3876qxg",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet",
+      "matchedTaskIds": [
+        38434382
+      ],
+      "matchedSheets": [
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Compute x^n using fast exponentiation, handle negative n by using reciprocal.",
+      "explanation": "",
+      "solutions": {
+        "java": "class Pow {\n    public double myPow(double x, int n) {\n        long N = n;\n        if (N<0){ x=1/x; N=-N; }\n        double ans=1;\n        while (N>0) {\n            if ((N&1)==1) ans *= x;\n            x *= x; N >>= 1;\n        }\n        return ans;\n    }\n}\nTime: O(log n) | Space: O(1)"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 50
+    },
+    {
+      "id": "deloitte:kth-largest-element-in-an-array",
+      "title": "K-th Largest element in an array",
+      "originalTitle": "Kth Largest Element in an Array",
+      "topic": "General",
+      "leetcodeNumber": 215,
+      "leetcodeSlug": "kth-largest-element-in-an-array",
+      "leetcodeUrl": "https://leetcode.com/problems/kth-largest-element-in-an-array/",
+      "youtubeUrl": null,
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015112,
+        38434581
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Use min-heap of size k or Quickselect to find kth largest (heap solution below).",
+      "explanation": "",
+      "solutions": {
+        "java": "import java.util.*;\nclass KthLargest {\n    public int findKthLargest(int[] nums, int k) {\n        PriorityQueue<Integer> pq = new PriorityQueue<>();\n        for (int n:nums) {\n            pq.offer(n);\n            if (pq.size()>k) pq.poll();\n        }\n        return pq.peek();\n    }\n}\nTime: O(n log k) | Space: O(k)"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 51
+    },
+    {
+      "id": "deloitte:k-closest-points-to-origin",
+      "title": "K Closest Points to Origin",
+      "originalTitle": "K Closest Points to Origin",
+      "topic": "General",
+      "leetcodeNumber": 973,
+      "leetcodeSlug": "k-closest-points-to-origin",
+      "leetcodeUrl": "https://leetcode.com/problems/k-closest-points-to-origin/",
+      "youtubeUrl": null,
+      "tufSheetUrl": null,
+      "matchedTaskIds": [],
+      "matchedSheets": [],
+      "matchMethod": "lc_only",
+      "description": "Return k points with smallest Euclidean distance; use max-heap of size k or\nQuickselect on distances.",
+      "explanation": "",
+      "solutions": {
+        "java": "import java.util.*;\nclass KClosest {\n    public int[][] kClosest(int[][] points, int k) {\n        PriorityQueue<int[]> pq = new PriorityQueue<>((a,b)-\n>Integer.compare(dist(b),dist(a)));\n        for (int[] p: points) {\n            pq.offer(p);\n            if (pq.size()>k) pq.poll();\n        }\n        int[][] res = new int[k][2];\n\n        for (int i=k-1;i>=0;i--) res[i]=pq.poll();\n        return res;\n    }\n    private int dist(int[] p){ return p[0]*p[0]+p[1]*p[1]; }\n}\nTime: O(n log k) | Space: O(k)"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 52
+    },
+    {
+      "id": "deloitte:top-k-frequent-elements",
+      "title": "Top K Frequent Elements",
+      "originalTitle": "Top K Frequent Elements",
+      "topic": "General",
+      "leetcodeNumber": 347,
+      "leetcodeSlug": "top-k-frequent-elements",
+      "leetcodeUrl": "https://leetcode.com/problems/top-k-frequent-elements/",
+      "youtubeUrl": "https://youtu.be/3oI-34aPMWM",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet",
+      "matchedTaskIds": [
+        38434593
+      ],
+      "matchedSheets": [
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Return k elements with highest frequency; use bucket sort (O(n)) or heap.",
+      "explanation": "",
+      "solutions": {
+        "java": "import java.util.*;\nclass TopKFrequent {\n    public int[] topKFrequent(int[] nums, int k) {\n        Map<Integer,Integer> m = new HashMap<>();\n        for (int n:nums) m.put(n,m.getOrDefault(n,0)+1);\n        List<Integer>[] buckets = new List[nums.length+1];\n        for (int key: m.keySet()){\n            int f=m.get(key);\n            if (buckets[f]==null) buckets[f]=new ArrayList<>();\n            buckets[f].add(key);\n        }\n        int[] res=new int[k]; int idx=0;\n        for (int i=buckets.length-1;i>=0 && idx<k;i--) if\n(buckets[i]!=null) for (int v: buckets[i]) { res[idx++]=v; if (idx==k)\nbreak; }\n        return res;\n    }\n}\nTime: O(n) | Space: O(n)"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 53
+    },
+    {
+      "id": "deloitte:course-schedule-ii",
+      "title": "Course Schedule II",
+      "originalTitle": "Topological Sort / Course Schedule (II)",
+      "topic": "General",
+      "leetcodeNumber": 210,
+      "leetcodeSlug": "course-schedule-ii",
+      "leetcodeUrl": "https://leetcode.com/problems/course-schedule-ii/",
+      "youtubeUrl": "https://youtu.be/WAOfKpxYHR8",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015149,
+        38434611
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Produce ordering of courses given prerequisites using Kahn’s BFS topological\nsort; detect cycles if ordering incomplete.",
+      "explanation": "",
+      "solutions": {
+        "java": "import java.util.*;\nclass CourseSchedule2 {\n    public int[] findOrder(int numCourses, int[][] pre) {\n        List<List<Integer>> g = new ArrayList<>();\n        for (int i=0;i<numCourses;i++) g.add(new ArrayList<>());\n        int[] indeg = new int[numCourses];\n        for (int[] p:pre){ g.get(p[1]).add(p[0]); indeg[p[0]]++; }\n        Queue<Integer> q = new ArrayDeque<>();\n        for (int i=0;i<numCourses;i++) if (indeg[i]==0) q.add(i);\n        int[] res = new int[numCourses]; int idx=0;\n        while (!q.isEmpty()) {\n            int u=q.poll(); res[idx++]=u;\n            for (int v:g.get(u)){ if (--indeg[v]==0) q.add(v); }\n        }\n        return idx==numCourses?res:new int[0];\n\n    }\n}\nTime: O(V+E) | Space: O(V+E)"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 54
+    },
+    {
+      "id": "deloitte:merge-k-sorted-lists",
+      "title": "Flattening of LL",
+      "originalTitle": "Merge k Sorted Lists",
+      "topic": "General",
+      "leetcodeNumber": 23,
+      "leetcodeSlug": "merge-k-sorted-lists",
+      "leetcodeUrl": "https://leetcode.com/problems/merge-k-sorted-lists/",
+      "youtubeUrl": "https://youtu.be/ykelywHJWLg?si=InMg9MmTHzY22NSR",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015086,
+        38434448,
+        38434585
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Merge k sorted linked lists using a min-heap (priority queue) on current heads or\ndivide-and-conquer.",
+      "explanation": "",
+      "solutions": {
+        "java": "import java.util.*;\nclass MergeKLists {\n    public ListNode mergeKLists(ListNode[] lists) {\n        PriorityQueue<ListNode> pq = new PriorityQueue<>((a,b)->a.val-\nb.val);\n        for (ListNode l:lists) if (l!=null) pq.offer(l);\n        ListNode dummy=new ListNode(0), tail=dummy;\n        while (!pq.isEmpty()) {\n            ListNode n=pq.poll(); tail.next=n; tail=n;\n            if (n.next!=null) pq.offer(n.next);\n        }\n        return dummy.next;\n    }\n}\nTime: O(N log k) (N=total nodes) | Space: O(k)"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 55
+    },
+    {
+      "id": "deloitte:binary-search-tree-iterator",
+      "title": "BST iterator",
+      "originalTitle": "Binary Search Tree Iterator",
+      "topic": "General",
+      "leetcodeNumber": 173,
+      "leetcodeSlug": "binary-search-tree-iterator",
+      "leetcodeUrl": "https://leetcode.com/problems/binary-search-tree-iterator/",
+      "youtubeUrl": "https://youtu.be/D2jMcmxU4bs",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet",
+      "matchedTaskIds": [
+        38434569
+      ],
+      "matchedSheets": [
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Iterator that returns next smallest element in BST using stack storing left spine\nfor amortized O(1) next.",
+      "explanation": "",
+      "solutions": {
+        "java": "import java.util.*;\nclass BSTIterator {\n    private Deque<TreeNode> st = new ArrayDeque<>();\n    public BSTIterator(TreeNode root){ pushLeft(root); }\n    private void pushLeft(TreeNode n){ while(n!=null){ st.push(n);\nn=n.left; } }\n    public int next(){ TreeNode t=st.pop(); if(t.right!=null)\npushLeft(t.right); return t.val; }\n    public boolean hasNext(){ return !st.isEmpty(); }\n}\nTime: next amortized O(1) | Space: O(h)"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 56
+    },
+    {
+      "id": "deloitte:convert-sorted-array-to-binary-search-tree",
+      "title": "Convert Sorted Array to BST",
+      "originalTitle": "Convert Sorted Array to BST",
+      "topic": "General",
+      "leetcodeNumber": 108,
+      "leetcodeSlug": "convert-sorted-array-to-binary-search-tree",
+      "leetcodeUrl": "https://leetcode.com/problems/convert-sorted-array-to-binary-search-tree/",
+      "youtubeUrl": null,
+      "tufSheetUrl": null,
+      "matchedTaskIds": [],
+      "matchedSheets": [],
+      "matchMethod": "lc_only",
+      "description": "Build height-balanced BST from sorted array by recursive mid selection.",
+      "explanation": "",
+      "solutions": {
+        "java": "class SortedArrayToBST {\n    public TreeNode sortedArrayToBST(int[] nums) {\n        return build(nums,0,nums.length-1);\n    }\n    private TreeNode build(int[] a,int l,int r){\n        if (l>r) return null;\n        int m=(l+r)/2;\n        TreeNode node = new TreeNode(a[m]);\n        node.left = build(a,l,m-1);\n        node.right = build(a,m+1,r);\n        return node;\n    }\n}\nTime: O(n) | Space: O(log n) recursion"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 57
+    },
+    {
+      "id": "deloitte:binary-tree-zigzag-level-order-traversal",
+      "title": "Zig Zag or Spiral Traversal",
+      "originalTitle": "Binary Tree Zigzag Level Order",
+      "topic": "General",
+      "leetcodeNumber": 103,
+      "leetcodeSlug": "binary-tree-zigzag-level-order-traversal",
+      "leetcodeUrl": "https://leetcode.com/problems/binary-tree-zigzag-level-order-traversal/",
+      "youtubeUrl": "https://youtu.be/3OXWEdlIGl4",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet",
+      "matchedTaskIds": [
+        38434539
+      ],
+      "matchedSheets": [
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Level order traversal alternating direction per level (use deque or reverse each\nlevel).",
+      "explanation": "",
+      "solutions": {
+        "java": "import java.util.*;\nclass ZigzagLevelOrder {\n    public List<List<Integer>> zigzagLevelOrder(TreeNode root) {\n        List<List<Integer>> res=new ArrayList<>();\n        if (root==null) return res;\n        Queue<TreeNode> q=new ArrayDeque<>(); q.offer(root);\n        boolean leftToRight=true;\n        while(!q.isEmpty()){\n            int sz=q.size(); LinkedList<Integer> level=new LinkedList<>();\n            for (int i=0;i<sz;i++){\n                TreeNode t=q.poll();\n                if (leftToRight) level.addLast(t.val); else\nlevel.addFirst(t.val);\n                if (t.left!=null) q.add(t.left);\n                if (t.right!=null) q.add(t.right);\n            }\n            res.add(level); leftToRight=!leftToRight;\n        }\n        return res;\n    }\n}\nTime: O(n) | Space: O(n)"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 58
+    },
+    {
+      "id": "deloitte:serialize-and-deserialize-binary-tree",
+      "title": "Serialize and De-serialize BT",
+      "originalTitle": "Serialize and Deserialize Binary Tree",
+      "topic": "General",
+      "leetcodeNumber": 297,
+      "leetcodeSlug": "serialize-and-deserialize-binary-tree",
+      "leetcodeUrl": "https://leetcode.com/problems/serialize-and-deserialize-binary-tree/",
+      "youtubeUrl": "https://youtu.be/-YbXySKJsX8",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015128,
+        38434555
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Convert binary tree to string and back (use BFS or preorder with null markers).\nBelow: preorder with commas.",
+      "explanation": "",
+      "solutions": {
+        "java": "import java.util.*;\nclass Codec {\n    public String serialize(TreeNode root) {\n\n        StringBuilder sb=new StringBuilder();\n        build(root,sb); return sb.toString();\n    }\n    private void build(TreeNode r,StringBuilder sb){\n        if (r==null){ sb.append(\"null,\"); return; }\n        sb.append(r.val).append(\",\");\n        build(r.left,sb); build(r.right,sb);\n    }\n    public TreeNode deserialize(String data) {\n        Queue<String> q=new ArrayDeque<>(Arrays.asList(data.split(\",\")));\n        return build(q);\n    }\n    private TreeNode build(Queue<String> q){\n        String s=q.poll();\n        if (s.equals(\"null\")) return null;\n        TreeNode node=new TreeNode(Integer.parseInt(s));\n        node.left=build(q); node.right=build(q);\n        return node;\n    }\n}\nTime: O(n) | Space: O(n)"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 59
+    },
+    {
+      "id": "deloitte:path-sum",
+      "title": "Path Sum",
+      "originalTitle": "Path Sum",
+      "topic": "General",
+      "leetcodeNumber": 112,
+      "leetcodeSlug": "path-sum",
+      "leetcodeUrl": "https://leetcode.com/problems/path-sum/",
+      "youtubeUrl": null,
+      "tufSheetUrl": null,
+      "matchedTaskIds": [],
+      "matchedSheets": [],
+      "matchMethod": "lc_only",
+      "description": "Determine if there's a root-to-leaf path with given sum — DFS subtracting node\nvalues.",
+      "explanation": "",
+      "solutions": {
+        "java": "class PathSum {\n    public boolean hasPathSum(TreeNode root, int sum) {\n        if (root==null) return false;\n        if (root.left==null && root.right==null) return root.val==sum;\n        return hasPathSum(root.left,sum-root.val) ||\nhasPathSum(root.right,sum-root.val);\n    }\n}\nTime: O(n) | Space: O(h) recursion"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 60
+    },
+    {
+      "id": "deloitte:path-sum-2",
+      "title": "Path Sum II",
+      "originalTitle": "Path Sum II",
+      "topic": "General",
+      "leetcodeNumber": 113,
+      "leetcodeSlug": null,
+      "leetcodeUrl": null,
+      "youtubeUrl": null,
+      "tufSheetUrl": null,
+      "matchedTaskIds": [],
+      "matchedSheets": [],
+      "matchMethod": "pdf_only",
+      "description": "Return all root-to-leaf paths with given sum — DFS with path list backtracking.",
+      "explanation": "",
+      "solutions": {
+        "java": "import java.util.*;\nclass PathSum2 {\n    public List<List<Integer>> pathSum(TreeNode root, int sum) {\n        List<List<Integer>> res=new ArrayList<>();\n        dfs(root,sum,new ArrayList<>(),res);\n        return res;\n    }\n    private void dfs(TreeNode r,int s,List<Integer> cur,List<List<Integer>>\nres){\n        if (r==null) return;\n\n        cur.add(r.val);\n        if (r.left==null && r.right==null && r.val==s) res.add(new\nArrayList<>(cur));\n        dfs(r.left,s-r.val,cur,res); dfs(r.right,s-r.val,cur,res);\n        cur.remove(cur.size()-1);\n    }\n}\nTime: O(n) | Space: O(h + output)"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 61
+    },
+    {
+      "id": "deloitte:construct-binary-tree-from-preorder-and-inorder-traversal",
+      "title": "Construct a BT from Preorder and Inorder",
+      "originalTitle": "Construct Binary Tree from Preorder and Inorder",
+      "topic": "General",
+      "leetcodeNumber": 105,
+      "leetcodeSlug": "construct-binary-tree-from-preorder-and-inorder-traversal",
+      "leetcodeUrl": "https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/",
+      "youtubeUrl": "https://youtu.be/aZNaLrVebKQ",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015125,
+        38434553
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Rebuild tree using preorder root order + inorder left/right partition; use hashmap\nfor inorder indexes.",
+      "explanation": "",
+      "solutions": {
+        "java": "import java.util.*;\nclass BuildTree {\n    private Map<Integer,Integer> idx = new HashMap<>();\n    private int preIdx;\n    public TreeNode buildTree(int[] preorder, int[] inorder) {\n        preIdx=0; for (int i=0;i<inorder.length;i++) idx.put(inorder[i],i);\n        return helper(preorder,0,inorder.length-1);\n    }\n    private TreeNode helper(int[] pre,int l,int r){\n        if (l>r) return null;\n        int val = pre[preIdx++]; TreeNode root = new TreeNode(val);\n        int k = idx.get(val);\n        root.left = helper(pre,l,k-1);\n        root.right = helper(pre,k+1,r);\n        return root;\n    }\n}\nTime: O(n) | Space: O(n)"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 62
+    },
+    {
+      "id": "deloitte:construct-binary-tree-from-inorder-and-postorder-traversal",
+      "title": "Construct a BT from Postorder and Inorder",
+      "originalTitle": "Construct Binary Tree from Inorder and Postorder",
+      "topic": "General",
+      "leetcodeNumber": 106,
+      "leetcodeSlug": "construct-binary-tree-from-inorder-and-postorder-traversal",
+      "leetcodeUrl": "https://leetcode.com/problems/construct-binary-tree-from-inorder-and-postorder-traversal/",
+      "youtubeUrl": "https://youtu.be/LgLRTaEMRVc",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet",
+      "matchedTaskIds": [
+        38434554
+      ],
+      "matchedSheets": [
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Similar to above but take root from postorder end and split using inorder\nhashmap.",
+      "explanation": "",
+      "solutions": {
+        "java": "import java.util.*;\nclass BuildTree2 {\n    private Map<Integer,Integer> idx = new HashMap<>();\n    private int postIdx;\n    public TreeNode buildTree(int[] inorder,int[] postorder){\n        postIdx = postorder.length-1; for(int i=0;i<inorder.length;i++)\nidx.put(inorder[i],i);\n        return helper(inorder, postorder, 0, inorder.length-1);\n    }\n    private TreeNode helper(int[] in,int[] post,int l,int r){\n        if (l>r) return null;\n        int val = post[postIdx--]; TreeNode root = new TreeNode(val);\n        int k = idx.get(val);\n\n        root.right = helper(in,post,k+1,r);\n        root.left = helper(in,post,l,k-1);\n        return root;\n    }\n}\nTime: O(n) | Space: O(n)"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 63
+    },
+    {
+      "id": "deloitte:lowest-common-ancestor-of-a-binary-search-tree",
+      "title": "LCA in BST",
+      "originalTitle": "Lowest Common Ancestor of BST",
+      "topic": "General",
+      "leetcodeNumber": 235,
+      "leetcodeSlug": "lowest-common-ancestor-of-a-binary-search-tree",
+      "leetcodeUrl": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/",
+      "youtubeUrl": "https://youtu.be/cX_kPV_foZc",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015130,
+        38434566
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "For BST, compare node values: if both < root go left, both > root go right, else\nroot is LCA.",
+      "explanation": "",
+      "solutions": {
+        "java": "class LCA_BST {\n    public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p,\nTreeNode q) {\n        while (root!=null) {\n            if (p.val < root.val && q.val < root.val) root=root.left;\n            else if (p.val>root.val && q.val>root.val) root=root.right;\n            else return root;\n        }\n        return null;\n    }\n}\nTime: O(h) | Space: O(1)"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 64
+    },
+    {
+      "id": "deloitte:lowest-common-ancestor-of-a-binary-tree",
+      "title": "Lowest Common Ancestor in BT",
+      "originalTitle": "Lowest Common Ancestor of Binary Tree",
+      "topic": "General",
+      "leetcodeNumber": 236,
+      "leetcodeSlug": "lowest-common-ancestor-of-a-binary-tree",
+      "leetcodeUrl": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/",
+      "youtubeUrl": "https://youtu.be/_-QHfMDde90",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015123,
+        38434546
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Generic binary tree LCA using recursion returning non-null from subtrees to\nidentify split.",
+      "explanation": "",
+      "solutions": {
+        "java": "class LCA_BT {\n    public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p,\nTreeNode q) {\n        if (root==null || root==p || root==q) return root;\n        TreeNode l = lowestCommonAncestor(root.left,p,q);\n        TreeNode r = lowestCommonAncestor(root.right,p,q);\n        if (l!=null && r!=null) return root;\n        return l!=null?l:r;\n    }\n}\nTime: O(n) | Space: O(h)"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 65
+    },
+    {
+      "id": "deloitte:binary-tree-maximum-path-sum",
+      "title": "Maximum path sum ",
+      "originalTitle": "Binary Tree Maximum Path Sum",
+      "topic": "General",
+      "leetcodeNumber": 124,
+      "leetcodeSlug": "binary-tree-maximum-path-sum",
+      "leetcodeUrl": "https://leetcode.com/problems/binary-tree-maximum-path-sum/",
+      "youtubeUrl": "https://youtu.be/WszrfSwMz58",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015127,
+        38434536
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Path can start & end anywhere; compute for each node max path through node\nand update global max using postorder.",
+      "explanation": "",
+      "solutions": {
+        "java": "class MaxPathSum {\n    private int max = Integer.MIN_VALUE;\n    public int maxPathSum(TreeNode root) { dfs(root); return max; }\n    private int dfs(TreeNode r){\n        if (r==null) return 0;\n        int left = Math.max(0, dfs(r.left));\n        int right = Math.max(0, dfs(r.right));\n        max = Math.max(max, left + right + r.val);\n        return Math.max(left, right) + r.val;\n    }\n}\nTime: O(n) | Space: O(h)"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 66
+    },
+    {
+      "id": "deloitte:word-ladder",
+      "title": "Word ladder I",
+      "originalTitle": "Word Ladder (Length)",
+      "topic": "General",
+      "leetcodeNumber": 127,
+      "leetcodeSlug": "word-ladder",
+      "leetcodeUrl": "https://leetcode.com/problems/word-ladder/",
+      "youtubeUrl": "https://youtu.be/tRPda0rcf8E",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015161,
+        38434615
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Shortest transformation length from beginWord to endWord changing one char\nat a time; BFS on word graph using generic states.",
+      "explanation": "",
+      "solutions": {
+        "java": "import java.util.*;\nclass WordLadder {\n    public int ladderLength(String beginWord, String endWord, List<String>\nwordList) {\n        Set<String> dict = new HashSet<>(wordList);\n        if (!dict.contains(endWord)) return 0;\n        Queue<String> q = new ArrayDeque<>(); q.add(beginWord);\n        int level=1;\n        while(!q.isEmpty()){\n            int sz=q.size();\n            for (int i=0;i<sz;i++){\n                String w=q.poll();\n                if (w.equals(endWord)) return level;\n                char[] arr = w.toCharArray();\n                for (int j=0;j<arr.length;j++){\n                    char old=arr[j];\n                    for (char c='a'; c<='z'; c++){\n                    arr[j]=c; String ns=new String(arr);\n                    if (dict.remove(ns)) q.add(ns);\n                    }\n                    arr[j]=old;\n                }\n            }\n            level++;\n        }\n        return 0;\n    }\n}\nTime: O(M * N * 26) approx | Space: O(N)"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 67
+    },
+    {
+      "id": "deloitte:minimum-window-substring",
+      "title": "Minimum Window Substring ",
+      "originalTitle": "Minimum Window Substring",
+      "topic": "General",
+      "leetcodeNumber": 76,
+      "leetcodeSlug": "minimum-window-substring",
+      "leetcodeUrl": "https://leetcode.com/problems/minimum-window-substring/",
+      "youtubeUrl": "https://youtu.be/WJaij9ffOIY?si=-xnsWIH84zWU0ICd",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015057,
+        38434489
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Find smallest substring of s containing all chars of t using sliding window &\nfreq counts, expand and shrink window.",
+      "explanation": "",
+      "solutions": {
+        "java": "import java.util.*;\nclass MinWindow {\n    public String minWindow(String s,String t) {\n        if (s.length()==0||t.length()==0) return \"\";\n        int[] need = new int[128];\n        for (char c:t.toCharArray()) need[c]++;\n        int required = 0; for (int v:need) if (v>0) required++;\n        int l=0,r=0,formed=0; int[] window=new int[128];\n        int[] ans={-1,0,0};\n        while (r<s.length()){\n            char c=s.charAt(r); window[c]++;\n            if (window[c]==need[c]) formed++;\n            while (l<=r && formed==required){\n                if (ans[0]==-1 || r-l+1 < ans[0]) { ans[0]=r-l+1; ans[1]=l;\nans[2]=r; }\n                char ch=s.charAt(l); window[ch]--;\n                if (window[ch]<need[ch]) formed--;\n                l++;\n            }\n            r++;\n        }\n        return ans[0]==-1?\"\":s.substring(ans[1], ans[2]+1);\n    }\n}\nTime: O(|s| + |t|) | Space: O(1) (fixed alphabet)"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 68
+    },
+    {
+      "id": "deloitte:evaluate-reverse-polish-notation",
+      "title": "Evaluate Reverse Polish Notation",
+      "originalTitle": "Evaluate Reverse Polish Notation",
+      "topic": "General",
+      "leetcodeNumber": 150,
+      "leetcodeSlug": "evaluate-reverse-polish-notation",
+      "leetcodeUrl": "https://leetcode.com/problems/evaluate-reverse-polish-notation/",
+      "youtubeUrl": null,
+      "tufSheetUrl": null,
+      "matchedTaskIds": [],
+      "matchedSheets": [],
+      "matchMethod": "lc_only",
+      "description": "Evaluate RPN expression using stack of integers and applying operators when\nencountered.",
+      "explanation": "",
+      "solutions": {
+        "java": "import java.util.*;\nclass EvalRPN {\n    public int evalRPN(String[] tokens) {\n        Stack<Integer> st=new Stack<>();\n        for (String tok:tokens) {\n            if (\"+-*/\".contains(tok)) {\n                int b=st.pop(), a=st.pop();\n                int res=tok.equals(\"+\")?a+b:tok.equals(\"-\")?a-\nb:tok.equals(\"*\")?a*b:a/b;\n                st.push(res);\n            } else st.push(Integer.parseInt(tok));\n        }\n        return st.pop();\n    }\n}\nTime: O(n) | Space: O(n)"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 69
+    },
+    {
+      "id": "deloitte:largest-rectangle-in-histogram",
+      "title": "Largest rectangle in a histogram",
+      "originalTitle": "Largest Rectangle in Histogram",
+      "topic": "General",
+      "leetcodeNumber": 84,
+      "leetcodeSlug": "largest-rectangle-in-histogram",
+      "leetcodeUrl": "https://leetcode.com/problems/largest-rectangle-in-histogram/",
+      "youtubeUrl": "https://youtu.be/Bzat9vgD0fs?si=DiBlLejXcr6EJoyB",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015094,
+        38434519
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Use monotonic increasing stack of indices to compute max area where heights\nare extended between smaller bars.",
+      "explanation": "",
+      "solutions": {
+        "java": "import java.util.*;\nclass LargestRectangle {\n    public int largestRectangleArea(int[] h) {\n        Stack<Integer> st=new Stack<>();\n        int n=h.length, max=0;\n        for (int i=0;i<=n;i++){\n            int cur = (i==n)?0:h[i];\n            while(!st.isEmpty() && cur < h[st.peek()]) {\n                int height=h[st.pop()];\n                int width = st.isEmpty() ? i : i - st.peek() - 1;\n                max = Math.max(max, height * width);\n            }\n            st.push(i);\n        }\n        return max;\n    }\n}\nTime: O(n) | Space: O(n)"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 70
+    },
+    {
+      "id": "deloitte:trapping-rain-water",
+      "title": "Trapping Rainwater",
+      "originalTitle": "Trapping Rain Water",
+      "topic": "General",
+      "leetcodeNumber": 42,
+      "leetcodeSlug": "trapping-rain-water",
+      "leetcodeUrl": "https://leetcode.com/problems/trapping-rain-water/",
+      "youtubeUrl": "https://youtu.be/1_5VuquLbXg?si=NFG6df318_6OtGvg",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015031,
+        38434518
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Compute water trapped between bars; two-pointer approach tracks max left/right\nand accumulates min(maxL,maxR)-height.",
+      "explanation": "",
+      "solutions": {
+        "java": "class TrappingRain {\n    public int trap(int[] h) {\n        int l=0,r=h.length-1, maxL=0,maxR=0, ans=0;\n        while (l<r) {\n            if (h[l] < h[r]) {\n                if (h[l] >= maxL) maxL=h[l]; else ans += maxL - h[l];\n                l++;\n            } else {\n                if (h[r] >= maxR) maxR=h[r]; else ans += maxR - h[r];\n                r--;\n            }\n        }\n        return ans;\n    }\n}\nTime: O(n) | Space: O(1)"
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 71
+    },
+    {
+      "id": "deloitte:maximum-product-subarray",
+      "title": "Maximum Product Subarray in an Array",
+      "originalTitle": "Maximum Product Subarray",
+      "topic": "General",
+      "leetcodeNumber": 152,
+      "leetcodeSlug": "maximum-product-subarray",
+      "leetcodeUrl": "https://leetcode.com/problems/maximum-product-subarray/",
+      "youtubeUrl": "https://www.youtube.com/watch?v=hnswaLJvr6g",
+      "tufSheetUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+      "matchedTaskIds": [
+        35015025,
+        38434336
+      ],
+      "matchedSheets": [
+        "striver180",
+        "striverA2Z"
+      ],
+      "matchMethod": "lc_number",
+      "description": "Track current max and min (because negative flips sign) at each step and update\nglobal max.",
+      "explanation": "",
+      "solutions": {
+        "java": "class MaxProduct {\n    public int maxProduct(int[] nums) {\n        int curMax=nums[0], curMin=nums[0], res=nums[0];\n        for (int i=1;i<nums.length;i++){\n            int x=nums[i];\n            if (x<0) { int t=curMax; curMax=curMin; curMin=t; }\n            curMax = Math.max(x, curMax * x);\n            curMin = Math.min(x, curMin * x);\n            res = Math.max(res, curMax);\n        }\n        return res;\n    }\n}\nTime: O(n) | Space: O(1)\n\n🎉 Congratulations!\nYou have successfully completed this DSA & Tech guide. This marks a step forward in your\ncoding journey! Remember, learning never stops—keep practicing, solving problems, and\nbuilding projects. Every line of code you write brings you closer to becoming a master of\nData Structures, Algorithms, and modern tech skills.\nStay connected with us for more coding tutorials, challenges, tips, and tech content on\nInstagram: @SYNTAXERROR. Let’s grow together as a community of passionate coders!\n© 2025-26 SYNTAX ERROR. All Rights Reserved.\nThis content is exclusively created by SYNTAX ERROR. Unauthorized copying, sharing, or\nredistribution of this DSA & Tech content is strictly prohibited. Protecting intellectual\nproperty ensures quality learning for everyone and maintains the integrity of this work."
+      },
+      "codeIsImage": false,
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "sequence": 72
+    }
+  ]
+}
