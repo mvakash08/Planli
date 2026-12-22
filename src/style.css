@@ -4721,3 +4721,571 @@ a:focus-visible {
 [data-theme='light'] .hint-item-body {
   color: #1e293b;
 }
+
+/* ── LEETCODE-STYLE HEADER TIMER (POPOVER + INLINE PILL) ─────────────────── */
+.detail-topbar-title {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.detail-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+.lc-timer-anchor {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.lc-timer-anchor.floating {
+  position: fixed;
+  top: 12px;
+  right: 16px;
+  z-index: 60;
+}
+
+@media (min-width: 960px) {
+  .lc-timer-anchor.floating {
+    top: 16px;
+    right: 24px;
+  }
+}
+
+.lc-timer-trigger {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-soft);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.lc-timer-trigger:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+.lc-timer-trigger.active {
+  color: #3b82f6;
+  background: rgba(59, 130, 246, 0.14);
+  border-color: rgba(59, 130, 246, 0.35);
+}
+
+.lc-timer-trigger.active.countdown {
+  color: #f59e0b;
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(245, 158, 11, 0.35);
+}
+
+.lc-trigger-dot {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #3b82f6;
+  box-shadow: 0 0 0 2px var(--bg-elevated);
+}
+
+.lc-trigger-dot.amber {
+  background: #f59e0b;
+}
+
+/* Chooser Popover */
+.lc-timer-popover {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 246px;
+  padding: 14px;
+  border-radius: 16px;
+  background: #1a1d2b;
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
+  z-index: 80;
+  display: grid;
+  gap: 12px;
+  animation: popIn 0.14s ease;
+}
+
+.lc-mode-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.lc-mode-card {
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 12px;
+  padding: 16px 8px 13px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  color: var(--muted);
+  opacity: 0.68;
+  transition: border-color 0.14s ease, background 0.14s ease, opacity 0.14s ease, color 0.14s ease;
+}
+
+.lc-mode-card:hover {
+  opacity: 0.92;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.lc-mode-card.selected {
+  opacity: 1;
+  color: var(--text);
+  border-color: rgba(255, 255, 255, 0.42);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.lc-mode-icon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+}
+
+.lc-mode-icon.blue {
+  color: #3b82f6;
+}
+
+.lc-mode-icon.amber {
+  color: #f59e0b;
+}
+
+.lc-mode-label {
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.lc-countdown-config {
+  display: grid;
+  gap: 8px;
+}
+
+.lc-countdown-presets,
+.lc-menu-presets {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.lc-preset-chip {
+  flex: 1;
+  min-width: 40px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-soft);
+  border-radius: 8px;
+  padding: 5px 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.12s ease, background 0.12s ease, color 0.12s ease;
+}
+
+.lc-preset-chip:hover {
+  background: rgba(255, 255, 255, 0.09);
+  color: var(--text);
+}
+
+.lc-preset-chip.active {
+  border-color: rgba(59, 130, 246, 0.55);
+  background: rgba(59, 130, 246, 0.18);
+  color: #93c5fd;
+}
+
+.lc-preset-chip.active.amber {
+  border-color: rgba(245, 158, 11, 0.55);
+  background: rgba(245, 158, 11, 0.18);
+  color: #fcd34d;
+}
+
+.lc-countdown-custom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.lc-countdown-custom input {
+  width: 72px;
+  padding: 5px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  text-align: center;
+}
+
+.lc-start-btn {
+  width: 100%;
+  height: 38px;
+  border: 0;
+  border-radius: 10px;
+  background: #f4f4f5;
+  color: #18181b;
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  cursor: pointer;
+  transition: opacity 0.14s ease, transform 0.1s ease;
+}
+
+.lc-start-btn:hover {
+  opacity: 0.92;
+}
+
+.lc-start-btn:active {
+  transform: scale(0.985);
+}
+
+/* Inline Running / Paused Pill */
+.lc-timer-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 34px;
+  padding: 3px 4px 3px 6px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+  flex: none;
+}
+
+.lc-timer-anchor.floating .lc-timer-pill {
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(14px);
+  background: rgba(22, 25, 38, 0.92);
+}
+
+.lc-pill-collapse,
+.lc-pill-play,
+.lc-pill-time,
+.lc-pill-sub-btn {
+  border: 0;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--muted);
+  transition: color 0.12s ease, background 0.12s ease;
+}
+
+.lc-pill-collapse,
+.lc-pill-play {
+  width: 24px;
+  height: 26px;
+  border-radius: 7px;
+}
+
+.lc-pill-collapse:hover,
+.lc-pill-play:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.lc-pill-time {
+  font: 600 13px 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+  padding: 0 6px;
+  height: 26px;
+  border-radius: 6px;
+  color: #9ca3af;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+}
+
+.lc-timer-pill.running.mode-stopwatch .lc-pill-time {
+  color: #3b82f6;
+}
+
+.lc-timer-pill.running.mode-countdown .lc-pill-time {
+  color: #f59e0b;
+}
+
+.lc-timer-pill.overtime .lc-pill-time {
+  color: #ef4444;
+}
+
+.lc-pill-group {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 2px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.lc-pill-sub-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  color: var(--text-soft);
+}
+
+.lc-pill-sub-btn:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.lc-pill-divider {
+  width: 1px;
+  height: 14px;
+  background: var(--border-strong);
+  margin: 0 1px;
+}
+
+/* More options dropdown */
+.lc-timer-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 210px;
+  padding: 6px;
+  border-radius: 13px;
+  background: #1a1d2b;
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+  z-index: 80;
+  display: grid;
+  gap: 2px;
+  animation: popIn 0.14s ease;
+}
+
+.lc-timer-menu-head {
+  padding: 6px 10px 8px;
+  display: grid;
+  gap: 2px;
+}
+
+.lc-timer-menu-head b {
+  font-size: 12.5px;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lc-timer-menu-head small {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.lc-timer-menu-sep {
+  height: 1px;
+  background: var(--border);
+  margin: 3px 4px;
+}
+
+.lc-timer-menu > button {
+  border: 0;
+  background: transparent;
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  color: var(--text-soft);
+  cursor: pointer;
+}
+
+.lc-timer-menu > button:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+}
+
+.lc-timer-menu > button.danger-item {
+  color: #f87171;
+}
+
+.lc-timer-menu > button.danger-item:hover {
+  background: rgba(239, 68, 68, 0.12);
+}
+
+.lc-menu-presets {
+  padding: 4px 8px 6px;
+}
+
+@media (max-width: 480px) {
+  .detail-topbar.timer-open .detail-topbar-title {
+    display: none;
+  }
+}
+
+/* Light Mode — exact crisp LeetCode light look */
+[data-theme='light'] .lc-timer-trigger {
+  background: #f0f1f4;
+  border-color: #e2e4ea;
+  color: #525866;
+}
+
+[data-theme='light'] .lc-timer-trigger:hover {
+  background: #e5e7ee;
+  color: #18181b;
+}
+
+[data-theme='light'] .lc-timer-trigger.active {
+  color: #1a8cff;
+  background: rgba(26, 140, 255, 0.12);
+  border-color: rgba(26, 140, 255, 0.3);
+}
+
+[data-theme='light'] .lc-timer-trigger.active.countdown {
+  color: #f59e0b;
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(245, 158, 11, 0.35);
+}
+
+[data-theme='light'] .lc-trigger-dot {
+  box-shadow: 0 0 0 2px #f0f1f4;
+}
+
+[data-theme='light'] .lc-timer-popover,
+[data-theme='light'] .lc-timer-menu {
+  background: #ffffff;
+  border-color: #e5e7eb;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+}
+
+[data-theme='light'] .lc-mode-card {
+  border-color: #e5e7eb;
+  background: #ffffff;
+  color: #6b7280;
+}
+
+[data-theme='light'] .lc-mode-card:hover {
+  background: #f8fafc;
+}
+
+[data-theme='light'] .lc-mode-card.selected {
+  color: #18181b;
+  border-color: #52525b;
+  background: #ffffff;
+}
+
+[data-theme='light'] .lc-mode-icon.blue {
+  color: #1a8cff;
+}
+
+[data-theme='light'] .lc-mode-icon.amber {
+  color: #ffa116;
+}
+
+[data-theme='light'] .lc-preset-chip {
+  background: #f4f5f7;
+  border-color: #e2e4ea;
+  color: #3f4450;
+}
+
+[data-theme='light'] .lc-preset-chip.active {
+  background: rgba(26, 140, 255, 0.12);
+  border-color: rgba(26, 140, 255, 0.45);
+  color: #0969da;
+}
+
+[data-theme='light'] .lc-preset-chip.active.amber {
+  background: rgba(255, 161, 22, 0.15);
+  border-color: rgba(255, 161, 22, 0.55);
+  color: #b45309;
+}
+
+[data-theme='light'] .lc-countdown-custom input {
+  background: #f8fafc;
+  border-color: #d1d5db;
+  color: #18181b;
+}
+
+[data-theme='light'] .lc-start-btn {
+  background: #262626;
+  color: #ffffff;
+}
+
+[data-theme='light'] .lc-timer-pill {
+  background: #f0f1f4;
+  border-color: #e5e7eb;
+  box-shadow: none;
+}
+
+[data-theme='light'] .lc-timer-anchor.floating .lc-timer-pill {
+  background: rgba(244, 245, 247, 0.96);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+}
+
+[data-theme='light'] .lc-pill-collapse,
+[data-theme='light'] .lc-pill-play {
+  color: #6b7280;
+}
+
+[data-theme='light'] .lc-pill-collapse:hover,
+[data-theme='light'] .lc-pill-play:hover {
+  color: #18181b;
+  background: rgba(15, 23, 42, 0.06);
+}
+
+[data-theme='light'] .lc-pill-time {
+  color: #525866;
+}
+
+[data-theme='light'] .lc-timer-pill.running.mode-stopwatch .lc-pill-time {
+  color: #1a8cff;
+}
+
+[data-theme='light'] .lc-timer-pill.running.mode-countdown .lc-pill-time {
+  color: #d97706;
+}
+
+[data-theme='light'] .lc-timer-pill.overtime .lc-pill-time {
+  color: #dc2626;
+}
+
+[data-theme='light'] .lc-pill-group {
+  background: #e4e6eb;
+}
+
+[data-theme='light'] .lc-pill-sub-btn {
+  color: #525866;
+}
+
+[data-theme='light'] .lc-pill-sub-btn:hover {
+  color: #18181b;
+  background: rgba(15, 23, 42, 0.08);
+}
+
+[data-theme='light'] .lc-pill-divider {
+  background: #cfd4dc;
+}
+
+[data-theme='light'] .lc-timer-menu > button:hover {
+  background: #f3f4f6;
+  color: #111827;
+}
+
+[data-theme='light'] .lc-timer-menu > button.danger-item {
+  color: #dc2626;
+}

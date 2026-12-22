@@ -87,6 +87,14 @@ export const fmtTimer = totalSeconds => {
   return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
 };
 
+export const fmtTimerHMS = totalSeconds => {
+  const s = Math.max(0, Math.floor(totalSeconds));
+  const hrs = Math.floor(s / 3600);
+  const mins = Math.floor((s % 3600) / 60);
+  const secs = s % 60;
+  return `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+};
+
 export const uid = () => crypto.randomUUID();
 
 export function createPlan(name = 'Striver 180', startDate = today(), hours = 2.2, sheetType = 'striver180') {

@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import TaskRow from './TaskRow';
 import DayTopicGroups from './DayTopicGroups';
+import TimerWidget from './TimerWidget';
 import {
   ArrowLeftIcon,
   CalendarIcon,
@@ -13,14 +14,12 @@ import {
   SearchIcon,
   SlidersIcon,
   TargetIcon,
-  TimerIcon,
 } from './Icons';
 import {
   fmtDate,
   fmtDayBadge,
   fmtHours,
   fmtShortDate,
-  fmtTimer,
   getSheetForPlan,
   today,
 } from '../lib/constants';
@@ -41,7 +40,12 @@ export default function PlanView({
   streakDays,
   timerEnabled,
   timerSession,
-  onToggleTimerChip,
+  timerDefaultMode,
+  onStartTimerSession,
+  onTimerToggleRun,
+  onTimerSwitchMode,
+  onTimerReset,
+  onTimerSaveAndClose,
   activeTimerKey,
   onStartTimer,
   revisionQuestions,
@@ -64,7 +68,7 @@ export default function PlanView({
   const [revSearch, setRevSearch] = useState('');
   const [revFilter, setRevFilter] = useState('all'); // 'all' | 'pending' | 'completed'
   const [menuOpen, setMenuOpen] = useState(false);
-  const [chipTick, setChipTick] = useState(0);
+  const [timerExpanded, setTimerExpanded] = useState(false);
   const menuRef = useRef(null);
 
   useEffect(() => {
@@ -75,28 +79,6 @@ export default function PlanView({
     document.addEventListener('mousedown', onClick);
     return () => document.removeEventListener('mousedown', onClick);
   }, [menuOpen]);
-
-  // Live ticking seconds right inside the Plan chip when timer is running
-  useEffect(() => {
-    if (!timerEnabled || !timerSession?.running) return;
-    const id = window.setInterval(() => setChipTick(t => t + 1), 1000);
-    return () => window.clearInterval(id);
-  }, [timerEnabled, timerSession?.running]);
-
-  void chipTick;
-
-  let chipTimeLabel = null;
-  if (timerEnabled && timerSession) {
-    const extra =
-      timerSession.running && timerSession.startedAt
-        ? Math.floor((Date.now() - timerSession.startedAt) / 1000)
-        : 0;
-    const elapsed = (timerSession.elapsedSeconds || 0) + Math.max(0, extra);
-    const targetSecs = Math.max(60, (timerSession.targetMinutes || 25) * 60);
-    const shown =
-      timerSession.mode === 'countdown' ? Math.max(0, targetSecs - elapsed) : elapsed;
-    chipTimeLabel = fmtTimer(shown);
-  }
 
   const sheet = getSheetForPlan(active);
   const todayStr = today();
@@ -129,40 +111,52 @@ export default function PlanView({
   return (
     <div className="screen plan-screen">
       {/* Top header */}
-      <header className="detail-topbar">
+      <header className={`detail-topbar ${timerExpanded ? 'timer-open' : ''}`}>
         <button type="button" className="icon-circle-btn" onClick={onBackHome} aria-label="Back to home">
           <ArrowLeftIcon size={18} />
         </button>
-        <h1>Plan Details</h1>
-        <div className="menu-anchor" ref={menuRef}>
-          <button
-            type="button"
-            className="icon-circle-btn"
-            onClick={() => setMenuOpen(v => !v)}
-            aria-label="More options"
-            aria-expanded={menuOpen}
-          >
-            ⋮
-          </button>
-          {menuOpen && (
-            <div className="dropdown-menu">
-              <button type="button" onClick={() => { setMenuOpen(false); onOpenSprintDrawer(); }}>
-                All Sprints ({staticSchedule.sprints.length})
-              </button>
-              <button type="button" onClick={() => { setMenuOpen(false); onOpenSync(); }}>
-                Sync LC / TUF
-              </button>
-              <button type="button" onClick={() => { setMenuOpen(false); onOpenAdjust(); }}>
-                Adjust Schedule
-              </button>
-              <button type="button" onClick={() => { setMenuOpen(false); onExportBackup(); }}>
-                Export Backup JSON
-              </button>
-              <button type="button" className="danger-item" onClick={() => { setMenuOpen(false); onRequestDeletePlan(); }}>
-                Delete Plan
-              </button>
-            </div>
-          )}
+        <h1 className="detail-topbar-title">Plan Details</h1>
+        <div className="detail-topbar-actions">
+          <TimerWidget
+            session={timerSession}
+            defaultMode={timerDefaultMode}
+            onExpandedChange={setTimerExpanded}
+            onStartSession={onStartTimerSession}
+            onToggleRun={onTimerToggleRun}
+            onSwitchMode={onTimerSwitchMode}
+            onReset={onTimerReset}
+            onSaveAndClose={onTimerSaveAndClose}
+          />
+          <div className="menu-anchor" ref={menuRef}>
+            <button
+              type="button"
+              className="icon-circle-btn"
+              onClick={() => setMenuOpen(v => !v)}
+              aria-label="More options"
+              aria-expanded={menuOpen}
+            >
+              ⋮
+            </button>
+            {menuOpen && (
+              <div className="dropdown-menu">
+                <button type="button" onClick={() => { setMenuOpen(false); onOpenSprintDrawer(); }}>
+                  All Sprints ({staticSchedule.sprints.length})
+                </button>
+                <button type="button" onClick={() => { setMenuOpen(false); onOpenSync(); }}>
+                  Sync LC / TUF
+                </button>
+                <button type="button" onClick={() => { setMenuOpen(false); onOpenAdjust(); }}>
+                  Adjust Schedule
+                </button>
+                <button type="button" onClick={() => { setMenuOpen(false); onExportBackup(); }}>
+                  Export Backup JSON
+                </button>
+                <button type="button" className="danger-item" onClick={() => { setMenuOpen(false); onRequestDeletePlan(); }}>
+                  Delete Plan
+                </button>
+              </div>
+            )}
+          </div>
         </div>
       </header>
 
@@ -223,28 +217,6 @@ export default function PlanView({
         >
           <RefreshIcon size={14} />
           <span>Sync LC / TUF</span>
-        </button>
-
-        <button
-          type="button"
-          className={`action-chip ${timerEnabled ? 'active-chip-indigo' : ''}`}
-          onClick={onToggleTimerChip}
-          title={
-            timerEnabled
-              ? timerSession?.running
-                ? 'Timer running — click to pause'
-                : 'Timer ready — click to start'
-              : 'Turn on live stopwatch timer'
-          }
-        >
-          <TimerIcon size={14} />
-          <span className={chipTimeLabel ? 'timer-chip-mono' : ''}>
-            {timerEnabled
-              ? chipTimeLabel
-                ? `${timerSession?.running ? '● ' : ''}${chipTimeLabel}`
-                : 'Start Timer'
-              : 'Timer: OFF'}
-          </span>
         </button>
 
         <button type="button" className="action-chip" onClick={onOpenAdjust}>

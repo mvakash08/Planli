@@ -366,38 +366,42 @@ function App() {
     });
   }
 
-  // Clicking the Timer chip in PlanDetails starts/pauses a live ticking clock immediately
-  function handleToggleTimerChip() {
-    if (!timerEnabled) {
-      setTimerEnabled(true);
-      setTimerSession({
-        key: 'session:general',
-        storeKey: null,
-        title: `${active?.name || 'Study'} Session`,
-        mode: 'stopwatch',
-        targetMinutes: 25,
-        elapsedSeconds: 0,
-        running: true,
-        startedAt: Date.now(),
-      });
-      notify('Timer started');
-      return;
-    }
-    if (!timerSession) {
-      setTimerSession({
-        key: 'session:general',
-        storeKey: null,
-        title: `${active?.name || 'Study'} Session`,
-        mode: 'stopwatch',
-        targetMinutes: 25,
-        elapsedSeconds: 0,
-        running: true,
-        startedAt: Date.now(),
-      });
-      notify('Timer started');
-      return;
-    }
-    handleTimerToggleRun();
+  // Starts a Stopwatch or Countdown session from the top-right LeetCode timer popover
+  function handleStartTimerSession(mode = 'stopwatch', targetMinutes = 25) {
+    const cleanMode = mode === 'countdown' ? 'countdown' : 'stopwatch';
+    const cleanMinutes = Math.min(240, Math.max(1, Math.round(Number(targetMinutes) || 25)));
+    if (!timerEnabled) setTimerEnabled(true);
+    setTimerDefaultMode(cleanMode);
+    setTimerSession({
+      key: 'session:general',
+      storeKey: null,
+      title: `${active?.name || 'Study'} Session`,
+      mode: cleanMode,
+      targetMinutes: cleanMinutes,
+      elapsedSeconds: 0,
+      running: true,
+      startedAt: Date.now(),
+    });
+  }
+
+  function handleTimerSwitchMode(mode, targetMinutes) {
+    const cleanMode = mode === 'countdown' ? 'countdown' : 'stopwatch';
+    setTimerDefaultMode(cleanMode);
+    setTimerSession(prev => {
+      if (!prev) return prev;
+      const nextMinutes =
+        targetMinutes !== undefined
+          ? Math.min(240, Math.max(1, Math.round(Number(targetMinutes) || 25)))
+          : prev.targetMinutes || 25;
+      const changedDuration = cleanMode === 'countdown' && nextMinutes !== prev.targetMinutes;
+      return {
+        ...prev,
+        mode: cleanMode,
+        targetMinutes: nextMinutes,
+        elapsedSeconds: changedDuration ? 0 : prev.elapsedSeconds,
+        startedAt: changedDuration ? (prev.running ? Date.now() : null) : prev.startedAt,
+      };
+    });
   }
 
   function handleTimerToggleRun() {
@@ -829,7 +833,7 @@ function App() {
     .reduce((sum, d) => sum + d.questions.filter(q => !completedSet.has(q.taskId)).length, 0);
 
   return (
-    <div className={`app-shell ${timerEnabled && timerSession ? 'has-timer-dock' : ''}`}>
+    <div className="app-shell">
       <BottomNav
         activeTab={activeTab}
         onSelect={tab => {
@@ -888,7 +892,12 @@ function App() {
             streakDays={streakInfo.streak}
             timerEnabled={timerEnabled}
             timerSession={timerSession}
-            onToggleTimerChip={handleToggleTimerChip}
+            timerDefaultMode={timerDefaultMode}
+            onStartTimerSession={handleStartTimerSession}
+            onTimerToggleRun={handleTimerToggleRun}
+            onTimerSwitchMode={handleTimerSwitchMode}
+            onTimerReset={handleTimerReset}
+            onTimerSaveAndClose={handleTimerSaveAndClose}
             activeTimerKey={timerSession?.key || null}
             onStartTimer={startTimerForQuestion}
             revisionQuestions={revisionQuestions}
@@ -961,14 +970,18 @@ function App() {
         )}
       </main>
 
-      <TimerWidget
-        enabled={timerEnabled}
-        session={timerSession}
-        onToggleRun={handleTimerToggleRun}
-        onSwitchMode={mode => setTimerSession(prev => (prev ? { ...prev, mode } : prev))}
-        onReset={handleTimerReset}
-        onSaveAndClose={handleTimerSaveAndClose}
-      />
+      {activeTab !== 'plan' && timerSession && (
+        <TimerWidget
+          floating
+          session={timerSession}
+          defaultMode={timerDefaultMode}
+          onStartSession={handleStartTimerSession}
+          onToggleRun={handleTimerToggleRun}
+          onSwitchMode={handleTimerSwitchMode}
+          onReset={handleTimerReset}
+          onSaveAndClose={handleTimerSaveAndClose}
+        />
+      )}
 
       {drawerState && (
         <QuestionDrawer
