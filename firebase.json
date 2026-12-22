@@ -9,10 +9,14 @@
         "**/node_modules/**"
       ],
       "rewrites": [
-        {
-          "source": "**",
-          "destination": "/index.html"
-        }
+        { "source": "/", "destination": "/index.html" },
+        { "source": "/login", "destination": "/index.html" },
+        { "source": "/signup", "destination": "/index.html" },
+        { "source": "/preview", "destination": "/index.html" },
+        { "source": "/about", "destination": "/index.html" },
+        { "source": "/contact", "destination": "/index.html" },
+        { "source": "/privacy", "destination": "/index.html" },
+        { "source": "/terms", "destination": "/index.html" }
       ]
     },
     {
@@ -24,10 +28,14 @@
         "**/node_modules/**"
       ],
       "rewrites": [
-        {
-          "source": "**",
-          "destination": "/index.html"
-        }
+        { "source": "/", "destination": "/index.html" },
+        { "source": "/login", "destination": "/index.html" },
+        { "source": "/signup", "destination": "/index.html" },
+        { "source": "/preview", "destination": "/index.html" },
+        { "source": "/about", "destination": "/index.html" },
+        { "source": "/contact", "destination": "/index.html" },
+        { "source": "/privacy", "destination": "/index.html" },
+        { "source": "/terms", "destination": "/index.html" }
       ]
     }
   ]

@@ -22,6 +22,15 @@ import {
 } from './lib/progressSync';
 import { findPdfDetailsForQuestion, getAllCompanySummaries } from './lib/companyLoader';
 import AuthScreen from './components/AuthScreen';
+import PreviewRoadmap from './components/PreviewRoadmap';
+import {
+  AboutPage,
+  ContactPage,
+  NotFoundPage,
+  PrivacyPolicyPage,
+  TermsPage,
+} from './components/InfoPages';
+import { initAnalytics, trackEvent, trackPageView } from './lib/analytics';
 import BottomNav from './components/BottomNav';
 import HomeView from './components/HomeView';
 import PlanView from './components/PlanView';
@@ -61,7 +70,15 @@ function saveJson(key, value) {
   }
 }
 
+const KNOWN_PUBLIC_PATHS = new Set(['/', '/login', '/signup', '/preview', '/about', '/contact', '/privacy', '/terms']);
+
+function normalizePath(pathname) {
+  const clean = (pathname || '/').replace(/\/+$/, '') || '/';
+  return clean;
+}
+
 function App() {
+  const [routePath, setRoutePath] = useState(() => normalizePath(window.location.pathname));
   const [user, setUser] = useState(undefined);
   const [plans, setPlans] = useState([]);
   const [activeId, setActiveId] = useState(null);
@@ -139,6 +156,28 @@ function App() {
   useEffect(() => {
     saveJson(TIMER_SESSION_KEY, timerSession);
   }, [timerSession]);
+
+  const navigate = useCallback(path => {
+    const next = normalizePath(path);
+    if (window.location.pathname !== next) {
+      window.history.pushState({}, '', next);
+    }
+    setRoutePath(next);
+    trackPageView(next);
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, []);
+
+  useEffect(() => {
+    initAnalytics();
+    trackPageView(normalizePath(window.location.pathname));
+    const onPop = () => {
+      const next = normalizePath(window.location.pathname);
+      setRoutePath(next);
+      trackPageView(next);
+    };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
 
   // ── Auth state listener ──────────────────────────────────────────────────
   useEffect(() => {
@@ -557,7 +596,9 @@ function App() {
     const defaultName = newPlanSheetType === 'striverA2Z' ? 'Striver A-Z' : 'Striver 180';
     const name = newPlanName.trim() || defaultName;
     const p = createPlan(name, newPlanStartDate || today(), newPlanHours, newPlanSheetType);
+    const wasFirstPlan = plans.length === 0;
     await savePlan(user.uid, p);
+    if (wasFirstPlan) trackEvent('first_plan_created', { sheet_type: p.sheetType });
     setPlans(prev => [...prev, p]);
     setActiveId(p.id);
     setShowNewPlan(false);
@@ -666,6 +707,43 @@ function App() {
     setActiveTab('home');
   }
 
+  // ── Public info & legal routes (accessible signed in or signed out) ──────
+  if (routePath === '/about') {
+    return <AboutPage onNavigate={navigate} />;
+  }
+  if (routePath === '/contact') {
+    return (
+      <>
+        <ContactPage onNavigate={navigate} onNotify={notify} />
+        {toast && <div className="toast" role="status">{toast}</div>}
+      </>
+    );
+  }
+  if (routePath === '/privacy') {
+    return <PrivacyPolicyPage onNavigate={navigate} />;
+  }
+  if (routePath === '/terms') {
+    return <TermsPage onNavigate={navigate} />;
+  }
+  if (!KNOWN_PUBLIC_PATHS.has(routePath)) {
+    return <NotFoundPage onNavigate={navigate} />;
+  }
+  if (routePath === '/preview') {
+    return (
+      <>
+        <PreviewRoadmap
+          onNavigate={navigate}
+          onStartSignup={() => {
+            trackEvent('signup_start', { source: 'preview' });
+            navigate(user ? '/' : '/signup');
+          }}
+          onNotify={notify}
+        />
+        {toast && <div className="toast" role="status">{toast}</div>}
+      </>
+    );
+  }
+
   // ── Auth & loading gates ─────────────────────────────────────────────────
   if (user === undefined) {
     return (
@@ -676,7 +754,18 @@ function App() {
     );
   }
   if (user === null) {
-    return <AuthScreen onAuth={u => setUser(u)} />;
+    return (
+      <AuthScreen
+        initialMode={routePath === '/login' ? 'login' : 'register'}
+        theme={theme}
+        onToggleTheme={() => setTheme(t => (t === 'light' ? 'dark' : 'light'))}
+        onAuth={u => {
+          setUser(u);
+          if (routePath === '/login' || routePath === '/signup') navigate('/');
+        }}
+        onNavigate={navigate}
+      />
+    );
   }
   if (loading) {
     return (
