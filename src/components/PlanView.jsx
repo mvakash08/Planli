@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import TaskRow from './TaskRow';
+import DayTopicGroups from './DayTopicGroups';
 import {
   ArrowLeftIcon,
   CalendarIcon,
@@ -401,31 +402,37 @@ export default function PlanView({
 
                   {isOpen && (
                     <div className="day-tasks-body">
-                      {dayQuestions.map(q => {
-                        const companies = getCompaniesForQuestion(q.taskId, q.leetcodeUrl);
-                        return (
-                          <TaskRow
-                            key={q.taskId}
-                            question={q}
-                            completed={completedSet.has(q.taskId)}
-                            revision={revisionSet.has(q.taskId)}
-                            noteOpen={noteTaskId === `task:${q.taskId}`}
-                            noteValue={active.notes?.[q.taskId] || ''}
-                            loggedMinutes={Math.round(Number(active.actualMinutes?.[q.taskId] || 0))}
-                            companies={companies}
-                            timerEnabled={timerEnabled}
-                            timerActive={activeTimerKey === `task:${q.taskId}`}
-                            sheetType={active.sheetType}
-                            onComplete={() => onToggleComplete(q.taskId)}
-                            onRevision={() => onToggleRevision(q.taskId)}
-                            onNoteToggle={() => onToggleNoteTask(`task:${q.taskId}`)}
-                            onSaveNote={text => onSaveNote(q.taskId, text)}
-                            onStartTimer={() => onStartTimer(`task:${q.taskId}`, q.taskId, q.title, q.estimatedMinutes)}
-                            onOpenCompany={onOpenCompany}
-                            onOpenDetails={() => onOpenQuestionDetails(q)}
-                          />
-                        );
-                      })}
+                      <DayTopicGroups
+                        dayDate={day.date}
+                        questions={dayQuestions}
+                        completedSet={completedSet}
+                        forceExpandAll={Boolean(qSearch)}
+                        renderQuestion={q => {
+                          const companies = getCompaniesForQuestion(q.taskId, q.leetcodeUrl);
+                          return (
+                            <TaskRow
+                              key={q.taskId}
+                              question={q}
+                              completed={completedSet.has(q.taskId)}
+                              revision={revisionSet.has(q.taskId)}
+                              noteOpen={noteTaskId === `task:${q.taskId}`}
+                              noteValue={active.notes?.[q.taskId] || ''}
+                              loggedMinutes={Math.round(Number(active.actualMinutes?.[q.taskId] || 0))}
+                              companies={companies}
+                              timerEnabled={timerEnabled}
+                              timerActive={activeTimerKey === `task:${q.taskId}`}
+                              sheetType={active.sheetType}
+                              onComplete={() => onToggleComplete(q.taskId)}
+                              onRevision={() => onToggleRevision(q.taskId)}
+                              onNoteToggle={() => onToggleNoteTask(`task:${q.taskId}`)}
+                              onSaveNote={text => onSaveNote(q.taskId, text)}
+                              onStartTimer={() => onStartTimer(`task:${q.taskId}`, q.taskId, q.title, q.estimatedMinutes)}
+                              onOpenCompany={onOpenCompany}
+                              onOpenDetails={() => onOpenQuestionDetails(q)}
+                            />
+                          );
+                        }}
+                      />
                     </div>
                   )}
                 </article>

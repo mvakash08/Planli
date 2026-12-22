@@ -125,3 +125,17 @@ test('companyIndex and lazy-loaded company datasets are valid and non-empty', as
     }
   }
 });
+
+test('striver180 and striverA2Z have full topic/subtopic labels and progressive hints for all items', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const hints = JSON.parse(await readFile(new URL('../src/data/hints.json', import.meta.url), 'utf8'));
+  for (const [label, dataset] of [['striver180', master.questions], ['striverA2Z', striverA2Z.questions]]) {
+    for (const q of dataset) {
+      assert.ok(q.topic && q.topic.length > 0, `Missing topic in ${label} for ${q.title}`);
+      assert.ok(q.subtopic && q.subtopic.length > 0, `Missing subtopic in ${label} for ${q.title}`);
+      const qHints = hints[String(q.contentId)];
+      assert.ok(Array.isArray(qHints) && qHints.length === 2, `Missing 2 hints in ${label} for contentId ${q.contentId} (${q.title})`);
+      assert.ok(qHints[0].length > 10 && qHints[1].length > 10);
+    }
+  }
+});

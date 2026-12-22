@@ -4501,3 +4501,223 @@ a:focus-visible {
 [data-theme='light'] .landing-facts svg {
   color: #4f46e5;
 }
+
+/* ── DAY → TOPIC → SUBTOPIC ACCORDIONS ───────────────────────────────────── */
+.topic-groups-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 6px 4px 4px;
+}
+
+.topic-section {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.topic-section-label {
+  font: 700 13px 'Manrope', sans-serif;
+  color: var(--text);
+  padding: 0 4px;
+  letter-spacing: -0.15px;
+}
+
+.subtopic-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.subtopic-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  overflow: hidden;
+  transition: border-color 0.15s ease;
+}
+
+.subtopic-card.open {
+  border-color: rgba(129, 140, 248, 0.36);
+}
+
+.subtopic-card-head {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 13px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  color: var(--text);
+}
+
+.subtopic-card-head:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.subtopic-title {
+  font: 700 13.5px 'Manrope', sans-serif;
+  color: var(--text);
+}
+
+.subtopic-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+.subtopic-count {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.subtopic-chevron {
+  color: var(--muted);
+  display: inline-flex;
+  transition: transform 0.16s ease;
+}
+
+.subtopic-chevron.open {
+  transform: rotate(90deg);
+}
+
+.subtopic-body {
+  border-top: 1px solid var(--border);
+  padding: 4px 6px 8px;
+  background: rgba(8, 9, 15, 0.38);
+}
+
+/* ── INLINE HINTS ACCORDION ──────────────────────────────────────────────── */
+.hints-chip {
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-soft);
+  border-radius: 999px;
+  padding: 1px 8px;
+  font-size: 10px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: border-color 0.14s, background 0.14s, color 0.14s;
+}
+
+.hints-chip:hover,
+.hints-chip.open {
+  border-color: rgba(129, 140, 248, 0.5);
+  background: rgba(99, 102, 241, 0.14);
+  color: #c7d2fe;
+}
+
+.hints-chip-chev {
+  display: inline-flex;
+  transition: transform 0.16s ease;
+}
+
+.hints-chip-chev.open {
+  transform: rotate(180deg);
+}
+
+.hints-panel {
+  margin: 0 8px 10px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hints-panel-heading {
+  font: 700 12.5px 'Manrope', sans-serif;
+  color: var(--text);
+}
+
+.hints-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.hint-item {
+  background: #141723;
+  border: 1px solid var(--border-strong);
+  border-radius: 11px;
+  overflow: hidden;
+}
+
+.hint-item.open {
+  border-color: rgba(129, 140, 248, 0.42);
+}
+
+.hint-item-head {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 11px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-soft);
+  text-align: left;
+}
+
+.hint-item-head:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.hint-item-chev {
+  display: inline-flex;
+  color: var(--muted);
+  transition: transform 0.16s ease;
+}
+
+.hint-item-chev.open {
+  transform: rotate(180deg);
+}
+
+.hint-item-body {
+  padding: 0 14px 13px;
+  font-size: 13px;
+  line-height: 1.58;
+  color: #dfe3f2;
+}
+
+/* Light Mode Polish for Topics & Hints */
+[data-theme='light'] .subtopic-card {
+  background: #ffffff;
+}
+
+[data-theme='light'] .subtopic-card-head:hover {
+  background: rgba(15, 23, 42, 0.03);
+}
+
+[data-theme='light'] .subtopic-body {
+  background: #f8fafc;
+}
+
+[data-theme='light'] .hints-chip {
+  background: rgba(15, 23, 42, 0.04);
+  color: #475569;
+}
+
+[data-theme='light'] .hints-chip:hover,
+[data-theme='light'] .hints-chip.open {
+  color: #4338ca;
+  background: rgba(79, 70, 229, 0.1);
+  border-color: rgba(79, 70, 229, 0.4);
+}
+
+[data-theme='light'] .hint-item {
+  background: #ffffff;
+}
+
+[data-theme='light'] .hint-item-body {
+  color: #1e293b;
+}

@@ -1,0 +1,1986 @@
+{
+  "3": [
+    "At each split position, try forming a multi-digit operand (skipping leading-zero multi-digit numbers) with +, -, or *.",
+    "Pass the last signed term prevVal so multiplication updates running total cleanly as (curr - prev + prev * val)."
+  ],
+  "4": [
+    "Let dp[i] be true if prefix s[0..i-1] can be segmented into dictionary words (dp[0] = true).",
+    "Store dict in a HashSet; for each i, mark dp[i] = true if some j < i has dp[j] && set.has(s.slice(j, i))."
+  ],
+  "20": [
+    "During merge sort, both halves are already sorted when you merge them.",
+    "Whenever right[j] < left[i], every remaining element in the left half from i to mid forms an inversion with right[j]."
+  ],
+  "21": [
+    "Compare actual sum and sum-of-squares against expected 1..n formulas (using 64-bit integers).",
+    "Alternatively XOR all array values with 1..n, split by the rightmost differing bit, and verify which bucket value repeats."
+  ],
+  "22": [
+    "Think of cancelling out pairs of different elements as you scan the array once.",
+    "Use Boyer-Moore Voting: maintain a candidate and counter, incrementing on matches and decrementing on mismatches."
+  ],
+  "23": [
+    "At most two distinct values can each appear strictly more than n/3 times.",
+    "Extend Boyer-Moore Voting to track two candidates and two counters, then verify both counts in a second pass."
+  ],
+  "24": [
+    "Negative numbers flip signs, turning the smallest negative product into the largest positive one.",
+    "Track both maxProd and minProd ending at each index, or take the best prefix and suffix products while resetting at 0."
+  ],
+  "25": [
+    "Swap out-of-order elements across the boundary between the two arrays, or compare elements separated by a shrinking gap.",
+    "Either fill from the back if trailing space exists, or use the Shell-sort Gap method with gap = ceil((n + m) / 2)."
+  ],
+  "26": [
+    "Unlike standard inversions, the condition arr[i] > 2 * arr[j] cannot be counted inside the normal <= merge comparison.",
+    "Count valid pairs with a separate monotonic pointer pass over the two sorted halves right before merging them."
+  ],
+  "27": [
+    "Sorting lets you fix one element and reduce the remaining pair search to linear time.",
+    "Fix index i (skipping duplicates), then run converging left/right pointers while skipping duplicate pair values."
+  ],
+  "28": [
+    "Generalize 3 Sum by nesting one extra fixed pointer after sorting.",
+    "Fix indices i and j (skipping duplicates), use two pointers for the remaining sum, and store sums in 64-bit integers to avoid overflow."
+  ],
+  "29": [
+    "When a running subarray sum drops below zero, carrying it forward only hurts future elements.",
+    "Apply Kadane's algorithm: track currentSum = max(x, currentSum + x) and update the global maximum at every step."
+  ],
+  "30": [
+    "Scan from right to left while tracking the running maximum seen to the right.",
+    "An element is a leader if it is >= (or > per problem spec) that suffix maximum; reverse collected leaders at the end."
+  ],
+  "31": [
+    "To make the smallest larger arrangement, modify the rightmost position where a value is smaller than its next neighbor.",
+    "Find the pivot from the right, swap it with the smallest larger element to its right, then reverse the suffix."
+  ],
+  "32": [
+    "Build each row using the recurrence row[i][j] = row[i-1][j-1] + row[i-1][j] (with 1s on both edges).",
+    "Or reuse the single-row iterative binomial formula for each row 1..n."
+  ],
+  "33": [
+    "Maintain four shrinking boundaries: top, bottom, left, and right.",
+    "Traverse top row, right col, bottom row (if top <= bottom), left col (if left <= right), tightening bounds after each edge."
+  ],
+  "34": [
+    "Keep separate write indices pos = 0 and neg = 1 in a result array of length n.",
+    "Place each positive at pos (pos += 2) and each negative at neg (neg += 2) in one O(n) pass."
+  ],
+  "35": [
+    "A 90-degree clockwise rotation equals transposing the matrix followed by reversing each row.",
+    "Transpose only the upper triangle (j > i) to swap in place in O(1) extra space."
+  ],
+  "36": [
+    "Partition the array into three regions in a single pass without sorting.",
+    "Use Dutch National Flag pointers (low, mid, high): swap 0s left, keep 1s in place, and swap 2s right."
+  ],
+  "37": [
+    "While scanning each number x, ask whether you have already seen its needed complement (target - x).",
+    "Store visited value-to-index pairs in a hash map so each lookup runs in O(1) average time."
+  ],
+  "38": [
+    "Initialize maxVal to arr[0] and update it whenever a larger element appears during a single pass.",
+    "Takes O(n) time and O(1) space without sorting."
+  ],
+  "39": [
+    "Normalize k = k % n, then rotate in place using the three-reversal trick.",
+    "Reverse [0..k-1], reverse [k..n-1], then reverse the entire array [0..n-1]."
+  ],
+  "40": [
+    "Save arr[0] temporarily, shift every element arr[i] left to arr[i - 1], then place the saved value at arr[n - 1].",
+    "Runs in O(n) time and O(1) extra space."
+  ],
+  "41": [
+    "Scan sequentially from index 0 to n - 1 and return the first index matching target.",
+    "Return -1 if the loop completes without finding target (O(n) time, O(1) space)."
+  ],
+  "42": [
+    "Keep a running count of consecutive 1s and reset it to 0 whenever a 0 appears.",
+    "Update best = max(best, count) at each step."
+  ],
+  "43": [
+    "Track both largest and secondLargest in one pass instead of sorting.",
+    "When a new max is found, demote old max to secondLargest; also update secondLargest when elem < largest && elem > secondLargest."
+  ],
+  "44": [
+    "Compare the expected sum n*(n+1)/2 against the actual sum—or XOR all indices 0..n with all array elements.",
+    "XOR avoids any risk of integer overflow while running in O(n) time and O(1) space."
+  ],
+  "45": [
+    "Use two pointers on both sorted arrays: advance the pointer at the smaller value, or record and advance both on equality.",
+    "Time is O(n + m) with O(1) auxiliary space beyond the output list."
+  ],
+  "46": [
+    "Maintain a write pointer j for the next non-zero slot while scanning with pointer i.",
+    "Whenever arr[i] !== 0, swap arr[i] and arr[j] and increment j to preserve relative order in O(1) space."
+  ],
+  "47": [
+    "Because the array is sorted, duplicates are adjacent; keep a slow pointer for the last unique element.",
+    "When fast finds a value different from nums[slow], increment slow and copy nums[fast] into nums[slow]."
+  ],
+  "48": [
+    "Walk both sorted arrays with two pointers i and j, always advancing the smaller value.",
+    "Skip duplicates by checking the last appended element of your result before pushing."
+  ],
+  "56": [
+    "Same (idx, canBuy) stock DP, except selling forces you to jump to (idx + 2, buy) due to the 1-day cooldown.",
+    "Use bottom-up arrays sized n + 2 (or three rolling state variables)."
+  ],
+  "65": [
+    "Find the maximum in the middle column; it already beats its top and bottom neighbors.",
+    "Compare that column max with its left and right neighbors and binary search toward whichever neighbor is strictly larger."
+  ],
+  "66": [
+    "Because each row is sorted, the count of 1s in row i is m - lowerBound(row[i], 1).",
+    "Track the row with the maximum count (or walk top-right to bottom-left in O(n + m))."
+  ],
+  "67": [
+    "The median is the smallest value with at least (rows * cols) / 2 + 1 elements less than or equal to it.",
+    "Binary search the value range [minVal, maxVal]; for each candidate, sum upper_bound counts across every sorted row."
+  ],
+  "68": [
+    "Starting from a corner where moving one way increases values and the other decreases lets you eliminate a row or column each step.",
+    "Start at top-right (0, cols - 1): move left if cell > target, down if cell < target."
+  ],
+  "69": [
+    "Treat the fully sorted n x m matrix as a virtual 1D sorted array of length n * m.",
+    "Map flat index mid to row = Math.floor(mid / m) and col = mid % m for a single O(log(n*m)) binary search."
+  ],
+  "73": [
+    "Sort stall positions first; testing whether a minimum gap d is achievable is a simple greedy scan.",
+    "Binary search the largest feasible distance d in [1, max - min], placing the next cow whenever gap >= d."
+  ],
+  "74": [
+    "As the allowed max pages per student increases, the number of required students monotonically decreases.",
+    "Binary search the cap in [max(pages), sum(pages)] and greedily count students needed for each cap."
+  ],
+  "75": [
+    "A slope rising to the right guarantees a peak exists in the right half; a falling slope guarantees one on the left.",
+    "Binary search on [1, n - 2] after checking boundaries: if nums[mid] < nums[mid + 1], move low = mid + 1; else high = mid - 1."
+  ],
+  "76": [
+    "Try partitioning the smaller array so the left side contains exactly k elements in total.",
+    "Binary search cut1 in [max(0, k - m), min(k, n)], ensuring left1 <= right2 and left2 <= right1."
+  ],
+  "77": [
+    "Partition both arrays together so left halves hold (n + m + 1) / 2 elements in total.",
+    "Binary search the partition on the shorter array until l1 <= r2 and l2 <= r1, then compute the median from the border values."
+  ],
+  "78": [
+    "Binary search the continuous maximum gap mid in [0, maxGap] until (high - low) <= 1e-6.",
+    "For each gap mid, count extra stations needed per interval via floor(diff / mid) (adjust exact multiples)."
+  ],
+  "79": [
+    "Same search-on-answer pattern as Book Allocation: search maximum subarray sum in [max(nums), sum(nums)].",
+    "Greedily partition nums so no piece exceeds mid and shrink high if piece count <= k."
+  ],
+  "80": [
+    "Lower bound finds the first index where arr[idx] >= x.",
+    "When arr[mid] >= x, record ans = mid and shrink left (high = mid - 1); otherwise move low = mid + 1."
+  ],
+  "81": [
+    "Maintain [low, high] and compute mid = low + Math.floor((high - low) / 2) to prevent overflow.",
+    "Discard half the range each step based on comparing nums[mid] with target."
+  ],
+  "82": [
+    "Upper bound finds the first index where arr[idx] > x.",
+    "When arr[mid] > x, record ans = mid and set high = mid - 1; otherwise set low = mid + 1."
+  ],
+  "83": [
+    "At least one half of a rotated sorted array around mid is always sorted.",
+    "If nums[low] <= nums[mid], record nums[low] as a candidate and search right; otherwise record nums[mid] and search left."
+  ],
+  "84": [
+    "The rotation count equals the index of the minimum element in the rotated sorted array.",
+    "Whenever one half is sorted, compare its left endpoint to your best minimum and search the other half."
+  ],
+  "85": [
+    "Run two binary searches: one biased left for the first occurrence and one biased right for the last.",
+    "Or reuse lower_bound(x) and upper_bound(x) - 1, returning [-1, -1] if x isn't present."
+  ],
+  "86": [
+    "Floor is the largest element <= x; ceil is the smallest element >= x (lower bound).",
+    "Compute each in O(log n) by updating candidate answers only on valid comparisons."
+  ],
+  "87": [
+    "At every mid in a rotated sorted array with unique values, at least one half [low..mid] or [mid..high] is sorted.",
+    "Check which half is sorted and keep it only if target lies within its endpoint bounds."
+  ],
+  "88": [
+    "Duplicates can make nums[low] == nums[mid] == nums[high], hiding which half is sorted.",
+    "When all three match, shrink both ends (low++, high--); otherwise apply standard rotated binary search."
+  ],
+  "89": [
+    "The insertion index for target in a sorted array is identically its lower bound.",
+    "Return the smallest index i where nums[i] >= target (defaulting to n)."
+  ],
+  "90": [
+    "Before the single element, pairs start at even indices (even, odd); after it, they shift to (odd, even).",
+    "Check parity of mid against its matching neighbor to decide whether to discard the left or right half."
+  ],
+  "91": [
+    "The function f(x) = x^n is strictly increasing for positive integers x.",
+    "Binary search x in [1, m], stopping multiplication early once the product exceeds m to prevent overflow."
+  ],
+  "92": [
+    "Binary search the answer range [1, n] for the largest integer mid where mid * mid <= n.",
+    "Use 64-bit multiplication or compare mid <= Math.floor(n / mid) to avoid overflow."
+  ],
+  "93": [
+    "As divisor increases, the ceiling sum monotonically decreases—making binary search on [1, max(nums)] valid.",
+    "For each candidate divisor, sum ceil(num / d) and check if it stays <= threshold."
+  ],
+  "94": [
+    "If eating speed k finishes within h hours, every speed greater than k also works.",
+    "Binary search speed k in [1, max(piles)], checking sum of ceil(pile / k) <= h for each candidate."
+  ],
+  "95": [
+    "Binary search on days in [min(bloomDay), max(bloomDay)] using a helper that counts adjacent bloomed runs of length k.",
+    "Return -1 early whenever m * k > bloomDay.length."
+  ],
+  "96": [
+    "Simulate an iterative inorder traversal using a stack holding only the current left spine (O(h) space).",
+    "On next(), pop top, push the left spine of top.right, and return top.val."
+  ],
+  "97": [
+    "Swapping two nodes in a sorted sequence creates either 1 adjacent inversion or 2 separated inversions.",
+    "Inorder traverse tracking prev: record first = prev and middle = curr on the first drop, and last = curr if a second drop appears."
+  ],
+  "98": [
+    "Gather validity from children bottom-up (postorder) instead of re-validating every subtree from the top.",
+    "Return (minNode, maxNode, maxSize) from each subtree; a node forms a valid BST iff left.max < node.val < right.min."
+  ],
+  "99": [
+    "Pair a BST forward iterator (smallest up) with a reverse BST iterator (largest down).",
+    "Run standard two-pointer sum logic across next() and before() in O(h) extra space."
+  ],
+  "100": [
+    "Checking only immediate children fails — every node must stay strictly within an ancestor-enforced (min, max) range.",
+    "Recurse with valid bounds (min, max): go left with (min, node.val) and right with (node.val, max)."
+  ],
+  "101": [
+    "In preorder, values strictly decrease into left subtrees until a value exceeds an ancestor's upper bound.",
+    "Keep a shared index pointer and an upperBound parameter; create a node only when preorder[i] < upperBound."
+  ],
+  "102": [
+    "Deleting a node with 0 or 1 child simply bypasses it; 2 children require preserving BST order.",
+    "Attach the deleted node's right subtree onto the rightmost node of its left subtree (or swap with inorder successor)."
+  ],
+  "103": [
+    "Track the closest smaller value (predecessor) whenever you step right, and closest larger (successor) when stepping left.",
+    "Walk down the BST in O(h) time without storing the full inorder traversal."
+  ],
+  "104": [
+    "Every new key in a BST belongs at a null child pointer along the binary search path.",
+    "Walk left if val < curr.val or right if val > curr.val until finding a null slot and attach the new node."
+  ],
+  "105": [
+    "An inorder traversal of any BST visits keys in strictly sorted order.",
+    "Count nodes during inorder (or Morris traversal) to stop right at the kth element; use N - k + 1 or reverse inorder for kth largest."
+  ],
+  "106": [
+    "If both p and q are smaller than curr, the LCA lies left; if both are larger, it lies right.",
+    "The first node where p and q split across curr (or equal curr) is the LCA — no full traversal needed."
+  ],
+  "107": [
+    "Walk down the BST tracking candidate floor (largest <= key) and ceil (smallest >= key).",
+    "Whenever curr.val < key update floor and go right; whenever curr.val > key update ceil and go left."
+  ],
+  "108": [
+    "Start at root and step left when target < curr.val or right when target > curr.val.",
+    "Stop on null or when curr.val === target."
+  ],
+  "109": [
+    "The last element of postorder is always the root; find its index in inorder via a hash map.",
+    "Split inorder into left/right counts and recurse carefully using matching postorder subranges."
+  ],
+  "110": [
+    "The first element in preorder is always the current subtree's root; inorder splits left and right subtrees around it.",
+    "Index inorder values in a HashMap for O(1) splits and build recursively using index bounds."
+  ],
+  "111": [
+    "You need inorder paired with either preorder or postorder to split left vs right subtrees uniquely.",
+    "Preorder + postorder alone can be ambiguous whenever a node has only a single child."
+  ],
+  "112": [
+    "Encode null children explicitly with a marker like '#' so the tree structure is unambiguous.",
+    "Use preorder or level-order BFS for serialize, and mirror the exact same traversal order to rebuild nodes in deserialize."
+  ],
+  "115": [
+    "Assign horizontal distance hd = 0 to root, hd - 1 left, and hd + 1 right during BFS.",
+    "Keep overwriting map[hd] = node.val so the last (lowest) node seen at each hd remains; sort keys left to right."
+  ],
+  "116": [
+    "Break the anti-clockwise boundary into three distinct parts so no leaf or root is duplicated.",
+    "Collect left boundary (no leaves), all leaves left-to-right, and right boundary reversed (no leaves)."
+  ],
+  "117": [
+    "Compute left-most depth and right-most depth of the current subtree.",
+    "If equal, it is a full tree with (1 << h) - 1 nodes; otherwise recurse 1 + count(left) + count(right) in O((log n)^2)."
+  ],
+  "118": [
+    "If target nodes appear in different subtrees of the current node, that node is the lowest common ancestor.",
+    "Return node if null/p/q; recurse left and right; return node if both sides are non-null, else whichever side is non-null."
+  ],
+  "119": [
+    "Assign heap-style indices (2*i, 2*i + 1) to children during BFS to measure the exact width including nulls.",
+    "Subtract each level's first index before doubling children to prevent integer overflow on deep trees."
+  ],
+  "120": [
+    "Just like nodes at distance K, map every node to its parent so fire spreads upward as well as downward.",
+    "Run level-by-level BFS from the burning start node and count how many minutes/levels expand new unvisited nodes."
+  ],
+  "121": [
+    "Trees only point downward — store each node's parent first so you can radiate outward in all three directions.",
+    "Build a parent map with BFS/DFS, then run BFS starting from target for k steps using a visited set."
+  ],
+  "122": [
+    "Keep one running path array as you walk down; snapshot it only when reaching a leaf node.",
+    "Push node.val on entry, record path when !left && !right, recurse on children, and pop before returning."
+  ],
+  "123": [
+    "On each depth level, only the first node (left view) or last node (right view) is visible.",
+    "Use DFS passing level: push node.val the first time level === result.length (recurse right-first for right view)."
+  ],
+  "124": [
+    "Track horizontal distance (hd) from root: left child is hd - 1, right child is hd + 1.",
+    "Run BFS and store only the very first node seen for each horizontal distance; sort keys left to right."
+  ],
+  "125": [
+    "Every node belongs to coordinates (col, row); sort ties at the same (col, row) by node value.",
+    "Track (node, col, row) via BFS/DFS and group sorted values by column from minCol to maxCol."
+  ],
+  "126": [
+    "Perform standard level-order BFS with a boolean flag leftToRight flipping each level.",
+    "Write each level's node values into index i when leftToRight is true, or (levelSize - 1 - i) when false."
+  ],
+  "127": [
+    "Compute subtree height bottom-up while returning -1 immediately if any subtree has |lh - rh| > 1.",
+    "Propagating -1 achieves O(n) time instead of O(n^2) repeated height calls."
+  ],
+  "128": [
+    "Check whether left and right subtrees are mirror images of each other.",
+    "Compare (a.val === b.val) && isMirror(a.left, b.right) && isMirror(a.right, b.left)."
+  ],
+  "129": [
+    "If both nodes are null return true; if only one is null or values differ return false.",
+    "Recurse checking both left subtrees match AND both right subtrees match."
+  ],
+  "130": [
+    "The longest path through a given node equals leftHeight + rightHeight.",
+    "Compute subtree heights recursively with DFS while updating a shared maxDiameter variable."
+  ],
+  "131": [
+    "Return 0 for a null node; otherwise height = 1 + max(depth(left), depth(right)).",
+    "Alternatively count BFS queue levels."
+  ],
+  "132": [
+    "Negative subtree sums should be dropped (clamped to 0) rather than dragging down the parent's path.",
+    "At each node, update globalMax with node.val + max(0, left) + max(0, right), and return node.val + max(0, left, right)."
+  ],
+  "133": [
+    "Follow Left -> Root -> Right recursively (or push left spine onto a stack iteratively).",
+    "For a BST, inorder traversal always visits nodes in sorted ascending order."
+  ],
+  "134": [
+    "A FIFO queue naturally processes nodes strictly in order of depth.",
+    "At each step, capture queue.length as the current level's size so each level groups into its own list."
+  ],
+  "135": [
+    "Follow Left -> Right -> Root recursively.",
+    "Iteratively, use two stacks (reverse Root->Right->Left) or track the last-visited right child."
+  ],
+  "136": [
+    "Push pairs (node, state) onto a single stack where state is 1 (pre), 2 (in), or 3 (post).",
+    "Record node in the corresponding list, increment state, re-push if < 3, and push left (state 1) or right (state 2)."
+  ],
+  "137": [
+    "Follow Root -> Left -> Right recursively.",
+    "Iteratively, push root, pop/visit it, then push right child BEFORE left child so left processes first."
+  ],
+  "138": [
+    "Use Morris traversal: temporarily link the inorder predecessor's right pointer to curr so no stack is needed.",
+    "Record curr.val when FIRST creating the thread (before going left), and remove the thread on return."
+  ],
+  "139": [
+    "Use temporary threads from each node's inorder predecessor back to the node itself to achieve O(1) space.",
+    "If left is null, visit curr and go right; else link rightmost of left subtree to curr (or unlink and visit on second visit)."
+  ],
+  "140": [
+    "Subtract the largest power-of-two multiple (divisor << k) that fits inside the remaining dividend.",
+    "Track final sign separately, work with positive magnitudes in 64-bit, and clamp overflow to INT_MAX."
+  ],
+  "141": [
+    "XOR highlights exactly the bit positions where start and goal differ.",
+    "Count the number of set bits in (start ^ goal)."
+  ],
+  "142": [
+    "Each integer mask from 0 to (1 << n) - 1 uniquely chooses one subset of elements.",
+    "Include nums[j] in the current subset whenever (mask & (1 << j)) is non-zero."
+  ],
+  "143": [
+    "XOR cancels identical pairs (a ^ a = 0) and leaves 0 ^ unique = unique.",
+    "XOR all elements together in one O(n) pass with O(1) extra space."
+  ],
+  "144": [
+    "For each bit position 0..31, the total count of 1-bits across all elements is divisible by 3 except for the unique element.",
+    "Sum set bits mod 3 per position (or track ones/twos bitmasks in O(1) per number)."
+  ],
+  "145": [
+    "XORing all elements leaves a ^ b, where any set bit proves a and b differ at that position.",
+    "Isolate the rightmost set bit (xor & -xor) to split numbers into two buckets, then XOR each bucket separately."
+  ],
+  "146": [
+    "XOR(1..n) repeats in a period-4 pattern based on n % 4: n, 1, n+1, 0.",
+    "Compute range XOR(L..R) in O(1) as prefixXor(R) ^ prefixXor(L - 1)."
+  ],
+  "161": [
+    "Ship capacity lies in [max(weights), sum(weights)] and required days decrease monotonically as capacity grows.",
+    "Simulate greedy day packing for each mid capacity to verify if daysUsed <= D."
+  ],
+  "171": [
+    "The least significant bit of any binary integer is 1 iff the number is odd.",
+    "Check (n & 1) === 1."
+  ],
+  "172": [
+    "Powers of 2 have exactly one set bit in binary (e.g., 1, 10, 100, 1000).",
+    "Return n > 0 && (n & (n - 1)) === 0."
+  ],
+  "177": [
+    "Shift 1 left by i positions (1 << i) to create a mask covering only the i-th bit.",
+    "Return (n & (1 << i)) !== 0."
+  ],
+  "185": [
+    "Going down, if children sum < node.val push node.val down to children (else set node.val = child sum).",
+    "Going back up, update non-leaf node.val = left.val + right.val so the property holds everywhere without shrinking values."
+  ],
+  "222": [
+    "Even indices have 5 choices (0,2,4,6,8) and odd indices have 4 choices (2,3,5,7).",
+    "Compute (modPow(5, ceil(n/2)) * modPow(4, floor(n/2))) % (1e9 + 7)."
+  ],
+  "229": [
+    "Count of x equals (lastOccurrence - firstOccurrence + 1) once you find both endpoints via binary search.",
+    "If firstOccurrence is -1, return 0."
+  ],
+  "231": [
+    "Interval DP on (l, r): if s[l] === s[r], dp[l][r] = dp[l+1][r] + dp[l][r-1] + 1.",
+    "If s[l] !== s[r], apply inclusion-exclusion: dp[l+1][r] + dp[l][r-1] - dp[l+1][r-1]."
+  ],
+  "243": [
+    "Brian Kernighan's trick clears the lowest set bit on every step via n = n & (n - 1).",
+    "Count iterations until n reaches 0 (proportional to number of set bits)."
+  ],
+  "276": [
+    "Partition expression at each operator index k into left [i..k-1] and right [k+1..j] true/false counts.",
+    "Combine lT, lF, rT, rF according to &, |, and ^ truth tables (memoize on (i, j, wantTrue))."
+  ],
+  "285": [
+    "For small query counts, scan rightward from each query index counting elements > arr[idx].",
+    "For large constraints, answer offline with coordinate compression / Fenwick tree (BIT) or merge-sort inversion counting."
+  ],
+  "287": [
+    "Ways to reach step i = ways(i - 1) + ways(i - 2) with base cases ways(0) = ways(1) = 1.",
+    "Keep only the last two variables (prev, prev2) for O(n) time and O(1) space."
+  ],
+  "288": [
+    "To reach stone i, jump either from i - 1 or i - 2 paying |h[i] - h[prev]|.",
+    "dp[i] = min(dp[i-1] + |h[i]-h[i-1]|, dp[i-2] + |h[i]-h[i-2]|), space-optimized to two vars."
+  ],
+  "289": [
+    "To reach step i, the frog can jump from any of the last k steps (i - 1 down to i - k).",
+    "DP[i] = min over j in [1..k] of (DP[i - j] + abs(h[i] - h[i - j]))."
+  ],
+  "290": [
+    "At each house, choose between robbing it (skipping the previous house) or skipping it.",
+    "Track prev2 and prev1 with curr = max(prev1, nums[i] + prev2) in O(1) space; for circular houses, run twice excluding first or last."
+  ],
+  "291": [
+    "At index i, either pick nums[i] + dp[i - 2] or skip and keep dp[i - 1].",
+    "Track only prev and prev2 across a single O(n) pass."
+  ],
+  "292": [
+    "Today's best score depends only on which activity you picked yesterday so you don't repeat it.",
+    "Use dp[day][lastTask] (with last = 0, 1, 2, or 3 for none), rolling forward just 4 values per day."
+  ],
+  "296": [
+    "Both robots share the same row index r, so state is (r, c1, c2).",
+    "Try all 3 x 3 column move pairs; count grid[r][c1] once when c1 === c2, else add both."
+  ],
+  "297": [
+    "Paths to cell (i, j) equal paths from above (i-1, j) plus paths from left (i, j-1).",
+    "Optimize to a single 1D row array (or compute binomial C(m+n-2, m-1) in O(min(m,n)))."
+  ],
+  "298": [
+    "From cell (i, j), you can arrive from (i-1, j-1), (i-1, j), or (i-1, j+1).",
+    "Fill row by row taking matrix[i][j] + min of the valid cells above; answer is min of the last row."
+  ],
+  "299": [
+    "Work bottom-up from the last row back to (0, 0) so there are no boundary checks.",
+    "dp[j] = triangle[i][j] + min(dp[j], dp[j + 1])."
+  ],
+  "300": [
+    "If cell (i, j) is an obstacle, zero paths can reach it; otherwise add ways from top and left.",
+    "Use a 1D dp array of row width: set dp[j] = 0 on obstacles, else dp[j] += dp[j - 1]."
+  ],
+  "301": [
+    "Track the minimum price seen so far as you scan days left to right.",
+    "At each day update bestProfit = max(bestProfit, price - minPrice)."
+  ],
+  "302": [
+    "With unlimited transactions, you can capture every positive upward step (or use DP state (idx, canBuy)).",
+    "Greedily sum max(0, prices[i] - prices[i - 1]) across adjacent days."
+  ],
+  "303": [
+    "Add transaction count cap (0..2) into the DP state: (idx, canBuy, capLeft).",
+    "Only decrement capLeft when completing a sell; optimize to a tiny 2 x 3 table."
+  ],
+  "304": [
+    "Generalize the 2-transaction stock DP by adding a remaining transaction cap from 0 to k.",
+    "Use state (index, canBuy, capLeft) or (index, transactionNumber in 0..2k-1) to optimize cleanly."
+  ],
+  "305": [
+    "Each day you are either holding a stock or not holding one — paying the fee once when selling (or buying).",
+    "Roll two variables forward: aheadBuy and aheadNotBuy using max of taking or skipping the transaction."
+  ],
+  "306": [
+    "State (i, j) counts ways to form t[0..j-1] from s[0..i-1].",
+    "If s[i-1] === t[j-1], add both match (i-1, j-1) and skip (i-1, j); else only skip (i-1, j)."
+  ],
+  "307": [
+    "When characters match, advance both indices at zero cost.",
+    "On mismatch, pay 1 + min(insert (i, j-1), delete (i-1, j), replace (i-1, j-1))."
+  ],
+  "308": [
+    "If s1[i] == s2[j], both characters match and add 1 to the LCS of the shorter prefixes.",
+    "Otherwise take max(lcs(i - 1, j), lcs(i, j - 1)); bottom-up DP fills an (n + 1) x (m + 1) table."
+  ],
+  "309": [
+    "Substrings must be contiguous — a mismatch resets the current match length back to 0.",
+    "Set dp[i][j] = 1 + dp[i - 1][j - 1] on match, else 0; return the global maximum across the table."
+  ],
+  "310": [
+    "A palindromic subsequence reads the same forward and backward.",
+    "Reverse the string s and compute LCS(s, reverse(s))."
+  ],
+  "311": [
+    "Keep the LCS(A, B) untouched; delete the remaining chars in A and insert the missing chars in B.",
+    "Answer = (A.length + B.length) - 2 * LCS(A, B)."
+  ],
+  "312": [
+    "The longest palindromic subsequence (LPS) stays intact; every other character needs a mirrored insertion.",
+    "Answer = s.length - LCS(s, reverse(s))."
+  ],
+  "313": [
+    "Fill the standard LCS DP table, then backtrack from (n, m) to (0, 0).",
+    "Emit matching chars once, or step toward the larger neighbor emitting the skipped char; flush remaining prefix and reverse."
+  ],
+  "314": [
+    "'?' matches any single character, while '*' matches either empty (advance pattern) or one char (advance text).",
+    "DP table matches pattern[0..i] with text[0..j]; initialize leading '*' rows to true before filling."
+  ],
+  "315": [
+    "For each item, either leave it (dp[w] stays) or pack it (val + dp[w - wt]).",
+    "When compressing to a 1D array, iterate capacity backward from W down to wt so each item is used at most once."
+  ],
+  "316": [
+    "Unlike 0/1 Knapsack, choosing a coin lets you stay on the same coin index for unlimited reuse.",
+    "Count combinations by iterating coins in the outer loop and amounts forward (a >= coin) in the inner loop."
+  ],
+  "317": [
+    "Let S1 - S2 = D and S1 + S2 = totalSum, giving S2 = (totalSum - D) / 2.",
+    "Return 0 if (totalSum - D) < 0 or odd; otherwise count subsets summing to S2."
+  ],
+  "318": [
+    "Count subsets summing to k by adding take + not-take branches instead of ORing booleans.",
+    "Watch out for zeros in the input: at idx === 0 with target === 0 and arr[0] === 0, return 2 (take or skip)."
+  ],
+  "319": [
+    "Because coins have unlimited supply, taking coin[i] stays at index i: 1 + dp[i][t - coin[i]].",
+    "Initialize unreachable states to INF and return -1 if dp[target] >= INF."
+  ],
+  "320": [
+    "Compute all achievable subset sums up to totalSum using subset-sum DP.",
+    "Scan every reachable sum s in [0, totalSum / 2] and minimize abs(totalSum - 2 * s)."
+  ],
+  "321": [
+    "If total sum is odd, return false immediately.",
+    "Otherwise reduce directly to Subset Sum Equals Target with target = totalSum / 2."
+  ],
+  "322": [
+    "Rod cutting is unbounded knapsack where piece lengths 1..n are weights and prices[] are values.",
+    "Maximize dp[len] = max(dp[len], price[cut - 1] + dp[len - cut])."
+  ],
+  "323": [
+    "State (idx, target): either skip arr[idx] or take arr[idx] if arr[idx] <= target.",
+    "Tabulate with a 1D boolean array scanning target backward from k down to arr[idx]."
+  ],
+  "324": [
+    "Partitioning numbers into + and - subsets so (pos - neg = target) implies neg = (total - target) / 2.",
+    "Check total - target >= 0 and even, then count subsets summing to (total - target) / 2."
+  ],
+  "325": [
+    "Same take/not-take knapsack, except taking item i keeps you at index i (unlimited reuse).",
+    "With a 1D dp array of capacities 0..W, iterate w forward from wt[i] to W."
+  ],
+  "326": [
+    "Think backward: pick which balloon k in [i..j] is burst LAST so its neighbors are the fixed boundaries nums[i-1] and nums[j+1].",
+    "Pad nums with 1 at both ends and maximize nums[i-1]*nums[k]*nums[j+1] + dp[i][k-1] + dp[k+1][j]."
+  ],
+  "327": [
+    "Try every split point k inside interval [i, j] to divide the chain into two independent subchains.",
+    "Cost = dp[i][k] + dp[k + 1][j] + arr[i - 1] * arr[k] * arr[j]; fill shorter intervals before longer ones."
+  ],
+  "328": [
+    "Pad cuts[] with 0 and n, sort cuts, then run interval DP over cut indices [i..j].",
+    "First cut at k costs (cuts[j+1] - cuts[i-1]) + dp[i][k-1] + dp[k+1][j]; minimize across k."
+  ],
+  "329": [
+    "Try making a cut after every prefix [i..j] that is a palindrome, minimizing 1 + solve(j + 1).",
+    "Use 1D front-partition DP (plus precomputed palindrome table) and subtract 1 for the final cut after the end."
+  ],
+  "340": [
+    "An array is sorted non-decreasingly iff no adjacent pair violates arr[i - 1] <= arr[i].",
+    "Loop i from 1 to n - 1 and return false on the first inversion."
+  ],
+  "341": [
+    "Scan the array once and count elements where num % 2 !== 0.",
+    "Using !== 0 rather than === 1 safely handles negative odd numbers."
+  ],
+  "342": [
+    "Use two pointers starting at left = 0 and right = n - 1 moving inward.",
+    "Swap arr[left] and arr[right] while left < right for an O(n) time, O(1) space reversal."
+  ],
+  "343": [
+    "Maintain a running sum initialized to 0 and add each element in a single linear pass.",
+    "Time is O(n) with O(1) extra space; use a 64-bit integer if sums may overflow 32-bit."
+  ],
+  "344": [
+    "Count occurrences of each value with a hash map (or frequency array).",
+    "Iterate over map entries keeping track of the highest count and breaking ties by smaller value if asked."
+  ],
+  "345": [
+    "First build the frequency map of all elements.",
+    "Track (maxFreq, maxElem) and (secMaxFreq, secMaxElem) in one pass over the map, handling ties carefully."
+  ],
+  "346": [
+    "Compute the frequency of every distinct element in a hash map.",
+    "Scan the frequencies to track both global maxFreq and global minFreq, then return maxFreq + minFreq."
+  ],
+  "347": [
+    "Return null for an empty array; otherwise create head from arr[0] and keep a prev pointer.",
+    "For each remaining value, link prev.next = node and node.prev = prev, then advance prev."
+  ],
+  "348": [
+    "If head is null or head.next is null, return null.",
+    "Advance newHead = head.next, set newHead.prev = null and head.next = null, and return newHead."
+  ],
+  "349": [
+    "Walk to the kth node; delegate cleanly to deleteHead if k === 1 or deleteTail if node.next === null.",
+    "For a middle node, connect node.prev.next = node.next and node.next.prev = node.prev."
+  ],
+  "350": [
+    "Return null if list is empty or has only one node.",
+    "Traverse to tail, grab prev = tail.prev, and sever both prev.next = null and tail.prev = null."
+  ],
+  "351": [
+    "Check head.data === x first and return head.next if matched.",
+    "Otherwise track prev and curr, bypassing the first node with curr.data === x."
+  ],
+  "352": [
+    "If head is null return null; otherwise simply return head.next.",
+    "O(1) time and O(1) space."
+  ],
+  "353": [
+    "For k === 1 return head.next; otherwise keep a prev pointer and step to the kth node.",
+    "When found, bypass it via prev.next = temp.next."
+  ],
+  "354": [
+    "Handle empty or single-node lists by returning null.",
+    "Walk until temp.next.next is null, then set temp.next = null."
+  ],
+  "355": [
+    "Since the given node is not head, prev = node.prev is guaranteed non-null.",
+    "Splice newNode between prev and node updating all four pointers."
+  ],
+  "356": [
+    "Create newNode(val) pointing newNode.next = head.",
+    "Return newNode as the updated head in O(1) time."
+  ],
+  "357": [
+    "If k === 1 insert at the head; otherwise stop at node (k - 1).",
+    "Set newNode.next = temp.next first, then temp.next = newNode."
+  ],
+  "358": [
+    "If head is null, return the new node directly.",
+    "Otherwise traverse to the last node (temp.next === null) and link temp.next = newNode."
+  ],
+  "359": [
+    "Handle empty list and the case where head.data === x first.",
+    "Otherwise walk until temp.next.data === x, then splice newNode between temp and temp.next."
+  ],
+  "360": [
+    "If k === 1 insert before head; otherwise walk to the kth node and read prev = curr.prev.",
+    "Wire all four links: newNode <-> curr and prev <-> newNode."
+  ],
+  "361": [
+    "Create newHead with next = head and prev = null.",
+    "If head is non-null, update head.prev = newHead and return newHead."
+  ],
+  "362": [
+    "If list has 0 or 1 node, inserting before tail is identical to inserting before head.",
+    "Otherwise traverse to tail and splice newNode between tail.prev and tail."
+  ],
+  "363": [
+    "Use node.prev and node.next directly—no traversal needed to remove a given non-head node.",
+    "Set back.next = front, and if front !== null set front.prev = back."
+  ],
+  "364": [
+    "A perfect number equals the sum of all its proper positive divisors (excluding itself).",
+    "Loop i only up to sqrt(n); when i divides n, add both i and n / i (avoiding double-counting when i === n / i or n / i === n)."
+  ],
+  "365": [
+    "Numbers <= 1 are not prime; otherwise check divisors starting from 2 up to sqrt(n).",
+    "If any divisor divides n evenly return false immediately; otherwise return true in O(sqrt(n))."
+  ],
+  "366": [
+    "First count the number of digits k, then sum d^k across all digits d of n.",
+    "Compare that sum to the saved original value of n."
+  ],
+  "367": [
+    "Repeatedly divide n by 10 until it becomes 0, counting each step (or use floor(log10(n)) + 1).",
+    "Handle n = 0 explicitly since it has 1 digit, and take abs(n) if negatives are allowed."
+  ],
+  "368": [
+    "Peel digits from right to left using d = n % 10 and n = Math.floor(n / 10).",
+    "Increment your counter whenever d % 2 === 1."
+  ],
+  "369": [
+    "Instead of testing every number independently, mark multiples of each prime in a boolean array (Sieve of Eratosthenes).",
+    "Start marking multiples of p from p * p up to n to achieve O(n log log n) time."
+  ],
+  "370": [
+    "Divisors come in pairs (i, n / i) around sqrt(n), so loop i from 1 while i * i <= n.",
+    "Collect both elements of each pair (checking i !== n / i) and sort if ordered output is required."
+  ],
+  "371": [
+    "Multiply numbers from 1 through n into an accumulator initialized to 1.",
+    "Watch out for integer overflow for larger n and remember 0! = 1."
+  ],
+  "372": [
+    "Apply the Euclidean algorithm: gcd(a, b) = gcd(b, a % b) until the remainder hits 0.",
+    "Using modulo instead of subtraction keeps runtime O(log(min(a, b)))."
+  ],
+  "373": [
+    "Relate LCM directly to GCD: lcm(a, b) = (a / gcd(a, b)) * b.",
+    "Divide before multiplying to minimize the chance of intermediate integer overflow."
+  ],
+  "374": [
+    "Reverse the digits of the number and compare the reversed result against the original value.",
+    "Save the original n before the loop consumes it; negative numbers are not palindromes under standard rules."
+  ],
+  "375": [
+    "Keep a running maximum initialized to 0 while extracting each digit with n % 10.",
+    "Stop early if the current maximum reaches 9 since no decimal digit can exceed 9."
+  ],
+  "376": [
+    "Build the reversed integer by shifting the accumulator left in base 10: rev = rev * 10 + (n % 10).",
+    "Divide n by 10 each iteration; guard against 32-bit overflow if the problem specifies bounded integers."
+  ],
+  "377": [
+    "Recurse with a trial divisor d starting at 2 instead of looping.",
+    "Stop and return true when d * d > n; return false if n <= 1 or n % d === 0."
+  ],
+  "378": [
+    "Recursively verify s[left] === s[right] and recurse on (left + 1, right - 1).",
+    "Return true at the base case left >= right; return false immediately on any mismatch."
+  ],
+  "379": [
+    "Check arr[i] <= arr[i + 1] at index i, then recurse to i + 1.",
+    "Return true when i >= arr.length - 1."
+  ],
+  "380": [
+    "Define fact(n) = n * fact(n - 1) with base case fact(0) = fact(1) = 1.",
+    "Each recursive call multiplies after the smaller subproblem returns."
+  ],
+  "381": [
+    "Base cases are fib(0) = 0 and fib(1) = 1; recurrence is fib(n - 1) + fib(n - 2).",
+    "Plain recursion takes O(2^n) due to overlapping calls; memoize or iterate for O(n)."
+  ],
+  "382": [
+    "Use two index parameters (l, r) initialized to (0, n - 1) and swap the pair on each call.",
+    "Base case is l >= r; recurse on (l + 1, r - 1)."
+  ],
+  "383": [
+    "Swap s[left] and s[right], then recurse inward on (left + 1, right - 1).",
+    "Stop once left >= right."
+  ],
+  "384": [
+    "Pass an index i and return 0 when i === arr.length.",
+    "Otherwise return arr[i] + helper(i + 1) to sum the suffix recursively."
+  ],
+  "385": [
+    "Peel one digit per call with (n % 10) + digitSum(Math.floor(n / 10)).",
+    "Base case is n === 0 returning 0."
+  ],
+  "386": [
+    "Express sum(n) as n + sum(n - 1) with base case sum(0) = 0.",
+    "Watch out for stack depth if n is very large (iterative or n*(n+1)/2 formula avoids stack usage)."
+  ],
+  "387": [
+    "Use a circular array with front, rear, and currSize counters modulo capacity.",
+    "Wrapping indices with % capacity prevents wasting freed slots at the front."
+  ],
+  "388": [
+    "Track both start (front) and end (rear) pointers on a singly linked list.",
+    "Enqueue appends at end and dequeue pops from start (resetting end = null if queue becomes empty)."
+  ],
+  "389": [
+    "Use two stacks: push incoming items onto stack in, and pop/peek from stack out.",
+    "Only transfer all items from in to out when out is empty for amortized O(1) operations."
+  ],
+  "390": [
+    "Maintain a fixed array and a top index initialized to -1.",
+    "Push increments top then writes; pop returns arr[top] then decrements top with overflow/underflow checks."
+  ],
+  "391": [
+    "Treat the head of a singly linked list as the stack top.",
+    "Push prepends a new head node and pop advances head = head.next, both in O(1)."
+  ],
+  "392": [
+    "Keep a single queue; on push(x), enqueue x and rotate the previous (size - 1) items from front to back.",
+    "This keeps the newest item at the front for O(1) pop and top."
+  ],
+  "393": [
+    "Isomorphism requires a one-to-one (bijective) mapping between characters of s and characters of t.",
+    "Track both directions (s->t and t->s maps or last-seen index arrays of size 256) so two chars cannot map to one."
+  ],
+  "394": [
+    "An integer string is odd iff its last digit is odd.",
+    "Scan from the end of the string to find the rightmost odd digit and return the prefix through that index."
+  ],
+  "395": [
+    "Sort the strings lexicographically and compare only the first and last strings—or scan column by column.",
+    "Stop at the first index where characters differ or a string ends, returning that prefix."
+  ],
+  "396": [
+    "Compare characters symmetrically from both ends moving toward the center.",
+    "Return false on the first mismatch; check whether case or non-alphanumeric chars should be skipped."
+  ],
+  "397": [
+    "Place two pointers at the ends of the character array and swap inward until they meet.",
+    "Time complexity is O(n) with O(1) extra space when modifying the array in place."
+  ],
+  "398": [
+    "Every rotation of s appears as a contiguous substring of (s + s).",
+    "First check s.length === goal.length, then check whether goal is contained in s + s."
+  ],
+  "399": [
+    "Count character frequencies first, then sort distinct characters (or bucket them by frequency) in descending order.",
+    "Bucket sort by frequency [1..n] achieves O(n) time without an O(k log k) sort."
+  ],
+  "400": [
+    "Two strings are anagrams iff they have identical lengths and identical character frequencies.",
+    "Increment counts for s and decrement for t in a 26-slot array (or map) and verify all counts end at zero."
+  ],
+  "401": [
+    "Use two nested loops both running n times to print a filled n x n square of stars.",
+    "Print all stars for the current row on one line, then emit a newline after the inner loop completes."
+  ],
+  "402": [
+    "The row star count rises from 1 to n and then falls symmetrically from n-1 back down to 1.",
+    "Run i from 1 to (2*n - 1) and set stars = i <= n ? i : 2*n - i."
+  ],
+  "403": [
+    "Alternate 1 and 0 across every row, with even-indexed rows starting at 1 and odd-indexed rows starting at 0.",
+    "Set start = (i % 2 === 0) ? 1 : 0, print it, then flip start = 1 - start inside the inner loop."
+  ],
+  "404": [
+    "Print ascending numbers 1..i, a middle gap of spaces, then descending numbers i..1.",
+    "Track spaces = 2 * (n - 1) initially and subtract 2 after finishing each row."
+  ],
+  "405": [
+    "Use a single counter outside both loops that keeps incrementing by 1 on every printed cell.",
+    "Row i prints i values using the shared counter num++."
+  ],
+  "406": [
+    "Reset the printed character to 'A' at the start of every row.",
+    "Run inner loop j from 0 to i-1 and print chr('A' + j)."
+  ],
+  "407": [
+    "Shrink the row length from n down to 1, restarting from 'A' on each row.",
+    "Run inner loop j from 0 to (n - i - 1) and print chr('A' + j)."
+  ],
+  "408": [
+    "Every character on row i is the same letter determined solely by i.",
+    "Compute ch = 'A' + i once per row and print it (i + 1) times."
+  ],
+  "409": [
+    "Print (n - i - 1) leading spaces, then climb letters from 'A' up to the peak and descend back to 'A'.",
+    "Total letters on row i is (2*i + 1); increment the char before index i and decrement after."
+  ],
+  "410": [
+    "Each row ends at the nth uppercase letter ('A' + n - 1) and starts one letter earlier than the previous row.",
+    "For 0-indexed row i, print characters from ('A' + n - 1 - i) up to ('A' + n - 1)."
+  ],
+  "411": [
+    "Split the hollow diamond frame into an upper half (stars shrinking, center spaces growing) and mirrored lower half.",
+    "Top half uses (n - i) stars, (2*i) spaces, (n - i) stars; reverse i for the bottom half."
+  ],
+  "412": [
+    "Each row i (1-indexed) contains exactly i stars.",
+    "Run outer loop i from 1 to n and inner loop j from 1 to i."
+  ],
+  "413": [
+    "A butterfly pattern grows stars from 1 to n on each side while closing the middle gap, then reverses.",
+    "Set stars = i <= n ? i : 2*n - i and gap = 2 * (n - stars) for i from 1 to (2*n - 1)."
+  ],
+  "414": [
+    "Only cells on the outer boundary of the n x n grid are stars; interior cells are spaces.",
+    "Print '*' when i === 0 || i === n-1 || j === 0 || j === n-1, otherwise print ' '."
+  ],
+  "415": [
+    "Each cell value depends on how close it is to the nearest border of the (2n - 1) x (2n - 1) square.",
+    "Compute minDist = min(i, j, size - 1 - i, size - 1 - j) and print (n - minDist)."
+  ],
+  "416": [
+    "Each row i prints ascending numbers starting at 1 up to i.",
+    "Reuse the right-triangle loop structure and print the inner index j on each step."
+  ],
+  "417": [
+    "Every column in row i prints the same value: the row number i.",
+    "Run j from 1 to i and print i instead of j."
+  ],
+  "418": [
+    "Row counts shrink from n stars on the first row down to 1 star on the last row.",
+    "Run outer loop i from 0 to n-1 and print (n - i) stars per row."
+  ],
+  "419": [
+    "Use the inverted triangle structure with row length decreasing from n to 1.",
+    "Print the inner loop counter j from 1 up to (n - i)."
+  ],
+  "420": [
+    "For a centered pyramid, each row needs leading spaces, then an odd count of stars, then optional trailing spaces.",
+    "For 0-indexed row i: print (n - i - 1) spaces followed by (2 * i + 1) stars."
+  ],
+  "421": [
+    "Flip the centered pyramid upside down so spaces grow while stars shrink by 2 each row.",
+    "For 0-indexed row i: print i spaces followed by (2 * (n - i) - 1) stars."
+  ],
+  "422": [
+    "A diamond is simply an upright pyramid stacked directly on top of an inverted pyramid.",
+    "Reuse the Pattern 7 loop followed immediately by the Pattern 8 loop."
+  ],
+  "448": [
+    "If one pointer moves twice as fast as another, when does the slower pointer arrive at the middle?",
+    "Initialize slow = head and fast = head; advance slow by 1 and fast by 2 while fast && fast.next."
+  ],
+  "452": [
+    "Use two pointers: left at head and right at tail of the sorted DLL.",
+    "Compare left.data + right.data to sum: move right left if too big, left right if too small, and both inward on match."
+  ],
+  "470": [
+    "Initialize count = 0 and advance temp = temp.next incrementing count until null.",
+    "Runs in O(n) time and O(1) space."
+  ],
+  "486": [
+    "Use reverse postorder (Right -> Left -> Root) with a global prev pointer linking curr.right = prev and curr.left = null.",
+    "Or use a Morris-like loop attaching the rightmost node of curr.left to curr.right in O(1) space."
+  ],
+  "489": [
+    "Sort items by descending value-to-weight ratio (value / weight).",
+    "Take whole items until capacity would be exceeded, then take the exact remaining fraction of the next item."
+  ],
+  "493": [
+    "Build strings left to right: you can always append '0', and append '1' only if the previous char is not '1'.",
+    "Record the string when length reaches n."
+  ],
+  "496": [
+    "A vertex u is an articulation point if removing it traps a child subtree below u (or u is root with >= 2 DFS children).",
+    "Run Tarjan's algorithm: non-root u is an articulation point if any child v satisfies low[v] >= disc[u]."
+  ],
+  "497": [
+    "An edge (u, v) is a bridge when v's subtree has no back-edge reaching u or any ancestor of u.",
+    "Use Tarjan's DFS tracking disc[u] and low[u]; (u, v) is a bridge iff low[v] > disc[u]."
+  ],
+  "498": [
+    "If you reverse all edges, DFS starting from nodes ordered by descending finish time isolates strongly connected components.",
+    "Step 1: push nodes by finish time; Step 2: reverse graph edges; Step 3: DFS in stack order to count SCCs."
+  ],
+  "499": [
+    "A graph is bipartite iff you can 2-color all vertices so no edge joins two vertices of the same color.",
+    "BFS/DFS coloring neighbors with 1 - color[u]; if a visited neighbor shares color[u], return false."
+  ],
+  "500": [
+    "In directed graphs, hitting a visited node isn't a cycle unless that node is still on the current recursion path.",
+    "Track both visited[] and inPath[] arrays (or check whether Kahn's BFS topological sort visits fewer than V nodes)."
+  ],
+  "501": [
+    "Reaching an already-visited node only means a cycle if it is NOT the node you just came from.",
+    "Run BFS/DFS storing (node, parent); check every disconnected component so isolated cycles aren't missed."
+  ],
+  "502": [
+    "Nodes with zero remaining prerequisites (indegree 0) can safely appear next in the ordering.",
+    "Kahn's algorithm: enqueue all indegree-0 nodes, pop to output, and decrement neighbors' indegrees (pushing new 0s)."
+  ],
+  "503": [
+    "The first differing character between each adjacent pair of sorted words reveals a directed ordering edge.",
+    "Build the character graph (check invalid prefix cases like 'abc' before 'ab'), then run topological sort."
+  ],
+  "504": [
+    "Model prerequisites as a directed graph and check whether it contains a cycle.",
+    "Run Kahn's BFS (indegree queue): you can finish all courses iff processed node count === numCourses."
+  ],
+  "505": [
+    "Build a directed edge from prerequisite -> course for every pair.",
+    "Run Kahn's topological sort; return the ordering if its length equals numCourses, otherwise return empty."
+  ],
+  "506": [
+    "Reverse all directed edges so original terminal nodes (outdegree 0) now have indegree 0.",
+    "Run Kahn's topological BFS from indegree-0 nodes; every popped node is eventually safe (sort result)."
+  ],
+  "507": [
+    "Because a DAG has no cycles, relaxing edges in topological order finds shortest paths even with negative weights.",
+    "Compute topological order via DFS/Kahn's, then relax all outgoing edges of each reachable vertex in that order."
+  ],
+  "508": [
+    "When all edges have equal weight 1, the first time BFS reaches a node is guaranteed to be shortest.",
+    "Initialize dist[] to infinity, set dist[src] = 0, and relax neighbors in a standard FIFO queue."
+  ],
+  "509": [
+    "Treat each word as a node connected to every word differing by a single letter.",
+    "Run BFS from beginWord (level = transformation length), mutating each character 'a'–'z' and deleting matched words from the Set."
+  ],
+  "510": [
+    "First find the shortest distance to every reachable word with BFS, deleting words only at the end of each level.",
+    "Then backtrack from endWord to beginWord (or store shortest-path parent lists) to collect every shortest sequence."
+  ],
+  "511": [
+    "Assign each account an index 0..n-1 and map every email to the first account index owning it.",
+    "Union accounts sharing an email via DSU, then group emails by find(owner), sort each group, and prepend account name."
+  ],
+  "512": [
+    "Pre-label and measure every existing island component with DSU first.",
+    "For each 0 cell, sum 1 + unique adjacent component sizes (deduplicated with a Set); handle the all-1s edge case."
+  ],
+  "513": [
+    "Model each stone's row and offset column (col + maxRow + 1) as DSU nodes and union them per stone.",
+    "Each connected component must leave 1 stone, so max removable = totalStones - numberOfActiveComponents."
+  ],
+  "514": [
+    "Each new land cell starts by adding +1 island, then merges with any already-land 4-directional neighbor.",
+    "Use Disjoint Set on flattened indices (r * cols + c); decrement island count every time two distinct components unite."
+  ],
+  "515": [
+    "You need (components - 1) cables to link all components, using only redundant extra edges.",
+    "Run DSU to count connected components and extra edges (when find(u) == find(v)); return extra >= components - 1 ? components - 1 : -1."
+  ],
+  "516": [
+    "Represent each set as a rooted tree and attach the shorter/smaller tree beneath the taller/larger one.",
+    "Implement findParent with path compression and unionByRank / unionBySize for nearly O(1) amortized operations."
+  ],
+  "517": [
+    "To connect all vertices with minimum total edge weight, always pick the lightest edge that doesn't create a cycle.",
+    "Use Prim's (min-heap from node 0) or Kruskal's (sort edges ascending and unite endpoints with Disjoint Set)."
+  ],
+  "518": [
+    "Simple paths have at most V - 1 edges, so relaxing every edge V - 1 times settles all shortest paths.",
+    "Do one extra pass on all edges; if any distance still shrinks, the graph contains a negative weight cycle."
+  ],
+  "519": [
+    "Standard Dijkstra ordered by cost can drop a slightly pricier route that uses fewer stops.",
+    "Order BFS by stop count using a queue of (stops, node, cost) and stop exploring once stops > k."
+  ],
+  "520": [
+    "Always finalize the unvisited node with the smallest known distance (greedy relaxation).",
+    "Use a min-priority queue of (dist, node), skipping stale entries where popped dist > dist[node]."
+  ],
+  "521": [
+    "Compute all-pairs shortest paths using Floyd-Warshall (or V runs of Dijkstra) in O(n^3).",
+    "For each city count neighbors with distance <= threshold, breaking ties in favor of the largest city index."
+  ],
+  "522": [
+    "Try every vertex k as an intermediate stop between every pair (i, j).",
+    "Loop k outer, then i, then j: dist[i][j] = min(dist[i][j], dist[i][k] + dist[k][j])."
+  ],
+  "523": [
+    "Treat numbers 0..99999 as graph vertices with unit-cost edges (node * arr[i]) % 100000.",
+    "Run BFS with a dist[100000] array to reach end with the fewest multiplications."
+  ],
+  "524": [
+    "Track ways[v] alongside dist[v] during Dijkstra's algorithm.",
+    "On strictly shorter path set ways[v] = ways[u]; on equal distance add ways[v] = (ways[v] + ways[u]) % MOD."
+  ],
+  "525": [
+    "Define path cost as the maximum height difference seen along the route so far.",
+    "Run Dijkstra with a min-heap using newEffort = max(currEffort, abs(h[nr][nc] - h[r][c]))."
+  ],
+  "526": [
+    "Run Dijkstra's algorithm while maintaining a parent[v] array updated whenever dist[u] + w < dist[v].",
+    "Backtrack from target n to source 1 using parent[] and reverse the path (return [-1] if unreachable)."
+  ],
+  "527": [
+    "Because every move in the grid has unit weight 1, standard BFS finds the shortest path directly.",
+    "Enqueue (dist, r, c) starting from source and return immediately upon popping destination."
+  ],
+  "528": [
+    "Initialize count = 0 and loop through every unvisited vertex i.",
+    "Each time you start a BFS/DFS from an unvisited vertex, mark its whole component visited and increment count."
+  ],
+  "529": [
+    "BFS uses a queue to visit vertices layer by layer; DFS uses recursion or a stack to explore deep before backtracking.",
+    "Wrap either traversal in a loop over all vertices 0..V-1 to cover disconnected components."
+  ],
+  "530": [
+    "Running BFS from every 0 cell is slow; start simultaneously from all 1 cells instead.",
+    "Push all cells containing 1 into the queue with distance 0 and expand level by level into unvisited cells."
+  ],
+  "531": [
+    "Exit immediately if the starting pixel already has the target color to avoid infinite recursion.",
+    "Use DFS or BFS from (sr, sc), recoloring 4-connected neighbors that match the original color."
+  ],
+  "532": [
+    "Two islands share the exact same shape if their cell coordinates relative to each island's starting cell match.",
+    "Serialize each island's list of (r - baseR, c - baseC) offsets during DFS/BFS and store unique shapes in a Set."
+  ],
+  "533": [
+    "Any land cell connected to the grid boundary can walk off; start multi-source BFS/DFS from all boundary 1s.",
+    "Mark reachable land cells visited, then count all remaining unvisited 1s."
+  ],
+  "534": [
+    "Each unvisited land cell starts a DFS/BFS that marks its entire connected component.",
+    "Scan the grid; increment island count every time you discover unvisited land, marking all 4- (or 8-) directional neighbors."
+  ],
+  "535": [
+    "Count connected components in the given adjacency matrix (treating each city 0..n-1 as a node).",
+    "Increment provinces each time DFS/BFS launches from an unvisited city."
+  ],
+  "536": [
+    "All initially rotten oranges rot their neighbors simultaneously — this is multi-source BFS.",
+    "Enqueue every rotten orange at time 0, expand level by level tracking freshCount, and return -1 if freshCount > 0 at the end."
+  ],
+  "537": [
+    "Regions touching the grid border can never be surrounded — every other 'O' can be flipped.",
+    "Run DFS/BFS from all border 'O' cells to mark safe cells, then flip all remaining unmarked 'O' cells to 'X'."
+  ],
+  "541": [
+    "Sort both greed factors and cookie sizes ascending so the smallest adequate cookie satisfies the least greedy child.",
+    "Advance the cookie pointer always and advance the child pointer whenever cookie >= greed."
+  ],
+  "542": [
+    "Instead of simulating all jumps, track the farthest index reachable so far.",
+    "If current index i exceeds maxReach, return false; otherwise update maxReach = max(maxReach, i + nums[i])."
+  ],
+  "543": [
+    "Track counts of $5 and $10 bills only ($20 bills are never given back as change).",
+    "For a $20 bill, greedily hand back ($10 + $5) before using three $5 bills to preserve flexible $5s."
+  ],
+  "544": [
+    "Satisfy left-neighbor constraints first, then right-neighbor constraints without breaking the first pass.",
+    "Do a left-to-right pass and a right-to-left pass taking max(candies[i], rightNeighbor + 1), or use the O(1) slope method."
+  ],
+  "545": [
+    "Wildcard '*' can shift the number of unmatched '(' anywhere within a continuous [minOpen, maxOpen] range.",
+    "Track minOpen and maxOpen across the string; fail if maxOpen < 0, clamp minOpen to 0, and check minOpen == 0 at the end."
+  ],
+  "546": [
+    "Split intervals into three groups: strictly before newInterval, overlapping with it, and strictly after it.",
+    "Add non-overlapping left ones, merge overlaps using min(start) and max(end), then append the rest."
+  ],
+  "547": [
+    "Schedule the highest-profit jobs first, placing each as late as possible before its deadline.",
+    "Sort by profit descending and assign each job to the latest free slot <= deadline (a DSU makes slot lookup nearly O(1))."
+  ],
+  "548": [
+    "Only the order of arrival and departure events matters, not which train each belongs to.",
+    "Sort arrivals and departures separately and sweep with two pointers, incrementing platforms on arrival and decrementing on departure."
+  ],
+  "549": [
+    "Finishing the current meeting as early as possible leaves the most room for future meetings.",
+    "Sort meetings by end time and greedily count every meeting whose start > lastEndTime."
+  ],
+  "550": [
+    "Minimizing removals is identical to maximizing the number of non-overlapping intervals you keep.",
+    "Sort by end time, keep intervals with start >= lastEnd, and return total - kept."
+  ],
+  "551": [
+    "Running shortest jobs first minimizes the sum of waiting times across all subsequent jobs.",
+    "Sort burst times ascending and accumulate each job's wait time into totalWait before averaging."
+  ],
+  "556": [
+    "Count card frequencies and always start each group from the smallest remaining card value.",
+    "Check that all consecutive values [start .. start + groupSize - 1] have positive count and decrement them."
+  ],
+  "561": [
+    "Track how many times each prefix sum has occurred so far instead of only its first index.",
+    "Use a frequency map initialized with {0: 1}; at each prefix sum S, add map[S - k] to the answer."
+  ],
+  "562": [
+    "XOR is its own inverse: if prefixXor[i] ^ prefixXor[j] == K, then prefixXor[j] == prefixXor[i] ^ K.",
+    "Maintain a hash map counting prefix XOR frequencies (seeded with {0: 1}) and add map[xr ^ k] at each element."
+  ],
+  "563": [
+    "Only start counting a consecutive run from numbers that have no predecessor in the set.",
+    "Put all values into a HashSet; for each x where (x - 1) is absent, walk x + 1, x + 2, ... to measure the run length."
+  ],
+  "564": [
+    "If prefix sum up to index i is S, finding a subarray ending at i with sum K means looking for an earlier prefix sum of (S - K).",
+    "Keep the earliest index of each prefix sum in a hash map (for negatives), or use a sliding window when all values are positive."
+  ],
+  "565": [
+    "Store per-user tweet lists stamped with a monotonically increasing global timestamp plus a followee set per user.",
+    "On getNewsFeed, merge the most recent tweets of the user and followees with a max-heap (stop after 10)."
+  ],
+  "566": [
+    "Keep the smaller half of numbers in a max-heap and the larger half in a min-heap.",
+    "Rebalance sizes so maxHeap.size is equal to or 1 larger than minHeap.size; read median from the heap top(s)."
+  ],
+  "567": [
+    "Maintain a min-heap capped at size k so the heap top is always the k-th largest element seen so far.",
+    "On add(val), push and pop whenever size > k, then return heap.top()."
+  ],
+  "568": [
+    "Sort both arrays descending and push (a[0] + b[0], 0, 0) into a max-heap.",
+    "Pop the top pair (i, j) k times, pushing unvisited neighbors (i+1, j) and (i, j+1) tracked via a visited set."
+  ],
+  "569": [
+    "Push the head of each non-empty linked list into a min-heap keyed by node value.",
+    "Repeatedly pop the smallest node, append it to your merged tail, and push node.next if non-null."
+  ],
+  "570": [
+    "Leaf nodes already satisfy the heap property on their own.",
+    "Run heapifyDown starting from the last non-leaf index floor(n / 2) - 1 down to 0 for O(n) total build time."
+  ],
+  "571": [
+    "Check every internal node i from 0 to floor(n/2) - 1 against its existing children (2i+1 and 2i+2).",
+    "Return false if any child is strictly smaller than arr[i]."
+  ],
+  "572": [
+    "Ignore the existing min-heap ordering and simply run bottom-up max-heapify.",
+    "Call heapifyDown(i) from i = floor(n/2) - 1 down to 0 in O(n) time."
+  ],
+  "573": [
+    "Compare a node with its left (2*i + 1) and right (2*i + 2) children to restore the heap property.",
+    "Swap with the smallest/largest child and recurse (or loop) downward until the parent satisfies the heap order."
+  ],
+  "574": [
+    "First build a max-heap in place using bottom-up heapify in O(n).",
+    "Repeatedly swap index 0 with the last unsorted element, shrink heap size, and sift index 0 down."
+  ],
+  "575": [
+    "Maintain an array where parent >= both children.",
+    "Implement heapifyUp after push and heapifyDown after replacing root with the popped tail element."
+  ],
+  "576": [
+    "Represent a complete binary tree cleanly in a 0-indexed array with parent = floor((i - 1) / 2).",
+    "Support push via sift-up from the end, and pop by swapping root with last, popping, and sifting down from index 0."
+  ],
+  "578": [
+    "A min-heap of size k holds the k largest elements seen so far, keeping the kth largest right at the top.",
+    "Push each element and pop when heap size exceeds k; alternatively use Quickselect for O(n) average time."
+  ],
+  "586": [
+    "Output operands immediately; maintain an operator stack ordered by precedence.",
+    "Pop higher/equal precedence operators (watch right-associative '^') before pushing, and flush on ')'."
+  ],
+  "587": [
+    "Reverse infix (swapping '(' with ')'), convert to postfix with adjusted precedence equality rules, then reverse the result.",
+    "Handle '^' carefully since its associativity flips under reversal."
+  ],
+  "595": [
+    "Treat each jump count as a BFS-like window [left, right] of reachable indices.",
+    "Scan the window to compute farthest = max(i + nums[i]), then jump to [right + 1, farthest] incrementing jumps."
+  ],
+  "600": [
+    "At index mid, exactly arr[mid] - (mid + 1) positive integers are missing before arr[mid].",
+    "Binary search the first index where missing >= k; the answer is high + 1 + k."
+  ],
+  "603": [
+    "Sort nums ascending so divisibility chains are transitive: if a|b and b|c then a|c.",
+    "Run LIS-style DP replacing nums[j] < nums[i] with nums[i] % nums[j] === 0, reconstructing via prev[]."
+  ],
+  "605": [
+    "If prefixSum[j] === prefixSum[i], the subarray (i+1..j) sums to 0.",
+    "Store only the earliest index of each prefixSum in a hash map (seed map[0] = -1) to maximize length j - map[sum]."
+  ],
+  "609": [
+    "Traverse with temp; whenever temp.data === key, relink temp.prev and temp.next around it.",
+    "Update head if temp === head and always save nextNode = temp.next before unlinking."
+  ],
+  "610": [
+    "Because the DLL is sorted, duplicate values form contiguous runs starting at temp.",
+    "Advance nextNode past all nodes equal to temp.data, then wire temp.next = nextNode (and nextNode.prev = temp if non-null)."
+  ],
+  "611": [
+    "To clone random pointers in O(1) extra space, interweave each copied node directly after its original.",
+    "Pass 1: insert clones; Pass 2: set clone.random = orig.random.next; Pass 3: separate original and cloned lists."
+  ],
+  "612": [
+    "Each vertical chain along bottom pointers is already sorted — this is merging multiple sorted lists.",
+    "Recursively flatten head.next, then merge head with the flattened right list using bottom pointers."
+  ],
+  "613": [
+    "A dummy head node eliminates special cases when picking the first node.",
+    "Compare l1.val and l2.val, attach the smaller node to tail.next, advance it, and attach the remaining tail."
+  ],
+  "614": [
+    "Check whether at least k nodes remain before reversing the current segment.",
+    "Detach the k-node group, reverse it, wire the previous group's tail to its new head, and repeat."
+  ],
+  "615": [
+    "Rotating right by k is the same as rotating by k % length; full cycles leave the list unchanged.",
+    "Compute length and connect tail to head to form a circle, then break the link at step (length - k % length)."
+  ],
+  "616": [
+    "Merge sort runs naturally on linked lists without random access or extra array copies.",
+    "Split the list at the middle (slow/fast), recursively sort both halves, and merge them with a dummy head."
+  ],
+  "617": [
+    "Reverse the list, add 1 propagating carry from LSB to MSB (appending a new node if carry remains), then reverse back.",
+    "Alternatively use recursion to add the carry during call-stack unwind without reversing."
+  ],
+  "618": [
+    "Comparing the first half with the reversed second half avoids allocating extra memory.",
+    "Find the middle with slow/fast pointers, reverse the second half in place, compare nodes, and optionally restore."
+  ],
+  "619": [
+    "Use slow/fast pointers starting slow = head and fast = head.next.next so slow stops right BEFORE the middle node.",
+    "Handle 0/1-node lists first returning null, then bypass slow.next = slow.next.next."
+  ],
+  "620": [
+    "In a cycle, a faster runner will eventually lap a slower runner inside the loop.",
+    "Use Floyd's tortoise and hare: move slow by 1 and fast by 2; if they meet, a cycle exists."
+  ],
+  "621": [
+    "Traversing list A then switching to head B (and vice versa) equalizes the total distance both pointers travel.",
+    "Advance p1 and p2; when one reaches null, redirect it to the other list's head until p1 === p2."
+  ],
+  "622": [
+    "Once slow and fast collide inside the loop, the distance from head to loop entry equals the distance from collision to loop entry.",
+    "Reset slow to head, then advance both slow and fast one step at a time until they meet again."
+  ],
+  "623": [
+    "Detect the cycle first using slow and fast pointers so you hold a node guaranteed to be inside the loop.",
+    "Hold that meeting node fixed and walk another pointer around until it returns, counting steps."
+  ],
+  "624": [
+    "Start a cursor temp = head and advance temp = temp.next until temp is null.",
+    "Never mutate the original head pointer during traversal."
+  ],
+  "625": [
+    "Simulate grade-school addition digit by digit while carrying overflow into the next node.",
+    "Loop while l1 || l2 || carry, computing sum = v1 + v2 + carry, node = sum % 10, carry = floor(sum / 10)."
+  ],
+  "626": [
+    "Keep a fixed gap of N nodes between two pointers so the trailing one lands right before the node to delete.",
+    "Advance fast N steps (using a dummy head), then move both slow and fast until fast.next is null."
+  ],
+  "627": [
+    "Flip each node's next pointer backward without losing access to the rest of the list.",
+    "Keep prev, curr, and nextTemp = curr.next; set curr.next = prev and shift prev and curr forward."
+  ],
+  "628": [
+    "Maintain two interwoven chains: odd pointer starting at head and even pointer starting at head.next (saving evenHead).",
+    "Skip alternately (odd.next = odd.next.next, even.next = even.next.next), then attach odd.next = evenHead."
+  ],
+  "629": [
+    "Build three separate chains (0s, 1s, 2s) and link them together at the end.",
+    "Use three dummy heads to avoid overwriting node values, then connect zeroTail -> oneHead -> twoHead."
+  ],
+  "633": [
+    "Compute dp1[i] = LIS ending at i (left-to-right) and dp2[i] = LDS starting at i (right-to-left).",
+    "Combine at every peak i as max(dp1[i] + dp2[i] - 1)."
+  ],
+  "636": [
+    "DP[i] = 1 + max(DP[j]) for all j < i with nums[j] < nums[i] (O(n^2)).",
+    "For O(n log n), maintain a tails array and replace the first element >= nums[i] using binary search (lower_bound)."
+  ],
+  "638": [
+    "Every palindrome expands symmetrically around either a single character center (odd) or a pair (even).",
+    "Expand outward for each center 0..n-1 in O(n^2) time and O(1) extra space, tracking best start and length."
+  ],
+  "640": [
+    "Sort words by increasing length and run LIS-style DP checking isPredecessor(word[j], word[i]).",
+    "A word is a predecessor if length diff is 1 and one extra character can be skipped cleanly with two pointers."
+  ],
+  "651": [
+    "Run Sieve of Eratosthenes once up to maxR to mark primes, then build a prefix-sum array primeCount[i].",
+    "Answer every range query [L, R] in O(1) as primeCount[R] - primeCount[L - 1]."
+  ],
+  "652": [
+    "Precompute spf[x] (smallest prime factor of x) using a modified Sieve of Eratosthenes.",
+    "Factor any query number x in O(log x) by repeatedly recording spf[x] and dividing x /= spf[x]."
+  ],
+  "653": [
+    "Multiples of each prime p starting from p * p can be marked composite cleanly without rechecking smaller multiples.",
+    "Apply the Sieve of Eratosthenes up to sqrt(N), then collect every index still marked prime."
+  ],
+  "674": [
+    "Maintain a running open-parenthesis depth counter and record its maximum value.",
+    "Increment depth on '(' and decrement on ')'."
+  ],
+  "712": [
+    "Sort intervals by start time so overlapping intervals always sit adjacent.",
+    "If current start <= last merged end, extend last end = max(last end, curr end); else push a new interval."
+  ],
+  "754": [
+    "Use two pointers to match T as a subsequence forward from each position in S, then walk backward to tighten the start.",
+    "Record the shortest [start, end] window found (or solve with DP for cleaner O(n*m) worst case)."
+  ],
+  "755": [
+    "Merging the two shortest sticks first minimizes how many times heavy lengths get re-added (Huffman greedy).",
+    "Push all lengths into a min-heap; repeatedly pop two, add their sum to cost, and push the sum back."
+  ],
+  "764": [
+    "Find the longest shortest-path time from source k to all nodes using Dijkstra's algorithm.",
+    "Return -1 if any node remains at infinity; otherwise return max(dist[1..n])."
+  ],
+  "768": [
+    "Traverse right to left maintaining a strictly increasing monotonic stack of candidates.",
+    "Pop elements >= curr; the remaining top (or -1 if empty) is the nearest smaller element to the right."
+  ],
+  "780": [
+    "Alongside each index's best LIS length len[i], track how many sequences achieve that exact length cnt[i].",
+    "If len[j] + 1 > len[i], reset cnt[i] = cnt[j]; if equal, add cnt[i] += cnt[j]; sum cnt[i] where len[i] == globalMaxLen."
+  ],
+  "805": [
+    "Minimize the maximum board length assigned to any painter using binary search on [max(boards), sum(boards)].",
+    "Count how many painters are needed greedily for a max limit mid; shift left if painters <= k."
+  ],
+  "810": [
+    "DP[i] stores the best sum partitioning arr[i..n-1] into chunks of length at most k.",
+    "Try chunk end j from i to min(n, i + k) - 1 tracking chunkMax, maximizing chunkMax*(j-i+1) + dp[j+1]."
+  ],
+  "812": [
+    "Every entry in row n derives from the previous entry in O(1) without recomputing factorials.",
+    "Start with val = 1 and update val = val * (n - i) / i across the row."
+  ],
+  "813": [
+    "Element at row r, col c (1-indexed) is binomial coefficient C(r - 1, c - 1).",
+    "Compute iteratively with res = res * (r - i) / i for i = 1..c-1 in O(c) time."
+  ],
+  "824": [
+    "Scan the postfix expression from left to right using a string stack.",
+    "On an operator, pop right operand t1 then left operand t2 and push '(' + t2 + operator + t1 + ')'."
+  ],
+  "825": [
+    "Scan the postfix expression from left to right using a string stack.",
+    "On an operator, pop t1 then t2 and push operator + t2 + t1."
+  ],
+  "848": [
+    "Scan the prefix expression from right to left using a string stack.",
+    "On an operator, pop op1 then op2 and push '(' + op1 + operator + op2 + ')'."
+  ],
+  "849": [
+    "Scan the prefix expression from right to left pushing operands onto a stack.",
+    "On an operator, pop op1 then op2 and push op1 + op2 + operator."
+  ],
+  "851": [
+    "Compute dp[i] (LIS length ending at i) plus a prev[i] array storing the best predecessor index.",
+    "Follow prev[] backward from the index holding max(dp) and reverse the resulting sequence."
+  ],
+  "864": [
+    "Because elements can be reused, staying on the same index after picking lets you accumulate duplicates.",
+    "At each index, either pick candidates[i] (if <= remaining) and stay at i, or skip and move to i + 1."
+  ],
+  "865": [
+    "Sort the input so identical numbers sit next to each other and duplicates can be skipped cleanly.",
+    "Loop i from start to n - 1; skip if i > start && arr[i] == arr[i - 1], and break early if arr[i] > remaining."
+  ],
+  "866": [
+    "Choose strictly increasing digits from 1..9 so combinations never repeat and match size k.",
+    "Prune when remaining count exceeds available digits or running sum exceeds target n."
+  ],
+  "867": [
+    "Include or exclude nums[i] at each recursion step while maintaining a running sum.",
+    "Record the running sum when index hits n, then sort the collected sums if required."
+  ],
+  "868": [
+    "Same duplicate-skipping pattern as Combination Sum II, except every recursive call represents a valid subset.",
+    "Sort nums, push the current path on entry, then skip duplicates whenever i > start && nums[i] == nums[i - 1]."
+  ],
+  "869": [
+    "Try assigning colors 1..m to vertices 0..v-1 one by one.",
+    "Before coloring vertex node with c, verify no adjacent neighbor already has color c; backtrack on failure."
+  ],
+  "870": [
+    "Place one queen per column and ensure no two share a row or either diagonal.",
+    "Track occupied rows, lower diagonals (row + col), and upper diagonals (n - 1 + col - row) in O(1) arrays."
+  ],
+  "871": [
+    "Try every prefix substring starting at index that forms a palindrome before recursing on the remainder.",
+    "Use a helper isPalindrome(s, l, r) during backtracking, pushing valid substrings and popping on return."
+  ],
+  "872": [
+    "Explore D, L, R, U in lexicographical order using a visited grid, marking cells on entry and unmarking on backtrack.",
+    "Only move into in-bounds open (1) unvisited cells; verify start (0,0) is open first."
+  ],
+  "873": [
+    "Scan for the first empty cell '.', try digits '1'–'9' that pass row/col/3x3 checks, and recurse.",
+    "If recursion fails to solve the rest of the board, reset the cell back to '.' and try the next digit."
+  ],
+  "874": [
+    "Start DFS from every cell matching word[0], marking visited cells temporarily so a path never reuses a cell.",
+    "Explore 4 directions recursively; restore the cell's character on backtrack if the path fails."
+  ],
+  "875": [
+    "Each digit maps to a fixed list of letters; build one character per level of recursion.",
+    "Map digits 2–9 to letters and backtrack through each letter of digits[index] until index == digits.length."
+  ],
+  "876": [
+    "You can place '(' only while open < n, and ')' only while close < open.",
+    "Build the string recursively using open and close counters and record it when length reaches 2 * n."
+  ],
+  "877": [
+    "Use binary exponentiation: halve the exponent at each step (x^n = (x^2)^(n/2)) for O(log n) time.",
+    "Convert n to a larger signed type before negating negative exponents so -2^31 doesn't overflow."
+  ],
+  "878": [
+    "At each index, you have two choices: include the element or skip it.",
+    "Recurse with take/not-take choices (backtracking after pushing), or iterate bitmasks from 0 to (1 << n) - 1."
+  ],
+  "879": [
+    "At index i, try taking arr[i] (if sum + arr[i] <= k for non-negatives) or skipping arr[i].",
+    "Return true immediately once either branch succeeds (short-circuiting avoids unnecessary work)."
+  ],
+  "880": [
+    "Branch take + not-take at index i and sum the counts returned by both branches.",
+    "Base case at i === n returns 1 if remaining target === 0, else 0 (memoize to optimize)."
+  ],
+  "881": [
+    "Perform one bubble pass placing the maximum of [0..size-1] at index size - 1, then recurse on size - 1.",
+    "Add an early-exit swapped check and base case size <= 1."
+  ],
+  "882": [
+    "Recursively sort the first i elements, then shift left while inserting arr[i] into its sorted spot.",
+    "Base case is i === n."
+  ],
+  "892": [
+    "Track current parenthesis nesting depth as you scan left to right.",
+    "Skip '(' when depth goes 0 -> 1 and skip ')' when depth drops 1 -> 0; append all other characters."
+  ],
+  "898": [
+    "Clone/sort (or push unique values into a min-heap) to assign increasing 1-based ranks to distinct elements.",
+    "Store value -> rank in a map and rewrite the array using the map."
+  ],
+  "900": [
+    "Swap prev and next pointers on every node while traversing.",
+    "After swapping curr.prev and curr.next, advance via curr = curr.prev; the last node's new prev is the new head."
+  ],
+  "901": [
+    "Pop the top, recursively reverse the rest of the stack, then insert the popped element at the bottom.",
+    "insertAtBottom pops until empty, pushes x, and restores the popped items on unwind."
+  ],
+  "903": [
+    "Scan Roman numerals comparing current value against the next symbol's value.",
+    "If curr < next (e.g., IV, IX), subtract curr; otherwise add curr."
+  ],
+  "905": [
+    "Walk from head comparing temp.data against target.",
+    "Return true immediately on match, or false once temp reaches null."
+  ],
+  "911": [
+    "Use the first row and first column themselves as marker arrays instead of allocating O(m + n) extra space.",
+    "Keep one separate variable col0 for column 0 so matrix[0][0] doesn't collide, then fill cells backward."
+  ],
+  "922": [
+    "Taking k cards from either end leaves a contiguous subarray of length (n - k) unpicked in the middle.",
+    "Compute the sum of the first k cards, then slide by trading one left card for one right card on each step."
+  ],
+  "923": [
+    "Counting windows with exact sum K directly is tricky when zeroes exist, because shrinking can skip valid windows.",
+    "Compute countAtMost(goal) - countAtMost(goal - 1) using a simple sliding window (handle goal < 0 as 0)."
+  ],
+  "924": [
+    "Treat every odd number as 1 and every even number as 0.",
+    "This reduces directly to Binary Subarrays With Sum = k: return atMost(k) - atMost(k - 1)."
+  ],
+  "925": [
+    "Every index gives a valid ending point as soon as you know the latest positions of 'a', 'b', and 'c'.",
+    "Track lastSeen[0..2]; once all three are seen, add 1 + min(lastSeen) substrings ending at the current index."
+  ],
+  "926": [
+    "Find the longest contiguous subarray containing at most 2 distinct fruit types.",
+    "Track counts in a map; when map.size > 2, decrement left's count (removing at 0) and advance left."
+  ],
+  "927": [
+    "A window is valid when (windowLength - maxCharFrequency) <= k.",
+    "Maintain character frequencies and track maxFreq as right grows; shrink left when replacements needed exceed k."
+  ],
+  "928": [
+    "Keep a frequency map of characters inside the current sliding window.",
+    "When distinct keys exceed k, advance left while decrementing counts and deleting keys that hit zero."
+  ],
+  "929": [
+    "Expand the right edge while characters are unique; jump the left edge right past any repeated character.",
+    "Store each character's last seen index in a map/array of size 256 and update left = max(left, lastSeen[ch] + 1)."
+  ],
+  "930": [
+    "Look for the longest window that contains at most k zeroes.",
+    "Track zero count with two pointers; slide left forward (or shift once without shrinking max length) whenever zeroes > k."
+  ],
+  "931": [
+    "Grow the right pointer until the window covers every required character frequency, then shrink left as tightly as possible.",
+    "Track how many required character matches are satisfied (`formed == required`) to avoid rescanning the frequency map."
+  ],
+  "943": [
+    "Repeatedly swap adjacent out-of-order elements so the largest unsorted value bubbles to the end each pass.",
+    "Track a swapped flag to stop early in O(n) when the array is already sorted."
+  ],
+  "944": [
+    "Grow a sorted prefix from left to right by shifting larger elements one slot right to insert arr[i].",
+    "Best case is O(n) for nearly sorted arrays; worst case is O(n^2) with O(1) space."
+  ],
+  "945": [
+    "Recursively split the array at mid until subarrays have size 1, then merge two sorted halves in linear time.",
+    "Guarantees O(n log n) time in all cases with O(n) temporary merge space."
+  ],
+  "946": [
+    "Partition around a pivot so smaller elements lie left and larger elements lie right, then recurse on both sides.",
+    "Average O(n log n) time in place; avoid worst-case O(n^2) on sorted input via random or median pivot."
+  ],
+  "947": [
+    "Repeatedly locate the minimum element in the unsorted suffix [i..n-1] and swap it into position i.",
+    "Always takes O(n^2) comparisons and at most n swaps in O(1) extra space."
+  ],
+  "957": [
+    "If A knows B, A cannot be the celebrity; if A does not know B, B cannot be the celebrity.",
+    "Eliminate candidates with two pointers until one remains, then verify their row is all 0s and column is all 1s (except self)."
+  ],
+  "958": [
+    "Each pushed value only needs to know the minimum that existed when it was pushed.",
+    "Store (value, minSoFar) pairs — or encode 2*val - minVal on a single stack for O(1) extra space."
+  ],
+  "959": [
+    "For each bar, the widest rectangle at its height stretches between its previous smaller and next smaller bars.",
+    "Maintain an increasing monotonic stack of indices; when a shorter bar arrives, compute height * (right - left - 1)."
+  ],
+  "960": [
+    "Evict by lowest frequency first, breaking ties by least recently used.",
+    "Keep a key->node map plus a freq->doublyLinkedList map, and track minFreq to locate the eviction list in O(1)."
+  ],
+  "961": [
+    "You need O(1) lookup by key and O(1) reordering to mark items as most recently used.",
+    "Combine a HashMap (key -> node) with a doubly linked list; move accessed nodes to the front and evict from the tail."
+  ],
+  "962": [
+    "Treat each row of the binary matrix as the ground of a histogram whose heights accumulate consecutive 1s above.",
+    "Update the heights array row by row (resetting to 0 on '0') and run Largest Rectangle in a Histogram on each row."
+  ],
+  "963": [
+    "Keep candidate indices in a deque ordered by decreasing values; older smaller values can never win.",
+    "Pop indices outside the window from the front, pop smaller values from the back, and read the front as the window max."
+  ],
+  "964": [
+    "Pop earlier days whose price is <= today's price; the closest strictly higher day determines today's span.",
+    "Store (price, index) or (price, span) pairs on a monotonic stack for amortized O(1) per day."
+  ],
+  "965": [
+    "Water trapped at index i depends on the shorter of the tallest bars to its left and right.",
+    "Use two pointers moving inward while tracking leftMax and rightMax; always advance the side with the smaller max."
+  ],
+  "966": [
+    "Push opening brackets onto a stack; on a closing bracket, confirm the stack top matches its pair.",
+    "String is balanced iff no mismatch occurs and the stack is empty at the end."
+  ],
+  "967": [
+    "A collision only happens when the stack top moves right (> 0) and the incoming asteroid moves left (< 0).",
+    "Pop smaller right-moving asteroids, explode both if equal size, and push the incoming one only if it survives."
+  ],
+  "968": [
+    "Elements smaller than or equal to the current value can never be the next greater element for anything further left.",
+    "Traverse right to left maintaining a strictly decreasing monotonic stack; the top is the next greater element."
+  ],
+  "969": [
+    "Simulating a circular array is the same as iterating over indices 0 to 2n - 1 using i % n.",
+    "Run the monotonic decreasing stack from 2n - 1 down to 0, recording answers only when i < n."
+  ],
+  "970": [
+    "Removing a larger digit that sits to the left of a smaller digit makes the resulting number smaller.",
+    "Use a monotonic increasing stack, popping while k > 0 and top > current digit; trim any remaining k from the end and strip leading zeros."
+  ],
+  "971": [
+    "Count how many subarrays choose arr[i] as their minimum instead of scanning all subarrays.",
+    "Use monotonic stacks for Previous Smaller (PSE) and Next Smaller-or-Equal (NSE); contribute arr[i] * left * right."
+  ],
+  "972": [
+    "Every subarray's range is simply (max - min), summed across all subarrays.",
+    "Compute sumSubarrayMaxs - sumSubarrayMins using the monotonic stack contribution trick."
+  ],
+  "974": [
+    "Parse in strict order: skip leading spaces, read optional +/- sign, then consume consecutive ASCII digits.",
+    "Clamp immediately to [-2^31, 2^31 - 1] before or as overflow occurs."
+  ],
+  "977": [
+    "Build the LPS array where lps[i] is the length of the longest proper prefix equal to a suffix of pattern[0..i].",
+    "On mismatch during search, jump the pattern pointer to lps[j - 1] instead of restarting from 0."
+  ],
+  "978": [
+    "The longest happy prefix is literally the LPS (longest proper prefix which is also suffix) value at n - 1 from KMP.",
+    "Build the LPS array in O(n) time and return s.slice(0, lps[n - 1])."
+  ],
+  "979": [
+    "Compare rolling polynomial hashes of the pattern and each text window in O(1) per shift.",
+    "On hash match, verify characters directly to guard against hash collisions."
+  ],
+  "980": [
+    "Finding the shortest prefix to prepend is identical to finding the longest palindromic prefix of s.",
+    "Build the LPS array for s + '#' + reverse(s); its last value gives the longest palindromic prefix length."
+  ],
+  "981": [
+    "Compute z[i]: the longest substring starting at i that matches the prefix of the string.",
+    "Maintain the rightmost matching Z-box [l, r] to reuse previous comparisons; run on pattern + '$' + text."
+  ],
+  "982": [
+    "Generate iteratively starting from '1' for (n - 1) steps.",
+    "Run-length encode the previous string into count + digit chunks to form the next term."
+  ],
+  "983": [
+    "Cancel already-balanced '()' pairs using a stack (or open counter).",
+    "With remaining unmatched ')' count (close) and '(' count (open), answer is ceil(open / 2) + ceil(close / 2)."
+  ],
+  "984": [
+    "Split/trim words ignoring multiple spaces, reverse the word order, and join with a single space.",
+    "Or for O(1) space on a mutable char array, reverse the entire array then reverse each individual word."
+  ],
+  "988": [
+    "Exact k distinct integers = subarraysWithAtMost(k) - subarraysWithAtMost(k - 1).",
+    "In each sliding window, once valid, add (right - left + 1) new subarrays ending at right."
+  ],
+  "993": [
+    "For each starting index i, extend j right while maintaining a 26-element frequency array.",
+    "At each substring (i..j), add (maxFreq - minNonZeroFreq) to the total."
+  ],
+  "1005": [
+    "Use XOR three times without a temp variable: a ^= b; b ^= a; a ^= b.",
+    "Avoid doing this when a and b alias the exact same memory slot."
+  ],
+  "1006": [
+    "Use Dijkstra (min-heap keyed by max elevation seen along path) from (0,0) to (n-1,n-1).",
+    "The first time you pop (n-1,n-1), its path bottleneck value is the minimum time needed."
+  ],
+  "1008": [
+    "Greedy count: tasks with maxFreq create (maxFreq - 1) cooldown frames of length (n + 1) plus countOfMaxFreq.",
+    "Answer is max(tasks.length, (maxFreq - 1) * (n + 1) + countOfMaxFreq) (or simulate with max-heap + cooldown queue)."
+  ],
+  "1018": [
+    "Build a frequency map, then keep a min-heap of size k keyed by frequency (or bucket sort by frequency 1..n).",
+    "Bucket sort solves this cleanly in O(n) time without heap overhead."
+  ],
+  "1023": [
+    "Insert all words into a Trie first, then test whether every prefix along a word has countEnd > 0.",
+    "Pick the longest complete word, breaking ties lexicographically."
+  ],
+  "1024": [
+    "Insert all numbers into a 32-bit binary Trie from MSB (bit 31) down to LSB (bit 0).",
+    "To maximize XOR for a number x, greedily take the opposite bit branch (1 - bit) whenever it exists."
+  ],
+  "1025": [
+    "Sort queries offline by their upper limit m and sort nums ascending.",
+    "Insert all nums <= m into the binary Trie before answering each query with the max-XOR Trie lookup."
+  ],
+  "1026": [
+    "Every new Trie node created while inserting all suffixes of the string corresponds to one distinct substring.",
+    "Insert s[i..n-1] for each i, incrementing count on every newly allocated node, and add 1 for the empty substring."
+  ],
+  "1027": [
+    "Extend a standard Trie node with two integer counters instead of just an isEnd boolean.",
+    "Track countPrefix (incremented at every traversed node) and countEnd (incremented at word's last node) to support erase in O(L)."
+  ],
+  "1028": [
+    "Each Trie node stores a children[26] array plus an isEnd boolean (or end/prefix counters for count problems).",
+    "Insert, search, and startsWith each walk one node per character in O(word.length)."
+  ],
+  "1153": [
+    "Every node in a BST satisfies max(left subtree) < node.val < min(right subtree).",
+    "Search, insert, and delete follow one root-to-leaf path in O(h) time (O(log n) when balanced)."
+  ],
+  "1154": [
+    "A binary tree node stores data plus left and right child references.",
+    "Know BFS (level order using a queue) vs DFS (preorder, inorder, postorder using recursion or a stack)."
+  ],
+  "1155": [
+    "Learn the core bit tricks: n & (n - 1) clears the lowest set bit, n & 1 checks parity, and x ^ x = 0.",
+    "Remember operator precedence: wrap bitwise expressions in parentheses inside comparisons."
+  ],
+  "1193": [
+    "Focus on built-in list, tuple, dict, set operations and their amortized lookup/update complexities.",
+    "Get comfortable with collections.deque for O(1) queue pops and collections.Counter for frequency maps."
+  ],
+  "1194": [
+    "Learn heapq (min-heap; negate values for max-heap), bisect (lower/upper bound), and itertools helpers.",
+    "Use functools.lru_cache or explicit arrays for memoization when recursion depth and memory matter."
+  ],
+  "1195": [
+    "DP applies when a recursive problem has overlapping subproblems and optimal substructure.",
+    "Follow the progression: recursion -> memoization (top-down) -> tabulation (bottom-up) -> space optimization."
+  ],
+  "1198": [
+    "Parameterized recursion passes accumulated state down as arguments; functional recursion returns values back up.",
+    "Decide which style reads cleaner for your problem and ensure the base case handles the final value."
+  ],
+  "1199": [
+    "Every recursive function needs a base case that stops the calls and a recursive step shrinking toward that base case.",
+    "Sketch the call stack to see how work before vs after the recursive call executes."
+  ],
+  "1203": [
+    "Hashing trades extra memory to turn repeated O(n) frequency scans into O(1) average lookups.",
+    "Use a fixed array when keys lie in a small range (e.g., lowercase letters) and a hash map otherwise."
+  ],
+  "1204": [
+    "Strings behave like character arrays for traversal, two pointers, and frequency counting.",
+    "Note whether strings are immutable in your language (Java/Python) so you build outputs with buffers instead of += in loops."
+  ],
+  "1205": [
+    "Split complex symmetric patterns into upper/lower halves or left/right mirrored parts before coding.",
+    "For numeric borders or concentric squares, express each cell's value from its minimum distance to the four edges."
+  ],
+  "1213": [
+    "Arrays provide O(1) random access via contiguous indexing, making scans and prefix aggregates very fast.",
+    "Watch off-by-one indices (0 to n - 1) and whether the problem allows mutating the input array."
+  ],
+  "1214": [
+    "Most digit problems extract the last digit with n % 10 and drop it with integer division n / 10.",
+    "Check overflow bounds and handle n = 0 or negative numbers explicitly."
+  ],
+  "1216": [
+    "Treat every pattern as a grid: the outer loop controls rows, and inner loops print spaces and symbols per row.",
+    "Write the number of leading spaces and symbols as a simple formula in terms of row index i and total rows n."
+  ],
+  "1217": [
+    "Map DSA needs to Java collections: ArrayList, HashMap/HashSet, TreeMap/TreeSet, ArrayDeque, and PriorityQueue.",
+    "Practice custom Comparator lambdas and avoid accidental O(n^2) string concatenation or autoboxing bottlenecks."
+  ],
+  "1218": [
+    "Know the time complexity of core containers: vector, set/map (O(log n)), unordered_map (O(1) avg), priority_queue, stack, queue.",
+    "Practice standard helpers like sort, lower_bound, upper_bound, reverse, and pair/tuple comparators."
+  ],
+  "1219": [
+    "Measure how operations grow as input size n scales (Big-O worst case), dropping constants and lower-order terms.",
+    "Remember typical constraints: ~1e8 simple ops/sec, so n <= 1e5 usually targets O(n log n) or O(n)."
+  ],
+  "1221": [
+    "An MST connects all V vertices using exactly V - 1 edges of minimum total weight without cycles.",
+    "Prim's grows one tree with a min-heap; Kruskal's sorts edges and adds them using Disjoint Set Union (DSU)."
+  ],
+  "1222": [
+    "Represent graphs with an adjacency list (O(V + E) space) for sparse graphs or matrix (O(V^2)) for dense graphs.",
+    "Always track a visited array so traversals handle cycles and disconnected components safely."
+  ],
+  "1223": [
+    "A binary heap is a complete binary tree stored in an array: children of i are 2i+1, 2i+2; parent is floor((i-1)/2).",
+    "Insert appends and sifts up; extract swaps root with last and sifts down in O(log n)."
+  ],
+  "1232": [
+    "Rewire both prev.next = next and next.prev = prev to detach a middle node.",
+    "Clear the detached node's own links and guard null edges at head and tail."
+  ],
+  "1233": [
+    "For inserting between back and curr, set newNode.prev = back and newNode.next = curr first.",
+    "Then update back.next = newNode and curr.prev = newNode."
+  ],
+  "1234": [
+    "Each doubly linked list node stores data, next, and prev pointers enabling bidirectional traversal.",
+    "Update both links consistently whenever inserting or removing a node."
+  ],
+  "1235": [
+    "Deleting a node means bypassing it by pointing its predecessor's next to node.next.",
+    "Handle deleting the head separately since it has no predecessor."
+  ],
+  "1236": [
+    "Always wire the new node's next pointer to the rest of the list BEFORE rewiring the predecessor's next.",
+    "Otherwise you lose the reference to the trailing portion of the list."
+  ],
+  "1237": [
+    "A singly linked list node holds data plus a single next pointer terminating at null.",
+    "Unlike arrays, access is O(n) sequential traversal while head insertion/deletion is O(1)."
+  ],
+  "1254": [
+    "Expand right to include elements; shrink left whenever the window breaks its validity rule.",
+    "Use two-pass difference atMost(k) - atMost(k - 1) whenever asked to count subarrays with exactly k property."
+  ],
+  "1256": [
+    "Stacks enforce LIFO (push/pop at top); queues enforce FIFO (enqueue rear, dequeue front).",
+    "Choose array-backed storage for fixed capacity/cache locality or linked lists for dynamic growth without resizing."
+  ],
+  "2390": [
+    "Represent integers as fixed-length binary paths from MSB (bit 31) down to LSB (bit 0) inside a 2-child Trie.",
+    "To maximize XOR with x, walk toward the opposite bit (1 - bit) whenever that branch exists."
+  ],
+  "2399": [
+    "Polynomial rolling hash encodes substring s[l..r] in O(1) using prefix hashes and precomputed base powers.",
+    "Use a large prime mod (or double hashing) to minimize collision risk during substring matching."
+  ],
+  "2400": [
+    "Recognize the core take / not-take recursion template branching on index i with running state.",
+    "Switch return shape by task: print all (void), check existence (short-circuit bool), or count (sum branches)."
+  ],
+  "2840": [
+    "Maintain a max-heap capped at size k as you scan the array.",
+    "Whenever heap size exceeds k, pop the largest element; after the pass, heap.top() is the k-th smallest."
+  ],
+  "2858": [
+    "Pop the top element, recursively sort the remaining stack, then insert the popped element into its sorted spot.",
+    "The helper insertSorted pops elements larger than x, pushes x, and pushes the popped elements back."
+  ],
+  "17083": [
+    "Focus on I/O, data types, arrays/vectors, functions, pass-by-reference, and basic pointers/references first.",
+    "Practice writing clean loops and conditionals without jumping straight into advanced template metaprogramming."
+  ],
+  "17084": [
+    "Focus on Scanner/BufferedReader I/O, primitive vs wrapper types, arrays, methods, and basic classes.",
+    "Remember Java passes object references by value, and use StringBuilder when concatenating strings inside loops."
+  ],
+  "17085": [
+    "Master list/dict/set slicing, loops, functions, comprehensions, and integer division (//) behavior.",
+    "Keep an eye on mutability (lists vs tuples) and recursion depth limits when solving larger DSA problems."
+  ],
+  "17132": [
+    "Think of a computer as a fast executor of unambiguous step-by-step instructions stored alongside data in memory.",
+    "Trace how source code gets compiled or interpreted into machine instructions executed by the CPU using RAM."
+  ],
+  "17133": [
+    "Break any unfamiliar problem into inputs, outputs, constraints, and small concrete examples before writing code.",
+    "Start with a brute-force working idea, then spot repeated work or wasted memory to refine it."
+  ],
+  "17134": [
+    "Separate logic from syntax by sketching branches (decisions) and loops in plain language or flowchart boxes first.",
+    "Verify every loop terminates by checking what variable moves closer to the stopping condition each step."
+  ],
+  "17135": [
+    "Translate each rule in the problem statement into a sequence, branch, or loop block before combining them.",
+    "Walk a small sample input step-by-step through your flowchart to catch missing conditions early."
+  ],
+  "17136": [
+    "Focus on algorithmic thinking first: variables, loops, conditionals, and data structures transfer directly across languages.",
+    "Pick one language (C++, Java, or Python) and stick with it while mastering problem-solving patterns."
+  ],
+  "17137": [
+    "Trace variable values on paper in a small table for normal inputs plus boundary cases (0, 1, negatives, empty, max size).",
+    "When output differs from expected, find the earliest line where the actual state diverges from your hand trace."
+  ],
+  "17138": [
+    "Compare language trade-offs: C++ for speed/STL, Java for enterprise/OOP, Python for concise syntax and scripting.",
+    "Choose the language aligned with your target roles or contests and stay consistent until DSA fundamentals feel automatic."
+  ],
+  "19360": [
+    "Let dp[i][j] be the side length of the largest all-1s square ending at bottom-right cell (i, j).",
+    "If matrix[i][j] === 1, dp[i][j] = 1 + min(top, left, topLeft); sum all dp[i][j] values."
+  ],
+  "19361": [
+    "Because each element is at most k positions from its final spot, the smallest element sits in the first k+1 items.",
+    "Maintain a min-heap of size k+1: pop the minimum to output and push the next array item as you slide."
+  ],
+  "19363": [
+    "Adding 1 to n flips all trailing 1s to 0 and turns the rightmost 0 into a 1.",
+    "Compute n | (n + 1) to set the rightmost unset bit (check problem edge case if all bits are already 1)."
+  ],
+  "19364": [
+    "Count substrings with exactly k distinct characters as atMost(k) - atMost(k - 1).",
+    "Use a sliding window with a frequency map to count substrings ending at right with <= k distinct chars."
+  ],
+  "19365": [
+    "Because BST values increase left-to-right, the minimum sits at the leftmost node and the maximum at the rightmost.",
+    "Walk left pointers until null for min, and right pointers until null for max."
+  ]
+}

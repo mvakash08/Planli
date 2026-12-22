@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
+import hintsMap from '../data/hints.json';
 import CompanyBadge from './CompanyBadge';
-import { CodeIcon, LeetCodeIcon, TimerIcon, TufIcon, YouTubeIcon } from './Icons';
+import { ChevronDownIcon, CodeIcon, LeetCodeIcon, TimerIcon, TufIcon, YouTubeIcon } from './Icons';
 
 export default function TaskRow({
   question,
@@ -24,7 +25,17 @@ export default function TaskRow({
   sheetType,
 }) {
   const [draft, setDraft] = useState(noteValue);
+  const [hintsOpen, setHintsOpen] = useState(false);
+  const [openHintIdx, setOpenHintIdx] = useState({});
+
   useEffect(() => setDraft(noteValue), [noteValue, question.taskId, question.id]);
+
+  const hints =
+    (Array.isArray(question.hints) && question.hints.length > 0
+      ? question.hints
+      : question.contentId != null
+      ? hintsMap[String(question.contentId)]
+      : null) || [];
 
   const isTheory = question.contentType === 'Theory' || question.type === 'theory';
   const hasNote = Boolean((noteValue || '').trim());
@@ -46,7 +57,17 @@ export default function TaskRow({
 
         <div className="task-info">
           <div className="task-title-line">
-            {hasCompanyDetails && onOpenDetails ? (
+            {hints.length > 0 ? (
+              <button
+                type="button"
+                className="task-title-btn"
+                onClick={() => setHintsOpen(v => !v)}
+                aria-expanded={hintsOpen}
+                title="Show or hide hints"
+              >
+                {question.title}
+              </button>
+            ) : hasCompanyDetails && onOpenDetails ? (
               <button type="button" className="task-title-btn" onClick={onOpenDetails} title="View problem description & solution">
                 {question.title}
               </button>
@@ -68,6 +89,21 @@ export default function TaskRow({
                 <span className="logged-time-chip">⏱ {loggedMinutes}m</span>
               )}
             </small>
+
+            {hints.length > 0 && (
+              <button
+                type="button"
+                className={`hints-chip ${hintsOpen ? 'open' : ''}`}
+                onClick={() => setHintsOpen(v => !v)}
+                aria-expanded={hintsOpen}
+              >
+                <span>Hints ({hints.length})</span>
+                <span className={`hints-chip-chev ${hintsOpen ? 'open' : ''}`}>
+                  <ChevronDownIcon size={12} />
+                </span>
+              </button>
+            )}
+
             {companies.length > 0 && (
               <CompanyBadge companies={companies} onOpenCompany={onOpenCompany} />
             )}
@@ -151,6 +187,37 @@ export default function TaskRow({
           )}
         </div>
       </div>
+
+      {hintsOpen && hints.length > 0 && (
+        <div className="hints-panel">
+          <div className="hints-panel-heading">Hints</div>
+          <div className="hints-list">
+            {hints.map((hintText, idx) => {
+              const isOpen = Boolean(openHintIdx[idx]);
+              return (
+                <div key={idx} className={`hint-item ${isOpen ? 'open' : ''}`}>
+                  <button
+                    type="button"
+                    className="hint-item-head"
+                    onClick={() => setOpenHintIdx(prev => ({ ...prev, [idx]: !prev[idx] }))}
+                    aria-expanded={isOpen}
+                  >
+                    <span>Hint {idx + 1}</span>
+                    <span className={`hint-item-chev ${isOpen ? 'open' : ''}`}>
+                      <ChevronDownIcon size={15} />
+                    </span>
+                  </button>
+                  {isOpen && (
+                    <div className="hint-item-body">
+                      &ldquo;{hintText}&rdquo;
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
 
       {noteOpen && (
         <div className="note-editor">

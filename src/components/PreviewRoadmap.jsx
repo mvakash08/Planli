@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { SHEETS, buildStaticSchedule, fmtDayBadge, fmtHours, today } from '../lib/constants';
 import { findPdfDetailsForQuestion, getCompaniesForQuestion } from '../lib/companyLoader';
 import TaskRow from './TaskRow';
+import DayTopicGroups from './DayTopicGroups';
 import QuestionDrawer from './QuestionDrawer';
 import { ArrowLeftIcon, ChevronRightIcon, CloseIcon } from './Icons';
 
@@ -130,24 +131,29 @@ export default function PreviewRoadmap({ onNavigate, onStartSignup, onNotify }) 
 
                 {isOpen && (
                   <div className="day-tasks-body">
-                    {day.questions.map(q => (
-                      <TaskRow
-                        key={q.taskId}
-                        question={q}
-                        completed={false}
-                        revision={false}
-                        noteOpen={false}
-                        noteValue=""
-                        companies={getCompaniesForQuestion(q.taskId, q.leetcodeUrl)}
-                        sheetType={sheetKey}
-                        onComplete={() => setSignupPrompt(`check off "${q.title}"`)}
-                        onRevision={() => setSignupPrompt(`star "${q.title}" for revision`)}
-                        onNoteToggle={() => setSignupPrompt(`save notes on "${q.title}"`)}
-                        onSaveNote={() => setSignupPrompt(`save notes on "${q.title}"`)}
-                        onOpenCompany={() => setSignupPrompt('browse the full Company-Wise PYQ bank')}
-                        onOpenDetails={() => handleOpenDetails(q)}
-                      />
-                    ))}
+                    <DayTopicGroups
+                      dayDate={day.date}
+                      questions={day.questions}
+                      completedSet={new Set()}
+                      renderQuestion={q => (
+                        <TaskRow
+                          key={q.taskId}
+                          question={q}
+                          completed={false}
+                          revision={false}
+                          noteOpen={false}
+                          noteValue=""
+                          companies={getCompaniesForQuestion(q.taskId, q.leetcodeUrl)}
+                          sheetType={sheetKey}
+                          onComplete={() => setSignupPrompt(`check off "${q.title}"`)}
+                          onRevision={() => setSignupPrompt(`star "${q.title}" for revision`)}
+                          onNoteToggle={() => setSignupPrompt(`save notes on "${q.title}"`)}
+                          onSaveNote={() => setSignupPrompt(`save notes on "${q.title}"`)}
+                          onOpenCompany={() => setSignupPrompt('browse the full Company-Wise PYQ bank')}
+                          onOpenDetails={() => handleOpenDetails(q)}
+                        />
+                      )}
+                    />
                   </div>
                 )}
               </article>
