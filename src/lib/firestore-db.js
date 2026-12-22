@@ -20,6 +20,18 @@ export async function savePlan(userId, plan) {
   return plan;
 }
 
+export async function saveUserExternalHandles(userId, externalHandles) {
+  if (!userId || !externalHandles || (!externalHandles.leetcodeUsername && !externalHandles.tufUsername)) {
+    return;
+  }
+  const userRef = doc(db, 'users', userId);
+  await setDoc(
+    userRef,
+    { externalHandles, updatedAt: serverTimestamp() },
+    { merge: true },
+  ).catch(() => {});
+}
+
 export async function deletePlan(userId, planId) {
   const ref = doc(db, 'users', userId, 'plans', planId);
   await deleteDoc(ref);

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Planli Progress Sync</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="ext-shell">
+    <header class="ext-header">
+      <div class="ext-brand">
+        <span class="ext-logo">P</span>
+        <div>
+          <h1>Planli Sync</h1>
+          <small>Auto-capture LeetCode &amp; TUF</small>
+        </div>
+      </div>
+      <button id="openPlanliBtn" class="ext-pill-btn" type="button">Open Planli</button>
+    </header>
+
+    <section class="ext-card vault">
+      <div class="ext-card-head">
+        <span class="ext-kicker">CAPTURED PROGRESS VAULT</span>
+        <button id="clearVaultBtn" class="ext-link danger" type="button">Clear</button>
+      </div>
+      <div class="ext-vault-grid">
+        <div class="ext-stat">
+          <small>LeetCode</small>
+          <strong id="lcCount">0</strong>
+          <span id="lcUserLabel" class="ext-sub">Not captured</span>
+        </div>
+        <div class="ext-stat">
+          <small>TUF Sheet</small>
+          <strong id="tufCount">0</strong>
+          <span id="tufUserLabel" class="ext-sub">Not captured</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="ext-card">
+      <div class="ext-card-head">
+        <span class="ext-kicker">QUICK EXTRACT</span>
+      </div>
+      <div class="ext-actions-row">
+        <button id="extractLcBtn" class="ext-btn primary" type="button">Extract LeetCode</button>
+        <button id="extractTufBtn" class="ext-btn primary" type="button">Extract TUF</button>
+      </div>
+      <p class="ext-note">
+        Extracts using your signed-in browser session, then return to Planli and click <strong>Sync Progress</strong>.
+      </p>
+    </section>
+
+    <div id="statusMsg" class="ext-status" role="status" aria-live="polite"></div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

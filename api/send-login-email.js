@@ -1,4 +1,4 @@
-﻿// Vercel Serverless Function: Send Automated Welcome Email on First Sign-In
+// Vercel Serverless Function: Send Automated Welcome Email on First Sign-In
 // Supports Brevo (BREVO_API_KEY), Resend (RESEND_API_KEY), EmailJS, or custom webhook (EMAIL_WEBHOOK_URL)
 
 const DEFAULT_FROM_EMAIL = process.env.MAIL_FROM_EMAIL || process.env.PLANLI_EMAIL || "";

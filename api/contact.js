@@ -1,4 +1,4 @@
-﻿// Vercel Serverless Function: Contact / Feedback Submission
+// Vercel Serverless Function: Contact / Feedback Submission
 
 const OWNER_EMAIL = process.env.CONTACT_TO_EMAIL || process.env.MAIL_FROM_EMAIL || "mv.akash08@gmail.com";
 

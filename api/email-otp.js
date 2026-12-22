@@ -1,4 +1,4 @@
-﻿// Vercel Serverless Function: Stateless HMAC-signed 6-digit Email OTP for Sign-Up
+// Vercel Serverless Function: Stateless HMAC-signed 6-digit Email OTP for Sign-Up
 import crypto from "crypto";
 
 const DEFAULT_FROM_EMAIL = process.env.MAIL_FROM_EMAIL || process.env.PLANLI_EMAIL || "";
