@@ -10,6 +10,7 @@ import {
   updateProfile,
 } from 'firebase/auth';
 import { trackEvent } from '../lib/analytics';
+import { apiUrl } from '../lib/apiBase';
 import { CheckCircleIcon, MoonIcon, SunIcon, TimerIcon, BuildingIcon, CalendarIcon } from './Icons';
 
 function resolveEmail(identifier) {
@@ -68,20 +69,35 @@ export default function AuthScreen({ initialMode = 'register', theme, onToggleTh
   const [notice, setNotice] = useState('');
   const [loading, setLoading] = useState(false);
 
+  // Email OTP verification state (account creation)
+  const [otpStep, setOtpStep] = useState(false);
+  const [emailOtpCode, setEmailOtpCode] = useState('');
+  const [otpToken, setOtpToken] = useState('');
+  const [resendingOtp, setResendingOtp] = useState(false);
+
   const [countryCode, setCountryCode] = useState('+91');
   const [phone, setPhone] = useState('');
   const [otpCode, setOtpCode] = useState('');
   const [confirmationResult, setConfirmationResult] = useState(null);
   const [otpSent, setOtpSent] = useState(false);
 
+  function clearEmailOtpState() {
+    setOtpStep(false);
+    setEmailOtpCode('');
+    setOtpToken('');
+    setResendingOtp(false);
+  }
+
   useEffect(() => {
     setView(initialMode);
+    clearEmailOtpState();
     setError('');
     setNotice('');
   }, [initialMode]);
 
   function switchView(nextView) {
     setView(nextView);
+    clearEmailOtpState();
     setError('');
     setNotice('');
     if (nextView === 'register') trackEvent('signup_start', { source: 'auth_tab' });
@@ -124,18 +140,73 @@ export default function AuthScreen({ initialMode = 'register', theme, onToggleTh
     }
   }
 
+  async function sendRegistrationOtp(cleanEmail) {
+    try {
+      const res = await fetch(apiUrl('/api/email-otp'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'send',
+          email: cleanEmail,
+          name: name.trim(),
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.token) {
+        setError(data.error || 'Could not send verification code. Please try again.');
+        return false;
+      }
+      setOtpToken(data.token);
+      setOtpStep(true);
+      setEmailOtpCode('');
+      trackEvent('email_otp_sent');
+      setNotice(
+        data.message || `We sent a 6-digit verification code to ${cleanEmail}. Enter it below (check spam too).`
+      );
+      return true;
+    } catch {
+      setError('Network error while sending verification code. Please try again.');
+      return false;
+    }
+  }
+
+  async function handleResendEmailOtp() {
+    setError('');
+    setNotice('');
+    const cleanEmail = usernameOrEmail.trim().toLowerCase();
+    setResendingOtp(true);
+    try {
+      await sendRegistrationOtp(cleanEmail);
+    } catch {
+      setError('Network error while resending code. Please try again.');
+    }
+    setResendingOtp(false);
+  }
+
   async function handleCredentialsSubmit(e) {
     e.preventDefault();
     setError('');
     setNotice('');
-    if (!usernameOrEmail.trim()) return setError('Please enter your username or email.');
+    if (!usernameOrEmail.trim()) {
+      return setError(view === 'register' ? 'Please enter your email address.' : 'Please enter your username or email.');
+    }
     if (!password) return setError('Please enter your password.');
     setLoading(true);
     try {
-      const emailToUse = resolveEmail(usernameOrEmail);
       if (view === 'register') {
         if (!name.trim()) {
           setError('Please enter your name.');
+          setLoading(false);
+          return;
+        }
+        const cleanEmail = usernameOrEmail.trim().toLowerCase();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+          setError('Please enter a valid email address so we can send a verification code.');
+          setLoading(false);
+          return;
+        }
+        if (cleanEmail.endsWith('@planli.app')) {
+          setError('Please use your real email address to verify your account.');
           setLoading(false);
           return;
         }
@@ -144,16 +215,60 @@ export default function AuthScreen({ initialMode = 'register', theme, onToggleTh
           setLoading(false);
           return;
         }
-        const cred = await createUserWithEmailAndPassword(auth, emailToUse, password);
-        await updateProfile(cred.user, { displayName: name.trim() || usernameOrEmail.trim() });
-        trackEvent('sign_up', { method: 'email' });
+
+        // Step 1: Send 6-digit email OTP before creating account
+        if (!otpStep) {
+          await sendRegistrationOtp(cleanEmail);
+          setLoading(false);
+          return;
+        }
+
+        // Step 2: Verify 6-digit email OTP against server token
+        const cleanCode = emailOtpCode.trim();
+        if (!/^\d{6}$/.test(cleanCode)) {
+          setError('Please enter the 6-digit verification code sent to your email.');
+          setLoading(false);
+          return;
+        }
+        let verifyRes;
+        try {
+          verifyRes = await fetch(apiUrl('/api/email-otp'), {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              action: 'verify',
+              email: cleanEmail,
+              otp: cleanCode,
+              token: otpToken,
+            }),
+          });
+        } catch {
+          setError('Network error while verifying code. Please try again.');
+          setLoading(false);
+          return;
+        }
+        const verifyData = await verifyRes.json().catch(() => ({}));
+        if (!verifyRes.ok || !verifyData.verified) {
+          setError(verifyData.error || 'Incorrect or expired verification code. Please check your inbox or resend.');
+          setLoading(false);
+          return;
+        }
+
+        const cred = await createUserWithEmailAndPassword(auth, cleanEmail, password);
+        await updateProfile(cred.user, { displayName: name.trim() || cleanEmail.split('@')[0] });
+        trackEvent('sign_up', { method: 'email', verified: true });
+        clearEmailOtpState();
         onAuth(cred.user);
       } else {
+        const emailToUse = resolveEmail(usernameOrEmail);
         const cred = await signInWithEmailAndPassword(auth, emailToUse, password);
         trackEvent('login', { method: 'email' });
         onAuth(cred.user);
       }
     } catch (err) {
+      if (err?.code === 'auth/email-already-in-use' && otpStep) {
+        clearEmailOtpState();
+      }
       handleError(err, 'email');
     }
     setLoading(false);
@@ -201,7 +316,7 @@ export default function AuthScreen({ initialMode = 'register', theme, onToggleTh
     }
     setLoading(true);
     try {
-      const res = await fetch('/api/send-otp', {
+      const res = await fetch(apiUrl('/api/send-otp'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ phone: cleanPhone }),
@@ -249,7 +364,7 @@ export default function AuthScreen({ initialMode = 'register', theme, onToggleTh
         setLoading(false);
         return;
       }
-      const res = await fetch('/api/verify-otp', {
+      const res = await fetch(apiUrl('/api/verify-otp'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ phone: cleanPhone, otp: code }),
@@ -423,73 +538,131 @@ export default function AuthScreen({ initialMode = 'register', theme, onToggleTh
             <div>
               <div className="auth-header-block">
                 <h2 className="auth-title">
-                  {view === 'register' ? 'Create your free account' : 'Welcome back'}
+                  {view === 'register'
+                    ? otpStep
+                      ? 'Verify your email'
+                      : 'Create your free account'
+                    : 'Welcome back'}
                 </h2>
                 <p className="auth-sub">
                   {view === 'register'
-                    ? 'Start planning your DSA roadmap in under a minute.'
+                    ? otpStep
+                      ? `Enter the 6-digit code sent to ${usernameOrEmail.trim().toLowerCase()}`
+                      : 'We will email a 6-digit code to verify your account.'
                     : 'Sign in to continue your study plan and synced progress.'}
                 </p>
               </div>
 
               <form onSubmit={handleCredentialsSubmit} className="auth-form">
-                {view === 'register' && (
-                  <label className="auth-field">
-                    <span>Your Name</span>
-                    <input
-                      type="text"
-                      value={name}
-                      onChange={e => setName(e.target.value)}
-                      placeholder="Enter your name"
-                      autoComplete="name"
-                      required
-                    />
-                  </label>
-                )}
+                {view === 'register' && otpStep ? (
+                  <>
+                    <label className="auth-field">
+                      <span>6-Digit Verification Code</span>
+                      <input
+                        type="text"
+                        inputMode="numeric"
+                        pattern="[0-9]{6}"
+                        maxLength={6}
+                        autoComplete="one-time-code"
+                        className="otp-code-input"
+                        value={emailOtpCode}
+                        onChange={e => setEmailOtpCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                        placeholder="123456"
+                        autoFocus
+                        required
+                      />
+                    </label>
 
-                <label className="auth-field">
-                  <span>Username or Email</span>
-                  <input
-                    type="text"
-                    value={usernameOrEmail}
-                    onChange={e => setUsernameOrEmail(e.target.value)}
-                    placeholder="your_username or you@email.com"
-                    autoComplete="username"
-                    required
-                  />
-                </label>
-
-                <label className="auth-field">
-                  <span className="auth-field-row">
-                    <span>Password</span>
-                    {view === 'login' && (
+                    <div className="auth-otp-footer">
                       <button
                         type="button"
-                        className="auth-forgot-btn"
-                        onClick={() => switchView('reset')}
+                        className="auth-link"
+                        disabled={loading || resendingOtp}
+                        onClick={() => {
+                          clearEmailOtpState();
+                          setError('');
+                          setNotice('');
+                        }}
                       >
-                        Forgot password?
+                        ← Change email
                       </button>
+                      <button
+                        type="button"
+                        className="auth-link"
+                        disabled={loading || resendingOtp}
+                        onClick={handleResendEmailOtp}
+                      >
+                        {resendingOtp ? 'Sending…' : 'Resend code'}
+                      </button>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    {view === 'register' && (
+                      <label className="auth-field">
+                        <span>Your Name</span>
+                        <input
+                          type="text"
+                          value={name}
+                          onChange={e => setName(e.target.value)}
+                          placeholder="Enter your name"
+                          autoComplete="name"
+                          required
+                        />
+                      </label>
                     )}
-                  </span>
-                  <input
-                    type="password"
-                    value={password}
-                    onChange={e => setPassword(e.target.value)}
-                    placeholder={view === 'register' ? 'Create password (min 6 chars)' : 'Your password'}
-                    autoComplete={view === 'register' ? 'new-password' : 'current-password'}
-                    required
-                  />
-                </label>
+
+                    <label className="auth-field">
+                      <span>{view === 'register' ? 'Email Address' : 'Username or Email'}</span>
+                      <input
+                        type={view === 'register' ? 'email' : 'text'}
+                        value={usernameOrEmail}
+                        onChange={e => setUsernameOrEmail(e.target.value)}
+                        placeholder={view === 'register' ? 'you@email.com' : 'your_username or you@email.com'}
+                        autoComplete={view === 'register' ? 'email' : 'username'}
+                        required
+                      />
+                    </label>
+
+                    <label className="auth-field">
+                      <span className="auth-field-row">
+                        <span>Password</span>
+                        {view === 'login' && (
+                          <button
+                            type="button"
+                            className="auth-forgot-btn"
+                            onClick={() => switchView('reset')}
+                          >
+                            Forgot password?
+                          </button>
+                        )}
+                      </span>
+                      <input
+                        type="password"
+                        value={password}
+                        onChange={e => setPassword(e.target.value)}
+                        placeholder={view === 'register' ? 'Create password (min 6 chars)' : 'Your password'}
+                        autoComplete={view === 'register' ? 'new-password' : 'current-password'}
+                        required
+                      />
+                    </label>
+                  </>
+                )}
 
                 {error && <div className="auth-error">{error}</div>}
                 {notice && <div className="auth-success">{notice}</div>}
 
-                <button type="submit" className="btn btn-primary btn-full landing-submit-btn" disabled={loading}>
+                <button type="submit" className="btn btn-primary btn-full landing-submit-btn" disabled={loading || resendingOtp}>
                   {loading
-                    ? 'Please wait…'
+                    ? view === 'register'
+                      ? otpStep
+                        ? 'Verifying code…'
+                        : 'Sending verification code…'
+                      : 'Please wait…'
                     : view === 'register'
-                    ? 'Create free account →'
+                    ? otpStep
+                      ? 'Verify & create account →'
+                      : 'Send verification code →'
                     : 'Sign in →'}
                 </button>
               </form>
